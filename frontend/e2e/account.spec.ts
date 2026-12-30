@@ -119,6 +119,9 @@ test("public pages are accessible and fit a phone @mobile", async ({ page }) => 
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expectAccessible(page);
     await expectFits(page);
+    await page.setViewportSize({ width: 320, height: 640 });
+    await expectFits(page);
+    await page.setViewportSize({ width: 412, height: 839 });
   }
   await page.goto("/no-such-page");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

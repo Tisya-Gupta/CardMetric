@@ -8,7 +8,9 @@ from decimal import Decimal
 
 from app.security.sensitive import contains_card_number
 
-_CURRENCY = re.compile(r"(₹|\brs\b\.?|\binr\b)", re.I)
+_CURRENCY = re.compile(r"(₹|(?<![a-z])(?:rs|inr)(?![a-z])\.?)", re.I)
+# "Total3,200.00": text recognition lost the gap. Only figures written like money are separated.
+_GLUED = re.compile(r"(?<=[A-Za-z])(?=(?:\d{1,3}(?:,\d{2,3})+(?:\.\d{1,2})?|\d+\.\d{2})(?![A-Za-z\d:%/]))")
 # Not part of a word, date, time or code. Text recognition sometimes glues a stray digit to a word.
 _AMOUNT = re.compile(
     r"(?<![A-Za-z\d.,/])(?<!\d[:-])(\d{1,3}(?:,\d{2,3})+|\d+)(\.\d{1,2})?(?![A-Za-z\d:%]|[.,/-]\d)"
@@ -62,7 +64,7 @@ def hide_card_numbers(line: str) -> str:
 
 
 def _amounts(line: str) -> list[Decimal]:
-    text = _CURRENCY.sub(" ", line)
+    text = _GLUED.sub(" ", _CURRENCY.sub(" ", line))
     return [Decimal(m[1].replace(",", "") + (m[2] or "")) for m in _AMOUNT.finditer(text)]
 
 
@@ -121,7 +123,9 @@ def find_product(lines: Sequence[str]) -> str | None:
     """The first line under a heading such as "Item", without its numbers."""
     for index, line in enumerate(lines[:-1]):
         if _ITEMS.search(line) and not _amounts(line):
-            text = re.sub(r"(\s+(₹|rs\.?|inr)?\s*[\d,.]+)+$", "", lines[index + 1], flags=re.I)
+            text = re.sub(
+                r"(\s+(₹|rs\.?|inr)?\s*[\d,.]+)+$", "", _GLUED.sub(" ", lines[index + 1]), flags=re.I
+            )
             text = re.sub(r"^\d{1,2}[.)]?\s+", "", text).strip(" -|")
             return text[:120] if sum(char.isalpha() for char in text) >= 3 else None
     return None

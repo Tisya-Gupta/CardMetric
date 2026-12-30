@@ -27,6 +27,10 @@ KNOWN = {"ShopKart": "shopkart", "Uber": "uber", "big basket": "bigbasket", "Big
         (["Total 1200", "Round off 0.20", "Net Payable 1200.20", "Cash 1500"], "1200.20"),
         (["Invoice total INR 80,000.00 on 12/12/2026"], "80000.00"),
         (["GrandTotal3 3,200.00"], "3200.00"),
+        (["Sub Total3,400.00", "Grand Total3,200.00"], "3200.00"),
+        (["Total349.50"], "349.50"),
+        (["GrandTotal3", "3,200.00"], "3200.00"),
+        (["Total Rs3,200 only"], "3200"),
         (["SubTotal 90.00", "Total:Rs.100.50/-"], "100.50"),
         (["Total 14:33"], None),
         (["Total 12/12/2026"], None),
@@ -75,6 +79,7 @@ def test_shop():
 
 def test_product():
     assert find_product(["Item  Qty  Price", "1 Basmati Rice 5kg 2 1,200.00", "Total"]) == "Basmati Rice 5kg"
+    assert find_product(["Item", "Blue Shirt3,200.00"]) == "Blue Shirt"
     assert find_product(["Milk 60"]) is None
 
 
