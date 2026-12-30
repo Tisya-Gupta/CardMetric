@@ -21,6 +21,7 @@ from app.models.knowledge import (
     RewardConditionRow,
     RewardRuleRow,
     RuleSetRow,
+    RuleTestCaseRow,
     RuleVersionVerification,
     SourceCitation,
     SourceDocument,
@@ -34,6 +35,16 @@ from app.models.merchants import (
     MerchantMccEvidence,
     SpendCategory,
 )
+from app.models.offers import (
+    MerchantOffer,
+    OfferCompatibility,
+)
+from app.models.purchases import (
+    CalculationTrace,
+    PurchaseOption,
+    PurchaseScenario,
+    RewardValuationRecord,
+)
 
 __all__ = [
     "AccountToken",
@@ -41,6 +52,7 @@ __all__ = [
     "AuditLog",
     "AuthSession",
     "Base",
+    "CalculationTrace",
     "CardFeeRow",
     "CardIssuer",
     "CardProduct",
@@ -49,11 +61,17 @@ __all__ = [
     "Merchant",
     "MerchantAlias",
     "MerchantMccEvidence",
+    "MerchantOffer",
+    "OfferCompatibility",
+    "PurchaseOption",
+    "PurchaseScenario",
     "RedemptionOptionRow",
     "RewardCapRow",
     "RewardConditionRow",
     "RewardRuleRow",
+    "RewardValuationRecord",
     "RuleSetRow",
+    "RuleTestCaseRow",
     "RuleVersionVerification",
     "SourceCitation",
     "SourceDocument",

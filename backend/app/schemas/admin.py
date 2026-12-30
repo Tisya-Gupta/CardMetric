@@ -1,11 +1,12 @@
 from datetime import date, datetime
+from decimal import Decimal
 from typing import Annotated, Any, Literal
 from uuid import UUID
 
-from pydantic import AfterValidator, Field
+from pydantic import AfterValidator, Field, model_validator
 
-from app.engines.rules.models import RuleContent
-from app.schemas.base import Request, Response
+from app.engines.rules.models import Condition, RuleContent
+from app.schemas.base import Quantity, Request, Response
 
 
 def _https(url: str) -> str:
@@ -179,6 +180,66 @@ class SourceDetails(SourceListItem):
 class AcceptCandidateRequest(Request):
     rule_version_id: UUID
     proposed: dict[str, Any] | None = None
+
+
+class OfferRequest(Request):
+    merchant_slug: str | None = Field(default=None, max_length=80, description="Empty: valid at every shop")
+    title: str = Field(min_length=5, max_length=120)
+    offer_type: Literal["INSTANT_DISCOUNT", "POSTED_CASHBACK"]
+    value_type: Literal["FLAT", "PERCENT"]
+    value: Decimal = Field(gt=0, le=1_000_000, decimal_places=2)
+    max_benefit: Decimal | None = Field(default=None, gt=0, le=1_000_000, decimal_places=2)
+    conditions: tuple[Condition, ...] = Field(default=(), max_length=12)
+    once_per_card: bool = False
+    card_rewards_policy: Literal["REWARDS_ON_NET", "REWARDS_ON_GROSS", "NO_CARD_REWARDS"] = "REWARDS_ON_NET"
+    first_day: date
+    last_day: date
+    posting_lag_days: int = Field(default=60, ge=0, le=365)
+    citation_id: UUID | None = None
+
+    @model_validator(mode="after")
+    def sensible(self) -> "OfferRequest":
+        if self.value_type == "PERCENT" and self.value > 100:
+            raise ValueError("A percentage cannot be more than 100")
+        if self.last_day < self.first_day:
+            raise ValueError("The last day must not be before the first day")
+        return self
+
+
+class CompatibleOffer(Response):
+    id: UUID
+    title: str
+
+
+class AdminOffer(Response):
+    id: UUID
+    title: str
+    merchant_slug: str | None
+    merchant_name: str | None
+    offer_type: str
+    value_type: str
+    value: Quantity
+    max_benefit: Quantity | None
+    conditions: tuple[Condition, ...]
+    condition_texts: list[str]
+    once_per_card: bool
+    card_rewards_policy: str
+    first_day: date
+    last_day: date
+    posting_lag_days: int
+    status: str
+    rejection_reason: str | None
+    is_demo: bool
+    author: str
+    is_mine: bool
+    can_review: bool
+    citation: CitationResponse | None
+    combines_with: list[CompatibleOffer]
+
+
+class CompatibilityRequest(Request):
+    other_offer_id: UUID
+    combine: bool
 
 
 class AuditEntry(Response):

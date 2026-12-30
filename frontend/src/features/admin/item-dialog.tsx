@@ -21,13 +21,15 @@ export function ItemDialog({
   item,
   citations,
   onAddCitation,
+  conditionTypes,
   onSave,
   onClose,
 }: {
-  group: Group;
+  group: Pick<Group, "singular" | "hasConditions" | "withoutSource" | "fields">;
   item: Values | null;
   citations: Citation[];
   onAddCitation: (citation: Citation) => void;
+  conditionTypes?: string[];
   onSave: (item: Values) => Promise<unknown>;
   onClose: () => void;
 }) {
@@ -43,7 +45,7 @@ export function ItemDialog({
     try {
       await onSave({
         ...toPayload(group.fields, values),
-        citation_id: citation,
+        ...(group.withoutSource ? {} : { citation_id: citation }),
         ...(group.hasConditions ? { conditions: conditionPayload(conditions) } : {}),
       });
       onClose();
@@ -72,8 +74,17 @@ export function ItemDialog({
             <SpecField key={spec.name} spec={spec} values={values} onChange={setValues} />
           ))}
         </div>
-        {group.hasConditions && <ConditionEditor conditions={conditions} onChange={setConditions} />}
-        <CitationPicker value={citation} citations={citations} onAdd={onAddCitation} onChange={setCitation} />
+        {group.hasConditions && (
+          <ConditionEditor conditions={conditions} types={conditionTypes} onChange={setConditions} />
+        )}
+        {!group.withoutSource && (
+          <CitationPicker
+            value={citation}
+            citations={citations}
+            onAdd={onAddCitation}
+            onChange={setCitation}
+          />
+        )}
         {error !== null && (
           <Alert tone="bad" role="alert">
             {describeError(error)}

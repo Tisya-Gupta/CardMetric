@@ -9,9 +9,11 @@ from sqlalchemy.orm import Session
 
 from app.core.errors import Conflict, Forbidden, NotFound, ValidationFailed
 from app.core.hashing import content_hash
-from app.core.timeutil import utc_now
-from app.engines.rules.checks import citation_ids, find_problems
-from app.engines.rules.models import RuleContent
+from app.core.timeutil import today_ist, utc_now
+from app.engines.purchase.models import CardInput
+from app.engines.purchase.rule_tests import failing_cases
+from app.engines.rules.checks import citation_ids, duplicate_keys, find_problems
+from app.engines.rules.models import RuleContent, RuleSet
 from app.models import AdminUser, CardProduct, CardRuleVersion, Merchant
 from app.repositories import knowledge
 from app.services import audit
@@ -87,6 +89,7 @@ def create_draft(
 def save_content(db: Session, admin: AdminUser, version_id: UUID, content: RuleContent) -> CardRuleVersion:
     version = get(db, version_id, lock=True)
     _require(version, "DRAFT")
+    _refuse(duplicate_keys(content))
     known = knowledge.citations(db, citation_ids(content))
     if missing := citation_ids(content) - set(known):
         raise ValidationFailed(f"Unknown citation: {missing.pop()}")
@@ -99,8 +102,22 @@ def save_content(db: Session, admin: AdminUser, version_id: UUID, content: RuleC
     return get(db, version_id)
 
 
-def problems(db: Session, content: RuleContent) -> list[dict[str, str]]:
+def _failed_examples(card: CardProduct, content: RuleContent) -> list[dict[str, str]]:
+    today = today_ist()
+    trial = RuleSet(
+        version_id=card.id, version_number=0, valid_from=today, valid_to=None, content_hash="",
+        last_verified_on=today, content=content,
+    )  # fmt: skip
+    test_card = CardInput(
+        slug=card.slug, name=card.name, issuer=card.issuer.short_code, network=card.network, rules=trial
+    )
+    return failing_cases(content, trial, test_card, today)
+
+
+def problems(db: Session, card: CardProduct, content: RuleContent) -> list[dict[str, str]]:
     found = find_problems(content)
+    if not found:
+        found = _failed_examples(card, content)
     for citation in knowledge.citations(db, citation_ids(content)).values():
         if not citation.quote_verified and not citation.reviewer_note:
             quote = citation.quoted_text[:60]
@@ -113,14 +130,18 @@ def problems(db: Session, content: RuleContent) -> list[dict[str, str]]:
     return found
 
 
-def _refuse_problems(db: Session, version: CardRuleVersion) -> RuleContent:
-    content = knowledge.content_from_version(version)
-    if found := problems(db, content):
+def _refuse(found: list[dict[str, str]]) -> None:
+    if found:
         raise ValidationFailed(
             "Fix these problems first",
             code="RULE_PROBLEMS",
             errors=[{"field": p["where"], "message": p["message"]} for p in found],
         )
+
+
+def _refuse_problems(db: Session, version: CardRuleVersion) -> RuleContent:
+    content = knowledge.content_from_version(version)
+    _refuse(problems(db, version.card_product, content))
     return content
 
 
@@ -243,6 +264,7 @@ def changed_keys(old: RuleContent | None, new: RuleContent) -> list[dict[str, st
         "Cap": ("caps", "cap_key"),
         "Fee": ("fees", "fee_key"),
         "Redemption option": ("redemption_options", "option_key"),
+        "Test calculation": ("test_cases", "case_key"),
     }
     changes = []
     for label, (attribute, key) in groups.items():

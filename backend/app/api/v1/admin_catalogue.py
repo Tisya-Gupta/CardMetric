@@ -14,10 +14,13 @@ from app.models import (
     CardProduct,
     CardRuleVersion,
     ExtractionCandidate,
+    Merchant,
+    MerchantOffer,
 )
 from app.repositories import knowledge
 from app.schemas import admin as s
 from app.schemas.base import Response as Body
+from app.schemas.merchants import MerchantResponse
 from app.services import audit
 from app.services.admin import catalogue, rule_versions
 
@@ -42,6 +45,7 @@ class Overview(Body):
     cards_without_rules: int
     published_cards: int
     pending_candidates: int
+    offers_waiting: int
 
 
 def _queue(db: Session, admin: AdminUser, *states: str) -> list[QueueItem]:
@@ -82,6 +86,10 @@ def overview(admin: CurrentAdmin, db: Db) -> Overview:
         cards_without_rules=sum(c.current_version is None for c in cards),
         published_cards=sum(c.current_version is not None for c in cards),
         pending_candidates=pending or 0,
+        offers_waiting=db.scalar(
+            select(func.count()).select_from(MerchantOffer).where(MerchantOffer.status == "IN_REVIEW")
+        )
+        or 0,
     )
 
 
@@ -93,6 +101,11 @@ def list_issuers(admin: CurrentAdmin, db: Db) -> list[s.AdminIssuer]:
 @router.post("/issuers", status_code=201)
 def create_issuer(data: s.IssuerRequest, admin: Editor, db: Db) -> s.AdminIssuer:
     return s.AdminIssuer.model_validate(catalogue.create_issuer(db, admin, data))
+
+
+@router.get("/merchants")
+def list_merchants(admin: CurrentAdmin, db: Db) -> list[MerchantResponse]:
+    return [MerchantResponse.model_validate(m) for m in db.scalars(select(Merchant).order_by(Merchant.name))]
 
 
 @router.get("/cards")
@@ -156,7 +169,7 @@ def describe(db: Session, admin: AdminUser, version: CardRuleVersion) -> s.Versi
         author=_name(db, version.created_by) or "",
         reviewer=_name(db, version.reviewed_by),
         can_review=version.created_by != admin.id and bool({"REVIEWER", "SUPERADMIN"} & set(admin.roles)),
-        problems=[s.Problem(**p) for p in rule_versions.problems(db, content)]
+        problems=[s.Problem(**p) for p in rule_versions.problems(db, card, content)]
         if version.status != "PUBLISHED"
         else [],
         changes=[s.Change.model_validate(c) for c in rule_versions.changed_keys(old_content, content)],

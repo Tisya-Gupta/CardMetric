@@ -231,6 +231,25 @@ class UnmodelledTerm(Sourced):
     impact: Literal["MAY_INCREASE", "MAY_DECREASE", "UNKNOWN"] = "UNKNOWN"
 
 
+class TestCase(Frozen):
+    """A purchase with a result worked out by hand from the source. Publishing is blocked when it fails."""
+
+    __test__ = False  # not a pytest class
+
+    case_key: Key
+    description: str = Field(min_length=3, max_length=200)
+    amount: Annotated[Number, Field(gt=0, le=10_000_000, decimal_places=2)]
+    merchant_slug: Slug | None = None
+    category: Code = "OTHER"
+    channel: Channel = "ONLINE"
+    txn_type: TxnType = "PURCHASE"
+    payment_mode: PaymentMode = "FULL"
+    mcc: Annotated[str, StringConstraints(pattern=r"^\d{4}$")] | None = None
+    facts: dict[Code, bool] = Field(default_factory=dict)
+    expected_points: Amount = Decimal(0)
+    expected_cashback: Amount = Decimal(0)
+
+
 class RuleContent(Frozen):
     """Everything one rule version says about a card."""
 
@@ -243,6 +262,7 @@ class RuleContent(Frozen):
     fees: tuple[FeeRule, ...] = Field(default=(), max_length=20)
     redemption_options: tuple[RedemptionOption, ...] = Field(default=(), max_length=20)
     unmodelled_terms: tuple[UnmodelledTerm, ...] = Field(default=(), max_length=20)
+    test_cases: tuple[TestCase, ...] = Field(default=(), max_length=40)
 
 
 class RuleSet(Frozen):

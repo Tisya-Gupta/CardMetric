@@ -3,7 +3,7 @@
 export type FieldSpec = {
   name: string;
   label: string;
-  kind: "text" | "number" | "select" | "check" | "list" | "date";
+  kind: "text" | "number" | "select" | "check" | "list" | "date" | "facts";
   options?: readonly (readonly [string, string])[];
   optional?: boolean;
   hint?: string;
@@ -52,7 +52,13 @@ export const PERIODS = [
 ] as const;
 
 export type GroupKey =
-  "earn_rules" | "exclusion_rules" | "caps" | "fees" | "redemption_options" | "unmodelled_terms";
+  | "earn_rules"
+  | "exclusion_rules"
+  | "caps"
+  | "fees"
+  | "redemption_options"
+  | "unmodelled_terms"
+  | "test_cases";
 
 export type Group = {
   key: GroupKey;
@@ -60,6 +66,8 @@ export type Group = {
   singular: string;
   itemKey: string;
   hasConditions: boolean;
+  /** Worked examples and similar entries are not quoted from a document. */
+  withoutSource?: boolean;
   fields: FieldSpec[];
 };
 
@@ -213,6 +221,47 @@ export const GROUPS: Group[] = [
       ]),
     ],
   },
+  {
+    key: "test_cases",
+    title: "Test calculations",
+    singular: "test calculation",
+    itemKey: "case_key",
+    hasConditions: false,
+    withoutSource: true,
+    fields: [
+      text("case_key", "Key", { hint: KEY_HINT }),
+      text("description", "Description"),
+      number("amount", "Purchase ₹"),
+      number("expected_points", "Points you expect", { initial: "0" }),
+      number("expected_cashback", "Rupees you expect", { initial: "0", hint: "Cashback or store balance" }),
+      text("merchant_slug", "Merchant slug", { optional: true }),
+      text("category", "Category", { initial: "OTHER" }),
+      select("channel", "Bought", [
+        ["ONLINE", "Online"],
+        ["OFFLINE", "In a shop"],
+      ]),
+      select("txn_type", "Type of spend", [
+        ["PURCHASE", "Purchase"],
+        ["WALLET_LOAD", "Wallet load"],
+        ["RENT", "Rent"],
+        ["FUEL", "Fuel"],
+        ["GIFT_CARD", "Gift card"],
+      ]),
+      select("payment_mode", "Payment", [
+        ["FULL", "Full payment"],
+        ["NO_COST_EMI", "No-cost EMI"],
+        ["STANDARD_EMI", "Standard EMI"],
+      ]),
+      text("mcc", "Category code of the shop", { optional: true, hint: "Four digits" }),
+      {
+        name: "facts",
+        label: "User answers",
+        kind: "facts",
+        optional: true,
+        hint: "For example SHOPKART_PLUS_MEMBER=yes",
+      },
+    ],
+  },
 ];
 
 const BASIS = [
@@ -272,7 +321,55 @@ export const CONDITIONS: Record<string, { label: string; fields: FieldSpec[] }> 
   EMI_TENURE_IN: { label: "EMI tenure is", fields: [list("months", "Months", "For example 3, 6, 9")] },
 };
 
+/** An offer is edited with the same form as a rule. Shops are filled in when the form opens. */
+export const offerGroup = (shops: (readonly [string, string])[]) => ({
+  singular: "offer",
+  hasConditions: true,
+  fields: [
+    text("title", "Title", { hint: "What people see, for example ₹2,000 off with Aurora cards" }),
+    select("merchant_slug", "Shop", [["", "Every shop"], ...shops], { optional: true, initial: "" }),
+    select("offer_type", "Benefit", [
+      ["INSTANT_DISCOUNT", "Discount at checkout"],
+      ["POSTED_CASHBACK", "Cashback later"],
+    ]),
+    select("value_type", "Value is", [
+      ["FLAT", "Rupees"],
+      ["PERCENT", "Percent of the amount"],
+    ]),
+    number("value", "Value"),
+    number("max_benefit", "Largest benefit ₹", { optional: true }),
+    { name: "first_day", label: "First day", kind: "date" } as FieldSpec,
+    { name: "last_day", label: "Last day", kind: "date" } as FieldSpec,
+    select("card_rewards_policy", "Card rewards", [
+      ["REWARDS_ON_NET", "On the amount after discount"],
+      ["REWARDS_ON_GROSS", "On the full price"],
+      ["NO_CARD_REWARDS", "None with this offer"],
+    ]),
+    number("posting_lag_days", "Days until cashback posts", { initial: "60" }),
+    check("once_per_card", "Can be used once per card"),
+  ],
+});
+
 export type Values = Record<string, unknown>;
+
+/** User answers are typed as FACT=yes and stored as true or false. */
+export function parseFacts(value: unknown): Record<string, boolean> {
+  if (value && typeof value === "object") return value as Record<string, boolean>;
+  const pairs = String(value ?? "")
+    .split(",")
+    .map((item) => item.split("=").map((part) => part.trim()))
+    .filter(([key]) => key);
+  return Object.fromEntries(
+    pairs.map(([key, answer = "yes"]) => [key.toUpperCase(), /^(yes|true)$/i.test(answer)]),
+  );
+}
+
+export const factsText = (value: unknown): string =>
+  typeof value === "string"
+    ? value
+    : Object.entries(parseFacts(value))
+        .map(([key, answer]) => `${key}=${answer ? "yes" : "no"}`)
+        .join(", ");
 
 export function emptyItem(fields: FieldSpec[]): Values {
   return Object.fromEntries(
@@ -285,7 +382,9 @@ export function toPayload(fields: FieldSpec[], values: Values): Values {
   const result: Values = {};
   for (const field of fields) {
     const value = values[field.name];
-    if (field.kind === "list") {
+    if (field.kind === "facts") {
+      result[field.name] = parseFacts(value);
+    } else if (field.kind === "list") {
       const items = Array.isArray(value) ? value : String(value ?? "").split(",");
       result[field.name] = items.map((item) => String(item).trim()).filter(Boolean);
     } else if (value !== "" && value !== null && value !== undefined) {
@@ -302,6 +401,7 @@ export function summarise(fields: FieldSpec[], values: Values): string {
     .filter(({ name, kind }) => {
       const value = values[name];
       if (kind === "check") return value === true;
+      if (kind === "facts") return factsText(value) !== "";
       return (
         value !== null && value !== undefined && value !== "" && !(Array.isArray(value) && !value.length)
       );
@@ -309,6 +409,7 @@ export function summarise(fields: FieldSpec[], values: Values): string {
     .map(({ name, label, options, kind }) => {
       const value = values[name];
       if (kind === "check") return label;
+      if (kind === "facts") return `${label}: ${factsText(value)}`;
       const shown =
         options?.find(([key]) => key === value)?.[1] ?? (Array.isArray(value) ? value.join(", ") : value);
       return `${label}: ${shown}`;

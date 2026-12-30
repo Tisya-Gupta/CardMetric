@@ -67,7 +67,7 @@ export function ContentEditor({ version, editable }: { version: Version; editabl
                             {conditionText(condition)}
                           </p>
                         ))}
-                        {cited ? (
+                        {group.withoutSource ? null : cited ? (
                           <p className="mt-1 text-sm text-muted">
                             “{cited.quoted_text}” ({cited.document_title}, page {cited.page}){" "}
                             {!cited.quote_verified && <Badge tone="bad">Quote not found</Badge>}

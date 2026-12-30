@@ -69,7 +69,7 @@ Create the test database once: `docker compose exec db createdb -U cardmetric ca
 |---|---|---|
 | 1 | Foundation: accounts, sessions, database, app shell | Done |
 | 2 | Card knowledge base and admin | Done |
-| 3 | Purchase optimizer, valuation, explanations | Next |
-| 4 | Purchases and reward verification | Planned |
+| 3 | Purchase optimizer, offers, valuation, explanations | Done |
+| 4 | Purchases and reward verification | Next |
 | 5 | Portfolio insights and card advisor | Planned |
 | 6 | Receipts and shopping links | Planned |

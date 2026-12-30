@@ -76,6 +76,24 @@ test("an editor drafts rules from a document and a second person publishes them"
   await expect(editor.getByText("Found in the document")).toBeVisible();
   await editor.getByRole("dialog").getByRole("button", { name: "Save", exact: true }).click();
   await expect(editor.getByText("annual_fee")).toBeVisible();
+
+  await editor.getByRole("button", { name: "Add test calculation" }).click();
+  await editor.getByLabel("Key", { exact: true }).fill("simple");
+  await editor.getByLabel("Description").fill("₹1,000 at 2%");
+  await editor.getByLabel("Purchase ₹").fill("1000");
+  await editor.getByLabel("Rupees you expect").fill("30");
+  await editor.getByRole("dialog").getByRole("button", { name: "Save", exact: true }).click();
+  await expect(
+    editor.getByText("Expected 0 points and ₹30, but the rules give 0 points and ₹20"),
+  ).toBeVisible();
+  await editor
+    .getByRole("listitem")
+    .filter({ hasText: "simple" })
+    .getByRole("button", { name: "Edit" })
+    .click();
+  await editor.getByLabel("Rupees you expect").fill("20");
+  await editor.getByRole("dialog").getByRole("button", { name: "Save", exact: true }).click();
+  await expect(editor.getByText("Fix these before submitting")).toBeHidden();
   await editor.getByRole("button", { name: "Submit for review" }).click();
   await expect(editor.getByText("Another reviewer has to approve")).toBeVisible();
 
@@ -92,6 +110,48 @@ test("an editor drafts rules from a document and a second person publishes them"
   await expect(reviewer.getByText("The chain is intact")).toBeVisible();
   await expect(reviewer.getByRole("cell", { name: "rule version: publish" }).first()).toBeVisible();
   await expectAccessible(reviewer);
+});
+
+test("an offer needs a source and a second person, then it can be withdrawn", async ({ browser }) => {
+  const id = Date.now().toString(36);
+  const title = `₹70 off trial ${id}`;
+  const editor = await adminPage(browser, "editor@example.com");
+  await editor.getByRole("link", { name: "Offers" }).click();
+  await editor.getByRole("button", { name: "Add offer" }).click();
+  await editor.getByLabel("Title").fill(title);
+  await editor.getByLabel("Shop (optional)").selectOption({ label: "CineBox (demo)" });
+  await editor.getByLabel("Value", { exact: true }).fill("70");
+  await editor.getByLabel("First day").fill("2026-12-01");
+  await editor.getByLabel("Last day").fill("2027-12-31");
+  await editor.getByRole("button", { name: "Add condition" }).click();
+  await editor.getByLabel("Condition", { exact: true }).selectOption("NETWORK_IN");
+  await editor.getByLabel("Networks", { exact: true }).fill("VISA");
+  await expectAccessible(editor);
+  await editor.getByRole("dialog").getByRole("button", { name: "Save", exact: true }).click();
+  const row = (page: Page) => page.getByRole("listitem").filter({ hasText: title });
+  await row(editor).getByRole("button", { name: "Submit for review" }).click();
+  await expect(row(editor).getByRole("alert")).toBeVisible();
+
+  await row(editor).getByRole("button", { name: "Edit" }).click();
+  await editor.getByRole("button", { name: "Cite a new quote" }).click();
+  await editor.getByLabel("Document").selectOption({ label: "Bank offers at demo shops" });
+  await editor.getByLabel("Exact quote").fill("10% instant discount up to ₹750 with Visa credit cards");
+  await editor.getByRole("button", { name: "Save quote" }).click();
+  await expect(editor.getByText("Found in the document")).toBeVisible();
+  await editor.getByRole("dialog").getByRole("button", { name: "Save", exact: true }).click();
+  await row(editor).getByRole("button", { name: "Submit for review" }).click();
+  await expect(row(editor).getByText("Another reviewer has to publish")).toBeVisible();
+
+  const reviewer = await adminPage(browser, "reviewer@example.com");
+  await reviewer.getByRole("link", { name: "Review queue" }).click();
+  await reviewer.getByRole("link", { name: "Open offers" }).click();
+  await row(reviewer).getByRole("button", { name: "Publish offer" }).click();
+  await expect(row(reviewer).getByText("Published")).toBeVisible();
+  await expectAccessible(reviewer);
+  await row(reviewer).getByRole("button", { name: "Withdraw" }).click();
+  await reviewer.getByLabel("Why?").fill("Trial finished");
+  await reviewer.getByRole("button", { name: "Withdraw offer" }).click();
+  await expect(row(reviewer).getByText("Withdrawn")).toBeVisible();
 });
 
 test("a customer session does not open the admin area", async ({ page }) => {

@@ -23,6 +23,7 @@ from app.models import (
     RewardConditionRow,
     RewardRuleRow,
     RuleSetRow,
+    RuleTestCaseRow,
     RuleVersionVerification,
     SourceCitation,
     TaxRate,
@@ -84,6 +85,7 @@ def content_from_version(version: CardRuleVersion) -> m.RuleContent:
         unmodelled_terms=tuple(
             m.UnmodelledTerm(**_pick(row, m.UnmodelledTerm)) for row in version.unmodelled_terms
         ),
+        test_cases=tuple(m.TestCase(**_pick(row, m.TestCase)) for row in version.test_cases),
     )
 
 
@@ -94,6 +96,7 @@ def replace_content(db: Session, version: CardRuleVersion, content: m.RuleConten
     version.sets.clear()
     version.redemption_options.clear()
     version.unmodelled_terms.clear()
+    version.test_cases.clear()
     db.flush()
     version.caps.clear()
     db.flush()
@@ -141,6 +144,8 @@ def replace_content(db: Session, version: CardRuleVersion, content: m.RuleConten
         version.redemption_options.append(RedemptionOptionRow(position=position, **option.model_dump()))
     for position, term in enumerate(content.unmodelled_terms):
         version.unmodelled_terms.append(UnmodelledTermRow(position=position, **term.model_dump()))
+    for position, case in enumerate(content.test_cases):
+        version.test_cases.append(RuleTestCaseRow(position=position, **case.model_dump()))
     db.flush()
 
 
@@ -149,6 +154,7 @@ _FULL = (
     selectinload(CardRuleVersion.sets),
     selectinload(CardRuleVersion.redemption_options),
     selectinload(CardRuleVersion.unmodelled_terms),
+    selectinload(CardRuleVersion.test_cases),
     selectinload(CardRuleVersion.verifications),
     selectinload(CardRuleVersion.rules).selectinload(RewardRuleRow.conditions),
     selectinload(CardRuleVersion.rules).joinedload(RewardRuleRow.cap),
@@ -220,6 +226,7 @@ def current_versions(db: Session, card_product_ids: Sequence[UUID], day: date) -
 
 
 def gst_on(db: Session, day: date) -> Decimal:
+    """GST as a fraction, for example 0.18. The table stores the percentage."""
     rate = db.scalar(
         select(TaxRate.rate)
         .where(TaxRate.tax_key == "GST_FINANCIAL_SERVICES", TaxRate.valid_from <= day)
@@ -228,7 +235,7 @@ def gst_on(db: Session, day: date) -> Decimal:
     )
     if rate is None:
         raise RuntimeError("GST rate missing: run the reference data seed")
-    return rate
+    return rate / 100
 
 
 def search_cards(db: Session, text: str, issuer: str | None) -> Sequence[CardProduct]:

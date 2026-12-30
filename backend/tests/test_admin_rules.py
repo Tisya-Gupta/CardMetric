@@ -61,6 +61,12 @@ def draft_with_rules(editor: TestClient, card_id: str, source_id: str, rate: str
         201,
     )
     content = {
+        "test_cases": [
+            {
+                "case_key": "simple", "description": "One purchase of ₹1,050", "amount": "1050",
+                "expected_points": str(10 * int(rate)),
+            }
+        ],
         "earn_rules": [
             {
                 "rule_key": "base", "description": "Base points", "reward_unit": "POINTS", "rate": rate,
@@ -119,6 +125,14 @@ def test_problems_block_submission(editor: TestClient):
     assert blocked.status_code == 422 and blocked.json()["code"] == "RULE_PROBLEMS"
 
 
+def test_repeated_keys_are_refused(editor: TestClient):
+    version = draft_with_rules(editor, new_card(editor), new_source(editor))
+    for group in ("earn_rules", "redemption_options", "test_cases"):
+        content = version["content"] | {group: version["content"][group] * 2}
+        response = editor.put(f"{ADMIN}/rule-versions/{version['id']}/content", json=content)
+        assert response.status_code == 422 and "more than once" in response.json()["errors"][0]["message"]
+
+
 def test_quote_not_in_document_is_flagged(editor: TestClient):
     source_id = new_source(editor)
     cite = f"{ADMIN}/sources/{source_id}/citations"
@@ -140,9 +154,15 @@ def test_issuer_change_closes_the_previous_version(editor: TestClient, reviewer:
     )
     content = change["content"]
     content["earn_rules"][0]["rate"] = "2"
+    wrong = ok(editor.put(f"{ADMIN}/rule-versions/{change['id']}/content", json=content))
+    assert wrong["problems"] == [
+        {"where": "simple", "message": "Expected 30 points and ₹0, but the rules give 20 points and ₹0"}
+    ]
+    content["test_cases"][0]["expected_points"] = "20"
     changed = ok(editor.put(f"{ADMIN}/rule-versions/{change['id']}/content", json=content))
     assert changed["changes"] == [
-        {"kind": "CHANGED", "item": "Earning rule", "key": "base", "detail": "rate"}
+        {"kind": "CHANGED", "item": "Earning rule", "key": "base", "detail": "rate"},
+        {"kind": "CHANGED", "item": "Test calculation", "key": "simple", "detail": "expected_points"},
     ]
     assert publish(editor, reviewer, change["id"], "2026-01-01").json()["code"] == "OVERLAPPING_VALIDITY"
     ok(reviewer.post(f"{ADMIN}/rule-versions/{change['id']}/publish", json={"valid_from": "2026-06-01"}))
@@ -168,6 +188,7 @@ def test_correction_replaces_but_keeps_history(editor: TestClient, reviewer: Tes
     )
     content = fix["content"]
     content["earn_rules"][0]["rate"] = "3"
+    content["test_cases"][0]["expected_points"] = "30"
     ok(editor.put(f"{ADMIN}/rule-versions/{fix['id']}/content", json=content))
     published = ok(publish(editor, reviewer, fix["id"], None))
     assert published["valid_from"] == "2026-01-01"

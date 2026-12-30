@@ -8,6 +8,21 @@ def _duplicates(keys: Iterable[str]) -> list[str]:
     return sorted(key for key, count in Counter(keys).items() if count > 1)
 
 
+def duplicate_keys(content: RuleContent) -> list[dict[str, str]]:
+    named = {
+        "rules": [r.rule_key for r in content.earn_rules] + [r.rule_key for r in content.exclusion_rules],
+        "caps": [c.cap_key for c in content.caps],
+        "fees": [f.fee_key for f in content.fees],
+        "redemption_options": [o.option_key for o in content.redemption_options],
+        "test_cases": [t.case_key for t in content.test_cases],
+    }
+    return [
+        {"where": where, "message": f"The key '{key}' is used more than once"}
+        for where, keys in named.items()
+        for key in _duplicates(keys)
+    ]
+
+
 def find_problems(content: RuleContent) -> list[dict[str, str]]:
     """Everything that stops a version from being submitted: broken references, duplicates, missing sources."""
     problems: list[dict[str, str]] = []
@@ -17,19 +32,12 @@ def find_problems(content: RuleContent) -> list[dict[str, str]]:
 
     if not content.earn_rules:
         add("earn_rules", "Add at least one earning rule")
+    elif not content.test_cases:
+        add("test_cases", "Add at least one test calculation worked out by hand")
 
-    rule_keys = [r.rule_key for r in content.earn_rules] + [r.rule_key for r in content.exclusion_rules]
-    named = {
-        "rules": rule_keys,
-        "caps": [c.cap_key for c in content.caps],
-        "fees": [f.fee_key for f in content.fees],
-        "redemption_options": [o.option_key for o in content.redemption_options],
-    }
-    for where, keys in named.items():
-        for key in _duplicates(keys):
-            add(where, f"The key '{key}' is used more than once")
+    problems.extend(duplicate_keys(content))
 
-    cap_keys = set(named["caps"])
+    cap_keys = {cap.cap_key for cap in content.caps}
     earn_keys = {r.rule_key for r in content.earn_rules}
 
     def check_conditions(where: str, conditions: tuple[Condition, ...]) -> None:

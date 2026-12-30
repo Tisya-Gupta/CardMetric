@@ -194,6 +194,145 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/merchants": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Merchants */
+        get: operations["admin_list_merchants"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/offers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Offers */
+        get: operations["admin_list_offers"];
+        put?: never;
+        /** Create Offer */
+        post: operations["admin_create_offer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/offers/{offer_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Offer */
+        get: operations["admin_read_offer"];
+        /** Update Offer */
+        put: operations["admin_update_offer"];
+        post?: never;
+        /** Delete Offer */
+        delete: operations["admin_delete_offer"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/offers/{offer_id}/compatibility": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set Compatibility */
+        put: operations["admin_set_compatibility"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/offers/{offer_id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Publish Offer */
+        post: operations["admin_publish_offer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/offers/{offer_id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reject Offer */
+        post: operations["admin_reject_offer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/offers/{offer_id}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Submit Offer */
+        post: operations["admin_submit_offer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/offers/{offer_id}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Withdraw Offer */
+        post: operations["admin_withdraw_offer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/overview": {
         parameters: {
             query?: never;
@@ -639,6 +778,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/cards/{card_id}/redemption-options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Redemption Options */
+        get: operations["cards_redemption_options"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cards/{card_id}/rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Card Rules
+         * @description The verified terms that apply today. 404 when nobody has verified this card yet.
+         */
+        get: operations["cards_card_rules"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/categories": {
         parameters: {
             query?: never;
@@ -648,6 +824,23 @@ export interface paths {
         };
         /** List Categories */
         get: operations["merchants_list_categories"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Dashboard */
+        get: operations["dashboard_read_dashboard"];
         put?: never;
         post?: never;
         delete?: never;
@@ -684,6 +877,142 @@ export interface paths {
         get: operations["merchants_search_merchants"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/purchases/compare": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Compare */
+        post: operations["purchases_compare"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/purchases/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** History */
+        get: operations["purchases_history"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/purchases/limits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Limits */
+        get: operations["purchases_limits"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/purchases/{scenario_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Comparison */
+        get: operations["purchases_read_comparison"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/purchases/{scenario_id}/answers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Answer */
+        post: operations["purchases_answer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/purchases/{scenario_id}/options/{option_id}/explanation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Explanation */
+        get: operations["purchases_explanation"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/purchases/{scenario_id}/options/{option_id}/reword": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reword */
+        post: operations["purchases_reword"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/rewards/valuate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Valuate */
+        post: operations["rewards_valuate"];
         delete?: never;
         options?: never;
         head?: never;
@@ -900,6 +1229,63 @@ export interface components {
             /** Website Url */
             website_url: string | null;
         };
+        /** AdminOffer */
+        AdminOffer: {
+            /** Author */
+            author: string;
+            /** Can Review */
+            can_review: boolean;
+            /** Card Rewards Policy */
+            card_rewards_policy: string;
+            citation: components["schemas"]["CitationResponse"] | null;
+            /** Combines With */
+            combines_with: components["schemas"]["CompatibleOffer"][];
+            /** Condition Texts */
+            condition_texts: string[];
+            /** Conditions */
+            conditions: (components["schemas"]["MerchantInSet"] | components["schemas"]["MccInSet"] | components["schemas"]["CategoryIn"] | components["schemas"]["ChannelIn"] | components["schemas"]["TxnTypeIn"] | components["schemas"]["PaymentModeIn"] | components["schemas"]["AmountAtLeast-Output"] | components["schemas"]["AmountAtMost-Output"] | components["schemas"]["DateWithin"] | components["schemas"]["DayOfWeekIn"] | components["schemas"]["UserFactEquals"] | components["schemas"]["IssuerIn"] | components["schemas"]["CardIn"] | components["schemas"]["NetworkIn"] | components["schemas"]["EmiTenureIn"])[];
+            /**
+             * First Day
+             * Format: date
+             */
+            first_day: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Is Demo */
+            is_demo: boolean;
+            /** Is Mine */
+            is_mine: boolean;
+            /**
+             * Last Day
+             * Format: date
+             */
+            last_day: string;
+            /** Max Benefit */
+            max_benefit: string | null;
+            /** Merchant Name */
+            merchant_name: string | null;
+            /** Merchant Slug */
+            merchant_slug: string | null;
+            /** Offer Type */
+            offer_type: string;
+            /** Once Per Card */
+            once_per_card: boolean;
+            /** Posting Lag Days */
+            posting_lag_days: number;
+            /** Rejection Reason */
+            rejection_reason: string | null;
+            /** Status */
+            status: string;
+            /** Title */
+            title: string;
+            /** Value */
+            value: string;
+            /** Value Type */
+            value_type: string;
+        };
         /** AdminResponse */
         AdminResponse: {
             /** Display Name */
@@ -998,6 +1384,22 @@ export interface components {
              */
             type: "AMOUNT_AT_MOST";
         };
+        /** AnswersRequest */
+        AnswersRequest: {
+            /** Answers */
+            answers: {
+                [key: string]: boolean;
+            };
+        };
+        /** AssumptionResponse */
+        AssumptionResponse: {
+            /** Key */
+            key: string | null;
+            /** Question */
+            question: string | null;
+            /** Text */
+            text: string;
+        };
         /** AuditEntry */
         AuditEntry: {
             /** Action */
@@ -1083,6 +1485,18 @@ export interface components {
              */
             triage: "GREEN" | "AMBER" | "RED";
         };
+        /** CapUsageIn */
+        CapUsageIn: {
+            /** Cap Key */
+            cap_key: string;
+            /**
+             * Card Id
+             * Format: uuid
+             */
+            card_id: string;
+            /** Used */
+            used: number | string;
+        };
         /** CardDetails */
         CardDetails: {
             /** Held Card Id */
@@ -1126,6 +1540,21 @@ export interface components {
              * @enum {string}
              */
             type: "CARD_IN";
+        };
+        /** CardRef */
+        CardRef: {
+            /** Is Demo */
+            is_demo: boolean;
+            /** Issuer */
+            issuer: string;
+            /** Issuer Code */
+            issuer_code: string;
+            /** Name */
+            name: string;
+            /** Network */
+            network: string;
+            /** Slug */
+            slug: string;
         };
         /** CardRequest */
         CardRequest: {
@@ -1288,6 +1717,21 @@ export interface components {
              */
             type: "CHANNEL_IN";
         };
+        /**
+         * CheckoutOfferIn
+         * @description An offer the user saw at the shop. We calculate with it and mark it as not verified.
+         */
+        CheckoutOfferIn: {
+            /** Amount */
+            amount: number | string;
+            /** Card Id */
+            card_id?: string | null;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "INSTANT_DISCOUNT" | "POSTED_CASHBACK";
+        };
         /** CitationRequest */
         CitationRequest: {
             /**
@@ -1325,6 +1769,78 @@ export interface components {
             /** Url */
             url: string;
         };
+        /** CompareRequest */
+        CompareRequest: {
+            /** Amount */
+            amount: number | string;
+            /**
+             * Cap Usage
+             * @default []
+             */
+            cap_usage: components["schemas"]["CapUsageIn"][];
+            /** Card Ids */
+            card_ids?: string[] | null;
+            /** Category */
+            category: string;
+            /**
+             * Channel
+             * @default ONLINE
+             * @enum {string}
+             */
+            channel: "ONLINE" | "OFFLINE";
+            checkout_offer?: components["schemas"]["CheckoutOfferIn"] | null;
+            /** Emi Months */
+            emi_months?: (3 | 6 | 9 | 12) | null;
+            /** Merchant Name */
+            merchant_name?: string | null;
+            /** Merchant Slug */
+            merchant_slug?: string | null;
+            /**
+             * Payment Mode
+             * @default FULL
+             * @enum {string}
+             */
+            payment_mode: "FULL" | "NO_COST_EMI";
+            /** Product */
+            product?: string | null;
+            /**
+             * Purchase Date
+             * Format: date
+             */
+            purchase_date: string;
+        };
+        /** CompatibilityRequest */
+        CompatibilityRequest: {
+            /** Combine */
+            combine: boolean;
+            /**
+             * Other Offer Id
+             * Format: uuid
+             */
+            other_offer_id: string;
+        };
+        /** CompatibleOffer */
+        CompatibleOffer: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Title */
+            title: string;
+        };
+        /** ConditionResponse */
+        ConditionResponse: {
+            /**
+             * Result
+             * @enum {string}
+             */
+            result: "TRUE" | "FALSE" | "UNKNOWN";
+            /** Subject */
+            subject: string;
+            /** Text */
+            text: string;
+        };
         /** ConsentsRequest */
         ConsentsRequest: {
             /** Ai Narration */
@@ -1343,6 +1859,15 @@ export interface components {
             change_summary: string;
             /** Clone From */
             clone_from?: string | null;
+        };
+        /** DashboardResponse */
+        DashboardResponse: {
+            /** Cards Held */
+            cards_held: number;
+            /** Cards Without Rules */
+            cards_without_rules: number;
+            /** Recent Comparisons */
+            recent_comparisons: components["schemas"]["ScenarioSummary"][];
         };
         /**
          * DateWithin
@@ -1591,6 +2116,54 @@ export interface components {
             /** Rule Key */
             rule_key: string;
         };
+        /** ExplanationResponse */
+        ExplanationResponse: {
+            /** Amount */
+            amount: string;
+            /** Can Reword */
+            can_reword: boolean;
+            /** Conditions */
+            conditions: components["schemas"]["ConditionResponse"][];
+            /** Disclaimer */
+            disclaimer: string;
+            /** Engine Version */
+            engine_version: string;
+            /** Merchant Name */
+            merchant_name: string;
+            /** Official Terms Url */
+            official_terms_url: string;
+            option: components["schemas"]["OptionResponse"];
+            /** Point Values */
+            point_values: components["schemas"]["RedemptionValue"][];
+            /**
+             * Purchase Date
+             * Format: date
+             */
+            purchase_date: string;
+            /** Reworded Summary */
+            reworded_summary: string | null;
+            /**
+             * Rules Last Verified On
+             * Format: date
+             */
+            rules_last_verified_on: string;
+            /**
+             * Rules Valid From
+             * Format: date
+             */
+            rules_valid_from: string;
+            /** Rules Version */
+            rules_version: number;
+            /**
+             * Scenario Id
+             * Format: uuid
+             */
+            scenario_id: string;
+            /** Steps */
+            steps: components["schemas"]["StepResponse"][];
+            /** Summary */
+            summary: string[];
+        };
         /** FactsRequest */
         FactsRequest: {
             /** Facts */
@@ -1692,6 +2265,36 @@ export interface components {
             /** Short Code */
             short_code: string;
         };
+        /**
+         * LimitResponse
+         * @description A monthly or yearly limit of a held card, and how much of it we think is used.
+         */
+        LimitResponse: {
+            /** Cap Key */
+            cap_key: string;
+            /**
+             * Card Id
+             * Format: uuid
+             */
+            card_id: string;
+            /** Card Name */
+            card_name: string;
+            /** Limit */
+            limit: string;
+            /** Limit Text */
+            limit_text: string;
+            /** Period Ends On */
+            period_ends_on?: string | null;
+            /** Title */
+            title: string;
+            /**
+             * Unit
+             * @enum {string}
+             */
+            unit: "POINTS" | "INR";
+            /** Used */
+            used: string;
+        };
         /** LinkResponse */
         LinkResponse: {
             /**
@@ -1775,12 +2378,134 @@ export interface components {
              */
             type: "NETWORK_IN";
         };
+        /** NotCompared */
+        NotCompared: {
+            card: components["schemas"]["CardRef"];
+            /** Reason */
+            reason: string;
+        };
+        /** OfferRequest */
+        OfferRequest: {
+            /**
+             * Card Rewards Policy
+             * @default REWARDS_ON_NET
+             * @enum {string}
+             */
+            card_rewards_policy: "REWARDS_ON_NET" | "REWARDS_ON_GROSS" | "NO_CARD_REWARDS";
+            /** Citation Id */
+            citation_id?: string | null;
+            /**
+             * Conditions
+             * @default []
+             */
+            conditions: (components["schemas"]["MerchantInSet"] | components["schemas"]["MccInSet"] | components["schemas"]["CategoryIn"] | components["schemas"]["ChannelIn"] | components["schemas"]["TxnTypeIn"] | components["schemas"]["PaymentModeIn"] | components["schemas"]["AmountAtLeast-Input"] | components["schemas"]["AmountAtMost-Input"] | components["schemas"]["DateWithin"] | components["schemas"]["DayOfWeekIn"] | components["schemas"]["UserFactEquals"] | components["schemas"]["IssuerIn"] | components["schemas"]["CardIn"] | components["schemas"]["NetworkIn"] | components["schemas"]["EmiTenureIn"])[];
+            /**
+             * First Day
+             * Format: date
+             */
+            first_day: string;
+            /**
+             * Last Day
+             * Format: date
+             */
+            last_day: string;
+            /** Max Benefit */
+            max_benefit?: number | string | null;
+            /**
+             * Merchant Slug
+             * @description Empty: valid at every shop
+             */
+            merchant_slug?: string | null;
+            /**
+             * Offer Type
+             * @enum {string}
+             */
+            offer_type: "INSTANT_DISCOUNT" | "POSTED_CASHBACK";
+            /**
+             * Once Per Card
+             * @default false
+             */
+            once_per_card: boolean;
+            /**
+             * Posting Lag Days
+             * @default 60
+             */
+            posting_lag_days: number;
+            /** Title */
+            title: string;
+            /** Value */
+            value: number | string;
+            /**
+             * Value Type
+             * @enum {string}
+             */
+            value_type: "FLAT" | "PERCENT";
+        };
+        /** OptionResponse */
+        OptionResponse: {
+            /** Amount Payable */
+            amount_payable: string;
+            /** Assumptions */
+            assumptions: components["schemas"]["AssumptionResponse"][];
+            card: components["schemas"]["CardRef"];
+            /** Card Fees */
+            card_fees: string;
+            /** Cashback */
+            cashback: string;
+            /**
+             * Confidence
+             * @enum {string}
+             */
+            confidence: "HIGH" | "MEDIUM" | "LOW";
+            /** Effective Cost */
+            effective_cost: string;
+            /** Effective Cost High */
+            effective_cost_high: string;
+            /** Effective Cost Low */
+            effective_cost_low: string;
+            /** Emi Extra */
+            emi_extra: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Instant Discount */
+            instant_discount: string;
+            /** Is Uncertain */
+            is_uncertain: boolean;
+            /** Notes */
+            notes: string[];
+            /** Offers */
+            offers: string[];
+            /** Points */
+            points: string;
+            /** Points Value */
+            points_value: string;
+            /** Points Valued As */
+            points_valued_as: string | null;
+            /** Posted Offers */
+            posted_offers: string;
+            /** Rejected Offers */
+            rejected_offers: components["schemas"]["RejectedOfferResponse"][];
+            /** Reward Value */
+            reward_value: string;
+            /** Store Balance */
+            store_balance: string;
+            /**
+             * User Card Id
+             * Format: uuid
+             */
+            user_card_id: string;
+        };
         /** Overview */
         Overview: {
             /** Cards Without Rules */
             cards_without_rules: number;
             /** Drafts */
             drafts: components["schemas"]["QueueItem"][];
+            /** Offers Waiting */
+            offers_waiting: number;
             /** Pending Candidates */
             pending_candidates: number;
             /** Published Cards */
@@ -1829,6 +2554,17 @@ export interface components {
             /** Valid To */
             valid_to?: string | null;
         };
+        /** QuestionResponse */
+        QuestionResponse: {
+            /** If Answer */
+            if_answer: boolean;
+            /** Key */
+            key: string;
+            /** Text */
+            text: string;
+            /** Winner Becomes */
+            winner_becomes: string;
+        };
         /** QueueItem */
         QueueItem: {
             /** Author */
@@ -1853,6 +2589,19 @@ export interface components {
             status: string;
             /** Version Number */
             version_number: number;
+        };
+        /** RankingResponse */
+        RankingResponse: {
+            /** Option Ids */
+            option_ids: string[];
+            /** Practically Equal */
+            practically_equal: boolean;
+        };
+        /** RankingsResponse */
+        RankingsResponse: {
+            highest_reward: components["schemas"]["RankingResponse"];
+            lowest_effective_cost: components["schemas"]["RankingResponse"];
+            lowest_payable: components["schemas"]["RankingResponse"];
         };
         /** RedemptionOption */
         "RedemptionOption-Input": {
@@ -1984,6 +2733,34 @@ export interface components {
             restrictions: string;
             source: components["schemas"]["Source"] | null;
         };
+        /** RedemptionValue */
+        RedemptionValue: {
+            /** Availability */
+            availability: string;
+            /** Fee Per Point */
+            fee_per_point: string;
+            /** Gross Per Point */
+            gross_per_point: string;
+            /** Is Chosen */
+            is_chosen: boolean;
+            /** Is Estimate */
+            is_estimate: boolean;
+            /** Is Upper Bound */
+            is_upper_bound: boolean;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Minimum Points */
+            minimum_points?: string | null;
+            /** Net Per Point */
+            net_per_point: string;
+            /** Restrictions */
+            restrictions: string;
+            source?: components["schemas"]["Source"] | null;
+            /** Value */
+            value: string;
+        };
         /** RegisterRequest */
         RegisterRequest: {
             /** Age Confirmed */
@@ -2009,6 +2786,13 @@ export interface components {
         RejectRequest: {
             /** Reason */
             reason: string;
+        };
+        /** RejectedOfferResponse */
+        RejectedOfferResponse: {
+            /** Reason */
+            reason: string;
+            /** Title */
+            title: string;
         };
         /** ResetPasswordRequest */
         ResetPasswordRequest: {
@@ -2110,6 +2894,11 @@ export interface components {
              */
             redemption_options: components["schemas"]["RedemptionOption-Input"][];
             /**
+             * Test Cases
+             * @default []
+             */
+            test_cases: components["schemas"]["TestCase-Input"][];
+            /**
              * Unmodelled Terms
              * @default []
              */
@@ -2156,10 +2945,103 @@ export interface components {
              */
             redemption_options: components["schemas"]["RedemptionOption-Output"][];
             /**
+             * Test Cases
+             * @default []
+             */
+            test_cases: components["schemas"]["TestCase-Output"][];
+            /**
              * Unmodelled Terms
              * @default []
              */
             unmodelled_terms: components["schemas"]["UnmodelledTerm"][];
+        };
+        /** ScenarioPage */
+        ScenarioPage: {
+            /** Items */
+            items: components["schemas"]["ScenarioSummary"][];
+            /** Next Before */
+            next_before: string | null;
+        };
+        /** ScenarioResponse */
+        ScenarioResponse: {
+            /** Amount */
+            amount: string;
+            /** Category */
+            category: string;
+            /** Category Label */
+            category_label: string;
+            /** Channel */
+            channel: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Emi Months */
+            emi_months: number | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Is Latest */
+            is_latest: boolean;
+            /** Merchant Name */
+            merchant_name: string;
+            /** Merchant Slug */
+            merchant_slug: string | null;
+            /** Not Compared */
+            not_compared: components["schemas"]["NotCompared"][];
+            /** Options */
+            options: components["schemas"]["OptionResponse"][];
+            /** Payment Mode */
+            payment_mode: string;
+            /** Product */
+            product: string | null;
+            /**
+             * Purchase Date
+             * Format: date
+             */
+            purchase_date: string;
+            /** Questions */
+            questions: components["schemas"]["QuestionResponse"][];
+            rankings: components["schemas"]["RankingsResponse"];
+            /** Valuation Profile */
+            valuation_profile: string;
+            /** Verified Offers Found */
+            verified_offers_found: number;
+        };
+        /** ScenarioSummary */
+        ScenarioSummary: {
+            /** Amount */
+            amount: string;
+            /** Best Card */
+            best_card: string | null;
+            /** Best Effective Cost */
+            best_effective_cost: string | null;
+            /** Cards Compared */
+            cards_compared: number;
+            /** Category Label */
+            category_label: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Merchant Name */
+            merchant_name: string;
+            /** Product */
+            product: string | null;
+            /**
+             * Purchase Date
+             * Format: date
+             */
+            purchase_date: string;
         };
         /** Source */
         Source: {
@@ -2231,6 +3113,23 @@ export interface components {
             /** Url */
             url: string;
         };
+        /** StepResponse */
+        StepResponse: {
+            /** Amount */
+            amount: string | null;
+            /** Detail */
+            detail: string;
+            /** Kind */
+            kind: string;
+            source: components["schemas"]["Source"] | null;
+            /** Title */
+            title: string;
+            /**
+             * Unit
+             * @enum {string}
+             */
+            unit: "INR" | "POINTS";
+        };
         /** Term */
         Term: {
             /** Conditions */
@@ -2240,6 +3139,112 @@ export interface components {
             /** Key */
             key: string;
             source: components["schemas"]["Source"] | null;
+        };
+        /**
+         * TestCase
+         * @description A purchase with a result worked out by hand from the source. Publishing is blocked when it fails.
+         */
+        "TestCase-Input": {
+            /** Amount */
+            amount: number | string;
+            /** Case Key */
+            case_key: string;
+            /**
+             * Category
+             * @default OTHER
+             */
+            category: string;
+            /**
+             * Channel
+             * @default ONLINE
+             * @enum {string}
+             */
+            channel: "ONLINE" | "OFFLINE";
+            /** Description */
+            description: string;
+            /**
+             * Expected Cashback
+             * @default 0
+             */
+            expected_cashback: number | string;
+            /**
+             * Expected Points
+             * @default 0
+             */
+            expected_points: number | string;
+            /** Facts */
+            facts?: {
+                [key: string]: boolean;
+            };
+            /** Mcc */
+            mcc?: string | null;
+            /** Merchant Slug */
+            merchant_slug?: string | null;
+            /**
+             * Payment Mode
+             * @default FULL
+             * @enum {string}
+             */
+            payment_mode: "FULL" | "NO_COST_EMI" | "STANDARD_EMI";
+            /**
+             * Txn Type
+             * @default PURCHASE
+             * @enum {string}
+             */
+            txn_type: "PURCHASE" | "WALLET_LOAD" | "RENT" | "FUEL" | "GIFT_CARD";
+        };
+        /**
+         * TestCase
+         * @description A purchase with a result worked out by hand from the source. Publishing is blocked when it fails.
+         */
+        "TestCase-Output": {
+            /** Amount */
+            amount: string;
+            /** Case Key */
+            case_key: string;
+            /**
+             * Category
+             * @default OTHER
+             */
+            category: string;
+            /**
+             * Channel
+             * @default ONLINE
+             * @enum {string}
+             */
+            channel: "ONLINE" | "OFFLINE";
+            /** Description */
+            description: string;
+            /**
+             * Expected Cashback
+             * @default 0
+             */
+            expected_cashback: string;
+            /**
+             * Expected Points
+             * @default 0
+             */
+            expected_points: string;
+            /** Facts */
+            facts?: {
+                [key: string]: boolean;
+            };
+            /** Mcc */
+            mcc?: string | null;
+            /** Merchant Slug */
+            merchant_slug?: string | null;
+            /**
+             * Payment Mode
+             * @default FULL
+             * @enum {string}
+             */
+            payment_mode: "FULL" | "NO_COST_EMI" | "STANDARD_EMI";
+            /**
+             * Txn Type
+             * @default PURCHASE
+             * @enum {string}
+             */
+            txn_type: "PURCHASE" | "WALLET_LOAD" | "RENT" | "FUEL" | "GIFT_CARD";
         };
         /** TextSourceRequest */
         TextSourceRequest: {
@@ -2375,6 +3380,46 @@ export interface components {
             msg: string;
             /** Error Type */
             type: string;
+        };
+        /** ValuateRequest */
+        ValuateRequest: {
+            /** Card Slug */
+            card_slug: string;
+            /** Custom Inr Per Point */
+            custom_inr_per_point?: number | string | null;
+            /** Points */
+            points: number | string;
+            /** Valuation Profile */
+            valuation_profile?: ("CONSERVATIVE" | "PRACTICAL" | "TRAVEL" | "CUSTOM") | null;
+        };
+        /** ValuationResponse */
+        ValuationResponse: {
+            card: components["schemas"]["CardRef"];
+            /** Highest */
+            highest: string;
+            /** Lowest */
+            lowest: string;
+            /** Notes */
+            notes: string[];
+            /** Options */
+            options: components["schemas"]["RedemptionValue"][];
+            /** Per Point */
+            per_point: string;
+            /** Points */
+            points: string;
+            /** Points Expiry Months */
+            points_expiry_months: number | null;
+            /** Profile */
+            profile: string;
+            /**
+             * Rules Last Verified On
+             * Format: date
+             */
+            rules_last_verified_on: string;
+            /** Value */
+            value: string;
+            /** Valued As */
+            valued_as: string | null;
         };
         /** Verification */
         Verification: {
@@ -2882,6 +3927,341 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AdminIssuer"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_list_merchants: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MerchantResponse"][];
+                };
+            };
+        };
+    };
+    admin_list_offers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminOffer"][];
+                };
+            };
+        };
+    };
+    admin_create_offer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OfferRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminOffer"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_read_offer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                offer_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminOffer"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_update_offer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                offer_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OfferRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminOffer"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_delete_offer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                offer_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_set_compatibility: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                offer_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CompatibilityRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminOffer"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_publish_offer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                offer_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminOffer"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_reject_offer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                offer_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RejectRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminOffer"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_submit_offer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                offer_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminOffer"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_withdraw_offer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                offer_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RejectRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminOffer"];
                 };
             };
             /** @description Validation Error */
@@ -3789,6 +5169,68 @@ export interface operations {
             };
         };
     };
+    cards_redemption_options: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                card_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RedemptionTerm"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cards_card_rules: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                card_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardTerms"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     merchants_list_categories: {
         parameters: {
             query?: never;
@@ -3805,6 +5247,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CategoryResponse"][];
+                };
+            };
+        };
+    };
+    dashboard_read_dashboard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DashboardResponse"];
                 };
             };
         };
@@ -3849,6 +5311,265 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MerchantResponse"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    purchases_compare: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CompareRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScenarioResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    purchases_history: {
+        parameters: {
+            query?: {
+                before?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScenarioPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    purchases_limits: {
+        parameters: {
+            query?: {
+                on?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LimitResponse"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    purchases_read_comparison: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                scenario_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScenarioResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    purchases_answer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                scenario_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnswersRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScenarioResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    purchases_explanation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                scenario_id: string;
+                option_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExplanationResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    purchases_reword: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                scenario_id: string;
+                option_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExplanationResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    rewards_valuate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ValuateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValuationResponse"];
                 };
             };
             /** @description Validation Error */

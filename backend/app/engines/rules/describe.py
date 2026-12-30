@@ -28,6 +28,10 @@ def humanise(code: str) -> str:
     return code.replace("_", " ").replace("-", " ").lower()
 
 
+def lower_first(text: str) -> str:
+    return text[:1].lower() + text[1:]
+
+
 def join(items: list[str], word: str = "or") -> str:
     if len(items) <= 1:
         return "".join(items)

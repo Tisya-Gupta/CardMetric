@@ -13,6 +13,7 @@ from app.engines.rules.models import RuleContent
 from app.models import CardProduct, CardRuleVersion, Merchant, User, UserCard
 from app.repositories import knowledge
 from app.schemas import cards as s
+from app.services.engine_inputs import to_source
 
 STALE_AFTER_DAYS = 90
 
@@ -64,13 +65,7 @@ def describe_content(db: Session, content: RuleContent) -> s.CardTerms:
     cited = knowledge.citations(db, citation_ids(content))
 
     def source(citation_id: UUID | None) -> s.Source | None:
-        citation = cited.get(citation_id) if citation_id else None
-        if citation is None:
-            return None
-        return s.Source(
-            title=citation.document.title, url=citation.document.url, page=citation.page,
-            quote=citation.quoted_text, retrieved_on=citation.document.retrieved_at.date(),
-        )  # fmt: skip
+        return to_source(cited.get(citation_id) if citation_id else None)
 
     def conditions(items) -> list[str]:
         return [describe.condition(c, content, names) for c in items]

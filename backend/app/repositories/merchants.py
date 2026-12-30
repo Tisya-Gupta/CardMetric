@@ -1,6 +1,6 @@
 from collections.abc import Sequence
 
-from sqlalchemy import or_, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from app.models import Merchant, MerchantAlias, SpendCategory
@@ -17,6 +17,15 @@ def search(db: Session, text: str, limit: int = 20) -> Sequence[Merchant]:
 
 def by_slug(db: Session, slug: str) -> Merchant | None:
     return db.scalar(select(Merchant).where(Merchant.slug == slug))
+
+
+def by_name(db: Session, name: str) -> Merchant | None:
+    """A typed name that is exactly a known shop or one of its aliases."""
+    name = name.strip().lower()
+    aliases = select(MerchantAlias.merchant_id).where(func.lower(MerchantAlias.alias) == name)
+    return db.scalar(
+        select(Merchant).where(or_(func.lower(Merchant.name) == name, Merchant.id.in_(aliases))).limit(1)
+    )
 
 
 def categories(db: Session) -> Sequence[SpendCategory]:

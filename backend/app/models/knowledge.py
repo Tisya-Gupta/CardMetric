@@ -132,6 +132,9 @@ class CardRuleVersion(HasId, Base):
     unmodelled_terms: Mapped[list["UnmodelledTermRow"]] = relationship(
         order_by="UnmodelledTermRow.position", cascade="all, delete-orphan"
     )
+    test_cases: Mapped[list["RuleTestCaseRow"]] = relationship(
+        order_by="RuleTestCaseRow.position", cascade="all, delete-orphan"
+    )
     verifications: Mapped[list["RuleVersionVerification"]] = relationship(
         order_by="RuleVersionVerification.verified_at.desc()"
     )
@@ -274,6 +277,27 @@ class UnmodelledTermRow(VersionChild, Base):
     description: Mapped[str] = mapped_column(String(400))
     impact: Mapped[str] = mapped_column(String(15))
     citation_id: Mapped[UUID | None] = mapped_column(ForeignKey("source_citations.id", ondelete="RESTRICT"))
+
+
+class RuleTestCaseRow(VersionChild, Base):
+    """A purchase worked out by hand. A version whose rules give another result cannot be published."""
+
+    __tablename__ = "rule_test_cases"
+    __table_args__ = (UniqueConstraint("rule_version_id", "case_key"),)
+
+    rule_version_id: Mapped[UUID] = mapped_column(ForeignKey("card_rule_versions.id", ondelete="CASCADE"))
+    case_key: Mapped[str] = mapped_column(String(60))
+    description: Mapped[str] = mapped_column(String(200))
+    amount: Mapped[Decimal] = mapped_column(INR)
+    merchant_slug: Mapped[str | None] = mapped_column(String(80))
+    category: Mapped[str] = mapped_column(String(60))
+    channel: Mapped[str] = mapped_column(String(10))
+    txn_type: Mapped[str] = mapped_column(String(15))
+    payment_mode: Mapped[str] = mapped_column(String(15))
+    mcc: Mapped[str | None] = mapped_column(String(4))
+    facts: Mapped[dict[str, bool]] = mapped_column(JSONB)
+    expected_points: Mapped[Decimal] = mapped_column(QTY)
+    expected_cashback: Mapped[Decimal] = mapped_column(INR)
 
 
 class RuleVersionVerification(HasId, Base):

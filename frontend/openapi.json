@@ -310,6 +310,241 @@
         "title": "AdminIssuer",
         "type": "object"
       },
+      "AdminOffer": {
+        "properties": {
+          "author": {
+            "title": "Author",
+            "type": "string"
+          },
+          "can_review": {
+            "title": "Can Review",
+            "type": "boolean"
+          },
+          "card_rewards_policy": {
+            "title": "Card Rewards Policy",
+            "type": "string"
+          },
+          "citation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CitationResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "combines_with": {
+            "items": {
+              "$ref": "#/components/schemas/CompatibleOffer"
+            },
+            "title": "Combines With",
+            "type": "array"
+          },
+          "condition_texts": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Condition Texts",
+            "type": "array"
+          },
+          "conditions": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "AMOUNT_AT_LEAST": "#/components/schemas/AmountAtLeast-Output",
+                  "AMOUNT_AT_MOST": "#/components/schemas/AmountAtMost-Output",
+                  "CARD_IN": "#/components/schemas/CardIn",
+                  "CATEGORY_IN": "#/components/schemas/CategoryIn",
+                  "CHANNEL_IN": "#/components/schemas/ChannelIn",
+                  "DATE_WITHIN": "#/components/schemas/DateWithin",
+                  "DAY_OF_WEEK_IN": "#/components/schemas/DayOfWeekIn",
+                  "EMI_TENURE_IN": "#/components/schemas/EmiTenureIn",
+                  "ISSUER_IN": "#/components/schemas/IssuerIn",
+                  "MCC_IN_SET": "#/components/schemas/MccInSet",
+                  "MERCHANT_IN_SET": "#/components/schemas/MerchantInSet",
+                  "NETWORK_IN": "#/components/schemas/NetworkIn",
+                  "PAYMENT_MODE_IN": "#/components/schemas/PaymentModeIn",
+                  "TXN_TYPE_IN": "#/components/schemas/TxnTypeIn",
+                  "USER_FACT_EQUALS": "#/components/schemas/UserFactEquals"
+                },
+                "propertyName": "type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/MerchantInSet"
+                },
+                {
+                  "$ref": "#/components/schemas/MccInSet"
+                },
+                {
+                  "$ref": "#/components/schemas/CategoryIn"
+                },
+                {
+                  "$ref": "#/components/schemas/ChannelIn"
+                },
+                {
+                  "$ref": "#/components/schemas/TxnTypeIn"
+                },
+                {
+                  "$ref": "#/components/schemas/PaymentModeIn"
+                },
+                {
+                  "$ref": "#/components/schemas/AmountAtLeast-Output"
+                },
+                {
+                  "$ref": "#/components/schemas/AmountAtMost-Output"
+                },
+                {
+                  "$ref": "#/components/schemas/DateWithin"
+                },
+                {
+                  "$ref": "#/components/schemas/DayOfWeekIn"
+                },
+                {
+                  "$ref": "#/components/schemas/UserFactEquals"
+                },
+                {
+                  "$ref": "#/components/schemas/IssuerIn"
+                },
+                {
+                  "$ref": "#/components/schemas/CardIn"
+                },
+                {
+                  "$ref": "#/components/schemas/NetworkIn"
+                },
+                {
+                  "$ref": "#/components/schemas/EmiTenureIn"
+                }
+              ]
+            },
+            "title": "Conditions",
+            "type": "array"
+          },
+          "first_day": {
+            "format": "date",
+            "title": "First Day",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_demo": {
+            "title": "Is Demo",
+            "type": "boolean"
+          },
+          "is_mine": {
+            "title": "Is Mine",
+            "type": "boolean"
+          },
+          "last_day": {
+            "format": "date",
+            "title": "Last Day",
+            "type": "string"
+          },
+          "max_benefit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Benefit"
+          },
+          "merchant_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Merchant Name"
+          },
+          "merchant_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Merchant Slug"
+          },
+          "offer_type": {
+            "title": "Offer Type",
+            "type": "string"
+          },
+          "once_per_card": {
+            "title": "Once Per Card",
+            "type": "boolean"
+          },
+          "posting_lag_days": {
+            "title": "Posting Lag Days",
+            "type": "integer"
+          },
+          "rejection_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rejection Reason"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          },
+          "value_type": {
+            "title": "Value Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "merchant_slug",
+          "merchant_name",
+          "offer_type",
+          "value_type",
+          "value",
+          "max_benefit",
+          "conditions",
+          "condition_texts",
+          "once_per_card",
+          "card_rewards_policy",
+          "first_day",
+          "last_day",
+          "posting_lag_days",
+          "status",
+          "rejection_reason",
+          "is_demo",
+          "author",
+          "is_mine",
+          "can_review",
+          "citation",
+          "combines_with"
+        ],
+        "title": "AdminOffer",
+        "type": "object"
+      },
       "AdminResponse": {
         "properties": {
           "display_name": {
@@ -494,6 +729,64 @@
           "amount"
         ],
         "title": "AmountAtMost",
+        "type": "object"
+      },
+      "AnswersRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "answers": {
+            "maxProperties": 20,
+            "minProperties": 1,
+            "patternProperties": {
+              "^(FACT|OFFER_USED|CAP_REACHED):[A-Za-z0-9_:-]{3,160}$": {
+                "type": "boolean"
+              }
+            },
+            "title": "Answers",
+            "type": "object"
+          }
+        },
+        "required": [
+          "answers"
+        ],
+        "title": "AnswersRequest",
+        "type": "object"
+      },
+      "AssumptionResponse": {
+        "properties": {
+          "key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Key"
+          },
+          "question": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Question"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "key",
+          "question"
+        ],
+        "title": "AssumptionResponse",
         "type": "object"
       },
       "AuditEntry": {
@@ -722,6 +1015,41 @@
         "title": "CandidateResponse",
         "type": "object"
       },
+      "CapUsageIn": {
+        "additionalProperties": false,
+        "properties": {
+          "cap_key": {
+            "maxLength": 60,
+            "title": "Cap Key",
+            "type": "string"
+          },
+          "card_id": {
+            "format": "uuid",
+            "title": "Card Id",
+            "type": "string"
+          },
+          "used": {
+            "anyOf": [
+              {
+                "maximum": 1000000000.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Used"
+          }
+        },
+        "required": [
+          "card_id",
+          "cap_key",
+          "used"
+        ],
+        "title": "CapUsageIn",
+        "type": "object"
+      },
       "CardDetails": {
         "properties": {
           "held_card_id": {
@@ -851,6 +1179,44 @@
           "cards"
         ],
         "title": "CardIn",
+        "type": "object"
+      },
+      "CardRef": {
+        "properties": {
+          "is_demo": {
+            "title": "Is Demo",
+            "type": "boolean"
+          },
+          "issuer": {
+            "title": "Issuer",
+            "type": "string"
+          },
+          "issuer_code": {
+            "title": "Issuer Code",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "network": {
+            "title": "Network",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "issuer",
+          "issuer_code",
+          "network",
+          "is_demo"
+        ],
+        "title": "CardRef",
         "type": "object"
       },
       "CardRequest": {
@@ -1318,6 +1684,51 @@
         "title": "ChannelIn",
         "type": "object"
       },
+      "CheckoutOfferIn": {
+        "additionalProperties": false,
+        "description": "An offer the user saw at the shop. We calculate with it and mark it as not verified.",
+        "properties": {
+          "amount": {
+            "anyOf": [
+              {
+                "maximum": 10000000.0,
+                "minimum": 1.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Amount"
+          },
+          "card_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Card Id"
+          },
+          "kind": {
+            "enum": [
+              "INSTANT_DISCOUNT",
+              "POSTED_CASHBACK"
+            ],
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "amount"
+        ],
+        "title": "CheckoutOfferIn",
+        "type": "object"
+      },
       "CitationRequest": {
         "additionalProperties": false,
         "properties": {
@@ -1396,6 +1807,217 @@
         "title": "CitationResponse",
         "type": "object"
       },
+      "CompareRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "anyOf": [
+              {
+                "maximum": 10000000.0,
+                "minimum": 1.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Amount"
+          },
+          "cap_usage": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/CapUsageIn"
+            },
+            "maxItems": 20,
+            "title": "Cap Usage",
+            "type": "array"
+          },
+          "card_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "maxItems": 10,
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Card Ids"
+          },
+          "category": {
+            "maxLength": 40,
+            "title": "Category",
+            "type": "string"
+          },
+          "channel": {
+            "default": "ONLINE",
+            "enum": [
+              "ONLINE",
+              "OFFLINE"
+            ],
+            "title": "Channel",
+            "type": "string"
+          },
+          "checkout_offer": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CheckoutOfferIn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "emi_months": {
+            "anyOf": [
+              {
+                "enum": [
+                  3,
+                  6,
+                  9,
+                  12
+                ],
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Emi Months"
+          },
+          "merchant_name": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 2,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Merchant Name"
+          },
+          "merchant_slug": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Merchant Slug"
+          },
+          "payment_mode": {
+            "default": "FULL",
+            "enum": [
+              "FULL",
+              "NO_COST_EMI"
+            ],
+            "title": "Payment Mode",
+            "type": "string"
+          },
+          "product": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product"
+          },
+          "purchase_date": {
+            "format": "date",
+            "title": "Purchase Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "category",
+          "amount",
+          "purchase_date"
+        ],
+        "title": "CompareRequest",
+        "type": "object"
+      },
+      "CompatibilityRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "combine": {
+            "title": "Combine",
+            "type": "boolean"
+          },
+          "other_offer_id": {
+            "format": "uuid",
+            "title": "Other Offer Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "other_offer_id",
+          "combine"
+        ],
+        "title": "CompatibilityRequest",
+        "type": "object"
+      },
+      "CompatibleOffer": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "CompatibleOffer",
+        "type": "object"
+      },
+      "ConditionResponse": {
+        "properties": {
+          "result": {
+            "enum": [
+              "TRUE",
+              "FALSE",
+              "UNKNOWN"
+            ],
+            "title": "Result",
+            "type": "string"
+          },
+          "subject": {
+            "title": "Subject",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "subject",
+          "text",
+          "result"
+        ],
+        "title": "ConditionResponse",
+        "type": "object"
+      },
       "ConsentsRequest": {
         "additionalProperties": false,
         "properties": {
@@ -1461,6 +2083,32 @@
           "change_summary"
         ],
         "title": "CreateVersionRequest",
+        "type": "object"
+      },
+      "DashboardResponse": {
+        "properties": {
+          "cards_held": {
+            "title": "Cards Held",
+            "type": "integer"
+          },
+          "cards_without_rules": {
+            "title": "Cards Without Rules",
+            "type": "integer"
+          },
+          "recent_comparisons": {
+            "items": {
+              "$ref": "#/components/schemas/ScenarioSummary"
+            },
+            "title": "Recent Comparisons",
+            "type": "array"
+          }
+        },
+        "required": [
+          "cards_held",
+          "cards_without_rules",
+          "recent_comparisons"
+        ],
+        "title": "DashboardResponse",
         "type": "object"
       },
       "DateWithin": {
@@ -2377,6 +3025,121 @@
         "title": "ExclusionRule",
         "type": "object"
       },
+      "ExplanationResponse": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "string"
+          },
+          "can_reword": {
+            "title": "Can Reword",
+            "type": "boolean"
+          },
+          "conditions": {
+            "items": {
+              "$ref": "#/components/schemas/ConditionResponse"
+            },
+            "title": "Conditions",
+            "type": "array"
+          },
+          "disclaimer": {
+            "title": "Disclaimer",
+            "type": "string"
+          },
+          "engine_version": {
+            "title": "Engine Version",
+            "type": "string"
+          },
+          "merchant_name": {
+            "title": "Merchant Name",
+            "type": "string"
+          },
+          "official_terms_url": {
+            "title": "Official Terms Url",
+            "type": "string"
+          },
+          "option": {
+            "$ref": "#/components/schemas/OptionResponse"
+          },
+          "point_values": {
+            "items": {
+              "$ref": "#/components/schemas/RedemptionValue"
+            },
+            "title": "Point Values",
+            "type": "array"
+          },
+          "purchase_date": {
+            "format": "date",
+            "title": "Purchase Date",
+            "type": "string"
+          },
+          "reworded_summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reworded Summary"
+          },
+          "rules_last_verified_on": {
+            "format": "date",
+            "title": "Rules Last Verified On",
+            "type": "string"
+          },
+          "rules_valid_from": {
+            "format": "date",
+            "title": "Rules Valid From",
+            "type": "string"
+          },
+          "rules_version": {
+            "title": "Rules Version",
+            "type": "integer"
+          },
+          "scenario_id": {
+            "format": "uuid",
+            "title": "Scenario Id",
+            "type": "string"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/StepResponse"
+            },
+            "title": "Steps",
+            "type": "array"
+          },
+          "summary": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Summary",
+            "type": "array"
+          }
+        },
+        "required": [
+          "option",
+          "scenario_id",
+          "merchant_name",
+          "amount",
+          "purchase_date",
+          "summary",
+          "reworded_summary",
+          "can_reword",
+          "steps",
+          "conditions",
+          "point_values",
+          "rules_version",
+          "rules_valid_from",
+          "rules_last_verified_on",
+          "engine_version",
+          "official_terms_url",
+          "disclaimer"
+        ],
+        "title": "ExplanationResponse",
+        "type": "object"
+      },
       "FactsRequest": {
         "additionalProperties": false,
         "properties": {
@@ -2785,6 +3548,72 @@
         "title": "IssuerResponse",
         "type": "object"
       },
+      "LimitResponse": {
+        "description": "A monthly or yearly limit of a held card, and how much of it we think is used.",
+        "properties": {
+          "cap_key": {
+            "title": "Cap Key",
+            "type": "string"
+          },
+          "card_id": {
+            "format": "uuid",
+            "title": "Card Id",
+            "type": "string"
+          },
+          "card_name": {
+            "title": "Card Name",
+            "type": "string"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "string"
+          },
+          "limit_text": {
+            "title": "Limit Text",
+            "type": "string"
+          },
+          "period_ends_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Period Ends On"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "unit": {
+            "enum": [
+              "POINTS",
+              "INR"
+            ],
+            "title": "Unit",
+            "type": "string"
+          },
+          "used": {
+            "title": "Used",
+            "type": "string"
+          }
+        },
+        "required": [
+          "card_id",
+          "card_name",
+          "cap_key",
+          "title",
+          "limit_text",
+          "limit",
+          "unit",
+          "used"
+        ],
+        "title": "LimitResponse",
+        "type": "object"
+      },
       "LinkResponse": {
         "properties": {
           "local_link": {
@@ -2960,6 +3789,369 @@
         "title": "NetworkIn",
         "type": "object"
       },
+      "NotCompared": {
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/CardRef"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "card",
+          "reason"
+        ],
+        "title": "NotCompared",
+        "type": "object"
+      },
+      "OfferRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "card_rewards_policy": {
+            "default": "REWARDS_ON_NET",
+            "enum": [
+              "REWARDS_ON_NET",
+              "REWARDS_ON_GROSS",
+              "NO_CARD_REWARDS"
+            ],
+            "title": "Card Rewards Policy",
+            "type": "string"
+          },
+          "citation_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Citation Id"
+          },
+          "conditions": {
+            "default": [],
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "AMOUNT_AT_LEAST": "#/components/schemas/AmountAtLeast-Input",
+                  "AMOUNT_AT_MOST": "#/components/schemas/AmountAtMost-Input",
+                  "CARD_IN": "#/components/schemas/CardIn",
+                  "CATEGORY_IN": "#/components/schemas/CategoryIn",
+                  "CHANNEL_IN": "#/components/schemas/ChannelIn",
+                  "DATE_WITHIN": "#/components/schemas/DateWithin",
+                  "DAY_OF_WEEK_IN": "#/components/schemas/DayOfWeekIn",
+                  "EMI_TENURE_IN": "#/components/schemas/EmiTenureIn",
+                  "ISSUER_IN": "#/components/schemas/IssuerIn",
+                  "MCC_IN_SET": "#/components/schemas/MccInSet",
+                  "MERCHANT_IN_SET": "#/components/schemas/MerchantInSet",
+                  "NETWORK_IN": "#/components/schemas/NetworkIn",
+                  "PAYMENT_MODE_IN": "#/components/schemas/PaymentModeIn",
+                  "TXN_TYPE_IN": "#/components/schemas/TxnTypeIn",
+                  "USER_FACT_EQUALS": "#/components/schemas/UserFactEquals"
+                },
+                "propertyName": "type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/MerchantInSet"
+                },
+                {
+                  "$ref": "#/components/schemas/MccInSet"
+                },
+                {
+                  "$ref": "#/components/schemas/CategoryIn"
+                },
+                {
+                  "$ref": "#/components/schemas/ChannelIn"
+                },
+                {
+                  "$ref": "#/components/schemas/TxnTypeIn"
+                },
+                {
+                  "$ref": "#/components/schemas/PaymentModeIn"
+                },
+                {
+                  "$ref": "#/components/schemas/AmountAtLeast-Input"
+                },
+                {
+                  "$ref": "#/components/schemas/AmountAtMost-Input"
+                },
+                {
+                  "$ref": "#/components/schemas/DateWithin"
+                },
+                {
+                  "$ref": "#/components/schemas/DayOfWeekIn"
+                },
+                {
+                  "$ref": "#/components/schemas/UserFactEquals"
+                },
+                {
+                  "$ref": "#/components/schemas/IssuerIn"
+                },
+                {
+                  "$ref": "#/components/schemas/CardIn"
+                },
+                {
+                  "$ref": "#/components/schemas/NetworkIn"
+                },
+                {
+                  "$ref": "#/components/schemas/EmiTenureIn"
+                }
+              ]
+            },
+            "maxItems": 12,
+            "title": "Conditions",
+            "type": "array"
+          },
+          "first_day": {
+            "format": "date",
+            "title": "First Day",
+            "type": "string"
+          },
+          "last_day": {
+            "format": "date",
+            "title": "Last Day",
+            "type": "string"
+          },
+          "max_benefit": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 1000000.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Benefit"
+          },
+          "merchant_slug": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Empty: valid at every shop",
+            "title": "Merchant Slug"
+          },
+          "offer_type": {
+            "enum": [
+              "INSTANT_DISCOUNT",
+              "POSTED_CASHBACK"
+            ],
+            "title": "Offer Type",
+            "type": "string"
+          },
+          "once_per_card": {
+            "default": false,
+            "title": "Once Per Card",
+            "type": "boolean"
+          },
+          "posting_lag_days": {
+            "default": 60,
+            "maximum": 365.0,
+            "minimum": 0.0,
+            "title": "Posting Lag Days",
+            "type": "integer"
+          },
+          "title": {
+            "maxLength": 120,
+            "minLength": 5,
+            "title": "Title",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 1000000.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Value"
+          },
+          "value_type": {
+            "enum": [
+              "FLAT",
+              "PERCENT"
+            ],
+            "title": "Value Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "offer_type",
+          "value_type",
+          "value",
+          "first_day",
+          "last_day"
+        ],
+        "title": "OfferRequest",
+        "type": "object"
+      },
+      "OptionResponse": {
+        "properties": {
+          "amount_payable": {
+            "title": "Amount Payable",
+            "type": "string"
+          },
+          "assumptions": {
+            "items": {
+              "$ref": "#/components/schemas/AssumptionResponse"
+            },
+            "title": "Assumptions",
+            "type": "array"
+          },
+          "card": {
+            "$ref": "#/components/schemas/CardRef"
+          },
+          "card_fees": {
+            "title": "Card Fees",
+            "type": "string"
+          },
+          "cashback": {
+            "title": "Cashback",
+            "type": "string"
+          },
+          "confidence": {
+            "enum": [
+              "HIGH",
+              "MEDIUM",
+              "LOW"
+            ],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "effective_cost": {
+            "title": "Effective Cost",
+            "type": "string"
+          },
+          "effective_cost_high": {
+            "title": "Effective Cost High",
+            "type": "string"
+          },
+          "effective_cost_low": {
+            "title": "Effective Cost Low",
+            "type": "string"
+          },
+          "emi_extra": {
+            "title": "Emi Extra",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "instant_discount": {
+            "title": "Instant Discount",
+            "type": "string"
+          },
+          "is_uncertain": {
+            "title": "Is Uncertain",
+            "type": "boolean"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "offers": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Offers",
+            "type": "array"
+          },
+          "points": {
+            "title": "Points",
+            "type": "string"
+          },
+          "points_value": {
+            "title": "Points Value",
+            "type": "string"
+          },
+          "points_valued_as": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Points Valued As"
+          },
+          "posted_offers": {
+            "title": "Posted Offers",
+            "type": "string"
+          },
+          "rejected_offers": {
+            "items": {
+              "$ref": "#/components/schemas/RejectedOfferResponse"
+            },
+            "title": "Rejected Offers",
+            "type": "array"
+          },
+          "reward_value": {
+            "title": "Reward Value",
+            "type": "string"
+          },
+          "store_balance": {
+            "title": "Store Balance",
+            "type": "string"
+          },
+          "user_card_id": {
+            "format": "uuid",
+            "title": "User Card Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "user_card_id",
+          "card",
+          "confidence",
+          "is_uncertain",
+          "offers",
+          "amount_payable",
+          "instant_discount",
+          "card_fees",
+          "emi_extra",
+          "points",
+          "points_value",
+          "points_valued_as",
+          "cashback",
+          "store_balance",
+          "posted_offers",
+          "reward_value",
+          "effective_cost",
+          "effective_cost_low",
+          "effective_cost_high",
+          "assumptions",
+          "notes",
+          "rejected_offers"
+        ],
+        "title": "OptionResponse",
+        "type": "object"
+      },
       "Overview": {
         "properties": {
           "cards_without_rules": {
@@ -2972,6 +4164,10 @@
             },
             "title": "Drafts",
             "type": "array"
+          },
+          "offers_waiting": {
+            "title": "Offers Waiting",
+            "type": "integer"
           },
           "pending_candidates": {
             "title": "Pending Candidates",
@@ -3002,7 +4198,8 @@
           "stale_cards",
           "cards_without_rules",
           "published_cards",
-          "pending_candidates"
+          "pending_candidates",
+          "offers_waiting"
         ],
         "title": "Overview",
         "type": "object"
@@ -3126,6 +4323,34 @@
         "title": "PublishRequest",
         "type": "object"
       },
+      "QuestionResponse": {
+        "properties": {
+          "if_answer": {
+            "title": "If Answer",
+            "type": "boolean"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "winner_becomes": {
+            "title": "Winner Becomes",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "text",
+          "if_answer",
+          "winner_becomes"
+        ],
+        "title": "QuestionResponse",
+        "type": "object"
+      },
       "QueueItem": {
         "properties": {
           "author": {
@@ -3174,6 +4399,48 @@
           "is_mine"
         ],
         "title": "QueueItem",
+        "type": "object"
+      },
+      "RankingResponse": {
+        "properties": {
+          "option_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "title": "Option Ids",
+            "type": "array"
+          },
+          "practically_equal": {
+            "title": "Practically Equal",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "option_ids",
+          "practically_equal"
+        ],
+        "title": "RankingResponse",
+        "type": "object"
+      },
+      "RankingsResponse": {
+        "properties": {
+          "highest_reward": {
+            "$ref": "#/components/schemas/RankingResponse"
+          },
+          "lowest_effective_cost": {
+            "$ref": "#/components/schemas/RankingResponse"
+          },
+          "lowest_payable": {
+            "$ref": "#/components/schemas/RankingResponse"
+          }
+        },
+        "required": [
+          "lowest_payable",
+          "highest_reward",
+          "lowest_effective_cost"
+        ],
+        "title": "RankingsResponse",
         "type": "object"
       },
       "RedemptionOption-Input": {
@@ -3567,6 +4834,90 @@
         "title": "RedemptionTerm",
         "type": "object"
       },
+      "RedemptionValue": {
+        "properties": {
+          "availability": {
+            "title": "Availability",
+            "type": "string"
+          },
+          "fee_per_point": {
+            "title": "Fee Per Point",
+            "type": "string"
+          },
+          "gross_per_point": {
+            "title": "Gross Per Point",
+            "type": "string"
+          },
+          "is_chosen": {
+            "title": "Is Chosen",
+            "type": "boolean"
+          },
+          "is_estimate": {
+            "title": "Is Estimate",
+            "type": "boolean"
+          },
+          "is_upper_bound": {
+            "title": "Is Upper Bound",
+            "type": "boolean"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "minimum_points": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minimum Points"
+          },
+          "net_per_point": {
+            "title": "Net Per Point",
+            "type": "string"
+          },
+          "restrictions": {
+            "title": "Restrictions",
+            "type": "string"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Source"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "net_per_point",
+          "gross_per_point",
+          "fee_per_point",
+          "value",
+          "is_chosen",
+          "is_upper_bound",
+          "is_estimate",
+          "availability",
+          "restrictions"
+        ],
+        "title": "RedemptionValue",
+        "type": "object"
+      },
       "RegisterRequest": {
         "additionalProperties": false,
         "properties": {
@@ -3625,6 +4976,24 @@
           "reason"
         ],
         "title": "RejectRequest",
+        "type": "object"
+      },
+      "RejectedOfferResponse": {
+        "properties": {
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "reason"
+        ],
+        "title": "RejectedOfferResponse",
         "type": "object"
       },
       "ResetPasswordRequest": {
@@ -3863,6 +5232,15 @@
             "title": "Redemption Options",
             "type": "array"
           },
+          "test_cases": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/TestCase-Input"
+            },
+            "maxItems": 40,
+            "title": "Test Cases",
+            "type": "array"
+          },
           "unmodelled_terms": {
             "default": [],
             "items": {
@@ -3964,6 +5342,15 @@
             "title": "Redemption Options",
             "type": "array"
           },
+          "test_cases": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/TestCase-Output"
+            },
+            "maxItems": 40,
+            "title": "Test Cases",
+            "type": "array"
+          },
           "unmodelled_terms": {
             "default": [],
             "items": {
@@ -3975,6 +5362,252 @@
           }
         },
         "title": "RuleContent",
+        "type": "object"
+      },
+      "ScenarioPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ScenarioSummary"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_before": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Before"
+          }
+        },
+        "required": [
+          "items",
+          "next_before"
+        ],
+        "title": "ScenarioPage",
+        "type": "object"
+      },
+      "ScenarioResponse": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "string"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "category_label": {
+            "title": "Category Label",
+            "type": "string"
+          },
+          "channel": {
+            "title": "Channel",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "emi_months": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Emi Months"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_latest": {
+            "title": "Is Latest",
+            "type": "boolean"
+          },
+          "merchant_name": {
+            "title": "Merchant Name",
+            "type": "string"
+          },
+          "merchant_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Merchant Slug"
+          },
+          "not_compared": {
+            "items": {
+              "$ref": "#/components/schemas/NotCompared"
+            },
+            "title": "Not Compared",
+            "type": "array"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/OptionResponse"
+            },
+            "title": "Options",
+            "type": "array"
+          },
+          "payment_mode": {
+            "title": "Payment Mode",
+            "type": "string"
+          },
+          "product": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product"
+          },
+          "purchase_date": {
+            "format": "date",
+            "title": "Purchase Date",
+            "type": "string"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/QuestionResponse"
+            },
+            "title": "Questions",
+            "type": "array"
+          },
+          "rankings": {
+            "$ref": "#/components/schemas/RankingsResponse"
+          },
+          "valuation_profile": {
+            "title": "Valuation Profile",
+            "type": "string"
+          },
+          "verified_offers_found": {
+            "title": "Verified Offers Found",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "created_at",
+          "product",
+          "merchant_slug",
+          "merchant_name",
+          "category",
+          "category_label",
+          "amount",
+          "purchase_date",
+          "channel",
+          "payment_mode",
+          "emi_months",
+          "options",
+          "not_compared",
+          "rankings",
+          "questions",
+          "verified_offers_found",
+          "valuation_profile",
+          "is_latest"
+        ],
+        "title": "ScenarioResponse",
+        "type": "object"
+      },
+      "ScenarioSummary": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "string"
+          },
+          "best_card": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Best Card"
+          },
+          "best_effective_cost": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Best Effective Cost"
+          },
+          "cards_compared": {
+            "title": "Cards Compared",
+            "type": "integer"
+          },
+          "category_label": {
+            "title": "Category Label",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "merchant_name": {
+            "title": "Merchant Name",
+            "type": "string"
+          },
+          "product": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product"
+          },
+          "purchase_date": {
+            "format": "date",
+            "title": "Purchase Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "created_at",
+          "product",
+          "merchant_name",
+          "category_label",
+          "amount",
+          "purchase_date",
+          "best_card",
+          "best_effective_cost",
+          "cards_compared"
+        ],
+        "title": "ScenarioSummary",
         "type": "object"
       },
       "Source": {
@@ -4141,6 +5774,61 @@
         "title": "SourceListItem",
         "type": "object"
       },
+      "StepResponse": {
+        "properties": {
+          "amount": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Source"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "unit": {
+            "enum": [
+              "INR",
+              "POINTS"
+            ],
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "title",
+          "detail",
+          "amount",
+          "unit",
+          "source"
+        ],
+        "title": "StepResponse",
+        "type": "object"
+      },
       "Term": {
         "properties": {
           "conditions": {
@@ -4176,6 +5864,249 @@
           "source"
         ],
         "title": "Term",
+        "type": "object"
+      },
+      "TestCase-Input": {
+        "additionalProperties": false,
+        "description": "A purchase with a result worked out by hand from the source. Publishing is blocked when it fails.",
+        "properties": {
+          "amount": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 10000000.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Amount"
+          },
+          "case_key": {
+            "pattern": "^[a-z][a-z0-9_]{1,59}$",
+            "title": "Case Key",
+            "type": "string"
+          },
+          "category": {
+            "default": "OTHER",
+            "pattern": "^[A-Z][A-Z0-9_]{1,59}$",
+            "title": "Category",
+            "type": "string"
+          },
+          "channel": {
+            "default": "ONLINE",
+            "enum": [
+              "ONLINE",
+              "OFFLINE"
+            ],
+            "title": "Channel",
+            "type": "string"
+          },
+          "description": {
+            "maxLength": 200,
+            "minLength": 3,
+            "title": "Description",
+            "type": "string"
+          },
+          "expected_cashback": {
+            "anyOf": [
+              {
+                "maximum": 999999999999.99,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "default": "0",
+            "title": "Expected Cashback"
+          },
+          "expected_points": {
+            "anyOf": [
+              {
+                "maximum": 999999999999.99,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "default": "0",
+            "title": "Expected Points"
+          },
+          "facts": {
+            "patternProperties": {
+              "^[A-Z][A-Z0-9_]{1,59}$": {
+                "type": "boolean"
+              }
+            },
+            "title": "Facts",
+            "type": "object"
+          },
+          "mcc": {
+            "anyOf": [
+              {
+                "pattern": "^\\d{4}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mcc"
+          },
+          "merchant_slug": {
+            "anyOf": [
+              {
+                "pattern": "^[a-z0-9][a-z0-9-]{0,79}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Merchant Slug"
+          },
+          "payment_mode": {
+            "default": "FULL",
+            "enum": [
+              "FULL",
+              "NO_COST_EMI",
+              "STANDARD_EMI"
+            ],
+            "title": "Payment Mode",
+            "type": "string"
+          },
+          "txn_type": {
+            "default": "PURCHASE",
+            "enum": [
+              "PURCHASE",
+              "WALLET_LOAD",
+              "RENT",
+              "FUEL",
+              "GIFT_CARD"
+            ],
+            "title": "Txn Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "case_key",
+          "description",
+          "amount"
+        ],
+        "title": "TestCase",
+        "type": "object"
+      },
+      "TestCase-Output": {
+        "additionalProperties": false,
+        "description": "A purchase with a result worked out by hand from the source. Publishing is blocked when it fails.",
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "string"
+          },
+          "case_key": {
+            "pattern": "^[a-z][a-z0-9_]{1,59}$",
+            "title": "Case Key",
+            "type": "string"
+          },
+          "category": {
+            "default": "OTHER",
+            "pattern": "^[A-Z][A-Z0-9_]{1,59}$",
+            "title": "Category",
+            "type": "string"
+          },
+          "channel": {
+            "default": "ONLINE",
+            "enum": [
+              "ONLINE",
+              "OFFLINE"
+            ],
+            "title": "Channel",
+            "type": "string"
+          },
+          "description": {
+            "maxLength": 200,
+            "minLength": 3,
+            "title": "Description",
+            "type": "string"
+          },
+          "expected_cashback": {
+            "default": "0",
+            "title": "Expected Cashback",
+            "type": "string"
+          },
+          "expected_points": {
+            "default": "0",
+            "title": "Expected Points",
+            "type": "string"
+          },
+          "facts": {
+            "patternProperties": {
+              "^[A-Z][A-Z0-9_]{1,59}$": {
+                "type": "boolean"
+              }
+            },
+            "title": "Facts",
+            "type": "object"
+          },
+          "mcc": {
+            "anyOf": [
+              {
+                "pattern": "^\\d{4}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mcc"
+          },
+          "merchant_slug": {
+            "anyOf": [
+              {
+                "pattern": "^[a-z0-9][a-z0-9-]{0,79}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Merchant Slug"
+          },
+          "payment_mode": {
+            "default": "FULL",
+            "enum": [
+              "FULL",
+              "NO_COST_EMI",
+              "STANDARD_EMI"
+            ],
+            "title": "Payment Mode",
+            "type": "string"
+          },
+          "txn_type": {
+            "default": "PURCHASE",
+            "enum": [
+              "PURCHASE",
+              "WALLET_LOAD",
+              "RENT",
+              "FUEL",
+              "GIFT_CARD"
+            ],
+            "title": "Txn Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "case_key",
+          "description",
+          "amount"
+        ],
+        "title": "TestCase",
         "type": "object"
       },
       "TextSourceRequest": {
@@ -4560,6 +6491,156 @@
           "type"
         ],
         "title": "ValidationError",
+        "type": "object"
+      },
+      "ValuateRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "card_slug": {
+            "maxLength": 80,
+            "title": "Card Slug",
+            "type": "string"
+          },
+          "custom_inr_per_point": {
+            "anyOf": [
+              {
+                "maximum": 10.0,
+                "minimum": 0.01,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Custom Inr Per Point"
+          },
+          "points": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 100000000.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Points"
+          },
+          "valuation_profile": {
+            "anyOf": [
+              {
+                "enum": [
+                  "CONSERVATIVE",
+                  "PRACTICAL",
+                  "TRAVEL",
+                  "CUSTOM"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valuation Profile"
+          }
+        },
+        "required": [
+          "card_slug",
+          "points"
+        ],
+        "title": "ValuateRequest",
+        "type": "object"
+      },
+      "ValuationResponse": {
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/CardRef"
+          },
+          "highest": {
+            "title": "Highest",
+            "type": "string"
+          },
+          "lowest": {
+            "title": "Lowest",
+            "type": "string"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/RedemptionValue"
+            },
+            "title": "Options",
+            "type": "array"
+          },
+          "per_point": {
+            "title": "Per Point",
+            "type": "string"
+          },
+          "points": {
+            "title": "Points",
+            "type": "string"
+          },
+          "points_expiry_months": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Points Expiry Months"
+          },
+          "profile": {
+            "title": "Profile",
+            "type": "string"
+          },
+          "rules_last_verified_on": {
+            "format": "date",
+            "title": "Rules Last Verified On",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          },
+          "valued_as": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valued As"
+          }
+        },
+        "required": [
+          "card",
+          "points",
+          "profile",
+          "value",
+          "per_point",
+          "valued_as",
+          "lowest",
+          "highest",
+          "notes",
+          "options",
+          "points_expiry_months",
+          "rules_last_verified_on"
+        ],
+        "title": "ValuationResponse",
         "type": "object"
       },
       "Verification": {
@@ -5466,6 +7547,468 @@
           }
         },
         "summary": "Create Issuer",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/merchants": {
+      "get": {
+        "operationId": "admin_list_merchants",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MerchantResponse"
+                  },
+                  "title": "Response Admin List Merchants",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Merchants",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/offers": {
+      "get": {
+        "operationId": "admin_list_offers",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AdminOffer"
+                  },
+                  "title": "Response Admin List Offers",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Offers",
+        "tags": [
+          "admin"
+        ]
+      },
+      "post": {
+        "operationId": "admin_create_offer",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OfferRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminOffer"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Offer",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/offers/{offer_id}": {
+      "delete": {
+        "operationId": "admin_delete_offer",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "offer_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Offer Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Offer",
+        "tags": [
+          "admin"
+        ]
+      },
+      "get": {
+        "operationId": "admin_read_offer",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "offer_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Offer Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminOffer"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read Offer",
+        "tags": [
+          "admin"
+        ]
+      },
+      "put": {
+        "operationId": "admin_update_offer",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "offer_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Offer Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OfferRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminOffer"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update Offer",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/offers/{offer_id}/compatibility": {
+      "put": {
+        "operationId": "admin_set_compatibility",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "offer_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Offer Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompatibilityRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminOffer"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Set Compatibility",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/offers/{offer_id}/publish": {
+      "post": {
+        "operationId": "admin_publish_offer",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "offer_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Offer Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminOffer"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Publish Offer",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/offers/{offer_id}/reject": {
+      "post": {
+        "operationId": "admin_reject_offer",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "offer_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Offer Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RejectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminOffer"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Reject Offer",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/offers/{offer_id}/submit": {
+      "post": {
+        "operationId": "admin_submit_offer",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "offer_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Offer Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminOffer"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Submit Offer",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/offers/{offer_id}/withdraw": {
+      "post": {
+        "operationId": "admin_withdraw_offer",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "offer_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Offer Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RejectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminOffer"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Withdraw Offer",
         "tags": [
           "admin"
         ]
@@ -6677,6 +9220,97 @@
         ]
       }
     },
+    "/api/v1/cards/{card_id}/redemption-options": {
+      "get": {
+        "operationId": "cards_redemption_options",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "card_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Card Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RedemptionTerm"
+                  },
+                  "title": "Response Cards Redemption Options",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Redemption Options",
+        "tags": [
+          "cards"
+        ]
+      }
+    },
+    "/api/v1/cards/{card_id}/rules": {
+      "get": {
+        "description": "The verified terms that apply today. 404 when nobody has verified this card yet.",
+        "operationId": "cards_card_rules",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "card_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Card Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardTerms"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Card Rules",
+        "tags": [
+          "cards"
+        ]
+      }
+    },
     "/api/v1/categories": {
       "get": {
         "operationId": "merchants_list_categories",
@@ -6699,6 +9333,27 @@
         "summary": "List Categories",
         "tags": [
           "merchants"
+        ]
+      }
+    },
+    "/api/v1/dashboard": {
+      "get": {
+        "operationId": "dashboard_read_dashboard",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Read Dashboard",
+        "tags": [
+          "dashboard"
         ]
       }
     },
@@ -6772,6 +9427,406 @@
         "summary": "Search Merchants",
         "tags": [
           "merchants"
+        ]
+      }
+    },
+    "/api/v1/purchases/compare": {
+      "post": {
+        "operationId": "purchases_compare",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompareRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScenarioResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Compare",
+        "tags": [
+          "purchases"
+        ]
+      }
+    },
+    "/api/v1/purchases/history": {
+      "get": {
+        "operationId": "purchases_history",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Before"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScenarioPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "History",
+        "tags": [
+          "purchases"
+        ]
+      }
+    },
+    "/api/v1/purchases/limits": {
+      "get": {
+        "operationId": "purchases_limits",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "on",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "On"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/LimitResponse"
+                  },
+                  "title": "Response Purchases Limits",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Limits",
+        "tags": [
+          "purchases"
+        ]
+      }
+    },
+    "/api/v1/purchases/{scenario_id}": {
+      "get": {
+        "operationId": "purchases_read_comparison",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "scenario_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Scenario Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScenarioResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read Comparison",
+        "tags": [
+          "purchases"
+        ]
+      }
+    },
+    "/api/v1/purchases/{scenario_id}/answers": {
+      "post": {
+        "operationId": "purchases_answer",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "scenario_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Scenario Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnswersRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScenarioResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Answer",
+        "tags": [
+          "purchases"
+        ]
+      }
+    },
+    "/api/v1/purchases/{scenario_id}/options/{option_id}/explanation": {
+      "get": {
+        "operationId": "purchases_explanation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "scenario_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Scenario Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "option_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Option Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExplanationResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Explanation",
+        "tags": [
+          "purchases"
+        ]
+      }
+    },
+    "/api/v1/purchases/{scenario_id}/options/{option_id}/reword": {
+      "post": {
+        "operationId": "purchases_reword",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "scenario_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Scenario Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "option_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Option Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExplanationResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Reword",
+        "tags": [
+          "purchases"
+        ]
+      }
+    },
+    "/api/v1/rewards/valuate": {
+      "post": {
+        "operationId": "rewards_valuate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ValuateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValuationResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Valuate",
+        "tags": [
+          "rewards"
         ]
       }
     },

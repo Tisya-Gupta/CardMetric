@@ -15,6 +15,7 @@ const links = [
   { href: "/admin", label: "Overview" },
   { href: "/admin/review-queue", label: "Review queue" },
   { href: "/admin/cards", label: "Cards" },
+  { href: "/admin/offers", label: "Offers" },
   { href: "/admin/issuers", label: "Issuers" },
   { href: "/admin/sources", label: "Sources" },
 ];

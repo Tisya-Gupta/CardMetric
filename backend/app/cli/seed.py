@@ -5,6 +5,7 @@ Safe to run again. Demo data goes through the same draft, review and publish wor
 
 import argparse
 from copy import deepcopy
+from datetime import timedelta
 from typing import Any
 from uuid import UUID
 
@@ -25,15 +26,16 @@ from app.models import (
     Merchant,
     MerchantAlias,
     MerchantMccEvidence,
+    MerchantOffer,
     SourceDocument,
     SpendCategory,
     TaxRate,
     User,
 )
-from app.schemas.admin import CardRequest, IssuerRequest
+from app.schemas.admin import CardRequest, IssuerRequest, OfferRequest
 from app.security.passwords import hash_password
 from app.services import accounts
-from app.services.admin import catalogue, rule_versions, sources
+from app.services.admin import catalogue, offers, rule_versions, sources
 
 QUOTED = ("earn_rules", "exclusion_rules", "caps", "fees", "redemption_options", "unmodelled_terms")
 
@@ -153,6 +155,30 @@ def seed_demo_catalogue(db: Session) -> None:
         sources.run_extraction(db, editor, document)
 
 
+def seed_demo_offers(db: Session) -> None:
+    editor, reviewer = _demo_admins(db)
+    existing = set(db.scalars(select(MerchantOffer.title)))
+    missing = [terms for terms in demo.OFFERS if terms["title"] not in existing]
+    if not missing:
+        return
+    first_day, last_day = today_ist() - timedelta(days=30), today_ist() + timedelta(days=365)
+    document = sources.add_document(
+        db, editor, title="Bank offers at demo shops", url="https://shopkart.example/bank-offers",
+        issuer_id=None, is_demo=True,
+        text="Fictional offers for demonstration.\n\n" + "\n".join(terms["quote"] for terms in missing),
+    )  # fmt: skip
+    for terms in missing:
+        values = {k: v for k, v in terms.items() if k not in ("merchant", "quote")}
+        citation = sources.add_citation(db, editor, document, page=1, quote=terms["quote"])
+        request = OfferRequest(
+            **values, merchant_slug=terms["merchant"], citation_id=citation.id,
+            first_day=first_day, last_day=last_day,
+        )  # fmt: skip
+        offer = offers.create(db, editor, request, is_demo=True)
+        offers.submit(db, editor, offer.id)
+        offers.publish(db, reviewer, offer.id)
+
+
 def seed_demo_user(db: Session) -> User:
     email, name = demo.DEMO_USER
     user = accounts.find_user(db, email)
@@ -177,6 +203,7 @@ def seed_demo(db: Session) -> None:
     if get_settings().is_production:
         raise SystemExit("Demo data has public passwords, so it is refused in production")
     seed_demo_catalogue(db)
+    seed_demo_offers(db)
     seed_demo_user(db)
 
 

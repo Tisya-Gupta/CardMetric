@@ -5,12 +5,15 @@ from fastapi import APIRouter, Query, Response
 from sqlalchemy import select
 
 from app.api.dependencies.auth import CurrentUser, Db
+from app.core.errors import NotFound
 from app.models import CardIssuer
 from app.schemas.cards import (
     AddCardRequest,
     CardDetails,
+    CardTerms,
     CatalogueResponse,
     IssuerResponse,
+    RedemptionTerm,
     UpdateCardRequest,
     UserCardResponse,
 )
@@ -51,6 +54,20 @@ def add_card(data: AddCardRequest, user: CurrentUser, db: Db) -> UserCardRespons
 @router.get("/{card_id}/details")
 def card_details(card_id: UUID, user: CurrentUser, db: Db) -> CardDetails:
     return catalogue.details(db, user, catalogue.held_card(db, user.id, card_id).card_product.slug)
+
+
+@router.get("/{card_id}/rules")
+def card_rules(card_id: UUID, user: CurrentUser, db: Db) -> CardTerms:
+    """The verified terms that apply today. 404 when nobody has verified this card yet."""
+    details = catalogue.details(db, user, catalogue.held_card(db, user.id, card_id).card_product.slug)
+    if details.terms is None:
+        raise NotFound("This card has no verified terms yet")
+    return details.terms
+
+
+@router.get("/{card_id}/redemption-options")
+def redemption_options(card_id: UUID, user: CurrentUser, db: Db) -> list[RedemptionTerm]:
+    return card_rules(card_id, user, db).redemptions
 
 
 @router.patch("/{card_id}")

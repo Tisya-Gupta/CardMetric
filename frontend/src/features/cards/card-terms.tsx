@@ -1,35 +1,10 @@
-import { ExternalLink } from "lucide-react";
 import type { ReactNode } from "react";
 import { Badge, Panel, PanelHeading } from "@/components/ui/surface";
-import { formatDate, formatINR, formatRate } from "@/lib/format";
+import { formatINR, formatRate } from "@/lib/format";
 import type { Schemas } from "@/services/api";
+import { SourceNote } from "./source-note";
 
 type Terms = Schemas["CardTerms"];
-type Source = Schemas["Source"];
-
-function SourceNote({ source }: { source: Source | null }) {
-  if (!source) return null;
-  return (
-    <details className="mt-1 text-sm">
-      <summary className="inline-flex min-h-8 items-center font-medium text-brand hover:underline">
-        Source
-      </summary>
-      <blockquote className="mt-1 border-l-2 border-line-strong pl-3 text-muted">“{source.quote}”</blockquote>
-      <p className="mt-1 text-muted">
-        {source.title}, page {source.page}, read on {formatDate(source.retrieved_on)}.{" "}
-        <a
-          href={source.url}
-          target="_blank"
-          rel="noreferrer noopener"
-          className="font-medium text-brand underline"
-        >
-          Open the bank&apos;s page
-          <ExternalLink className="ml-1 inline size-3.5" aria-hidden />
-        </a>
-      </p>
-    </details>
-  );
-}
 
 function TermList({ children }: { children: ReactNode }) {
   return <ul className="divide-y divide-line">{children}</ul>;

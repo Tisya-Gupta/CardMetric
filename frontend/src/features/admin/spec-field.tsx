@@ -1,7 +1,7 @@
 "use client";
 
 import { Checkbox, Field, Input, Select } from "@/components/ui/field";
-import type { FieldSpec, Values } from "./rule-fields";
+import { factsText, type FieldSpec, type Values } from "./rule-fields";
 
 export function SpecField({
   spec,
@@ -17,7 +17,8 @@ export function SpecField({
   if (spec.kind === "check") {
     return <Checkbox label={spec.label} checked={value === true} onChange={(e) => set(e.target.checked)} />;
   }
-  const text = Array.isArray(value) ? value.join(", ") : String(value ?? "");
+  const text =
+    spec.kind === "facts" ? factsText(value) : Array.isArray(value) ? value.join(", ") : String(value ?? "");
   return (
     <Field label={spec.label} hint={spec.hint} optional={spec.optional}>
       {spec.kind === "select" ? (

@@ -8,9 +8,11 @@ import { SpecField } from "./spec-field";
 
 export function ConditionEditor({
   conditions,
+  types = Object.keys(CONDITIONS),
   onChange,
 }: {
   conditions: Values[];
+  types?: string[];
   onChange: (conditions: Values[]) => void;
 }) {
   const replace = (index: number, next: Values) =>
@@ -36,9 +38,9 @@ export function ConditionEditor({
                     })
                   }
                 >
-                  {Object.entries(CONDITIONS).map(([key, { label }]) => (
+                  {types.map((key) => (
                     <option key={key} value={key}>
-                      {label}
+                      {CONDITIONS[key].label}
                     </option>
                   ))}
                 </Select>

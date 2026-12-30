@@ -66,7 +66,7 @@ function MobileBar({ pathname }: { pathname: string }) {
     <>
       <nav
         aria-label="Main"
-        className="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 flex print:hidden border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
       >
         {tabs.map((item) => {
           const active = isActive(pathname, item.href);
@@ -115,7 +115,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="md:grid md:min-h-dvh md:grid-cols-[15.500rem_minmax(0,1fr)]">
-      <aside className="on-dark sticky top-0 hidden h-dvh flex-col overflow-y-auto bg-deep p-4 text-white md:flex">
+      <aside className="on-dark sticky top-0 hidden h-dvh print:hidden flex-col overflow-y-auto bg-deep p-4 text-white md:flex">
         <div className="mb-6 px-2 pt-2">
           <Brand href="/dashboard" tone="light" />
         </div>

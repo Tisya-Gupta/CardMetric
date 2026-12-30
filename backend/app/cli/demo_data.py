@@ -37,8 +37,38 @@ def _fee(amount: str, waiver: str, quote: str) -> dict[str, Any]:
     }
 
 
+def _emi(apr: str, processing: str) -> list[dict[str, Any]]:
+    quote = f"EMI is charged at {apr}% per annum with a processing fee of ₹{processing} plus GST."
+    return [
+        {"fee_key": "emi_interest", "fee_type": "EMI_INTEREST_APR", "amount": apr, "quote": quote},
+        {"fee_key": "emi_processing", "fee_type": "EMI_PROCESSING", "amount": processing, "quote": quote},
+    ]
+
+
+def _case(
+    key: str, description: str, amount: str, *, points: str = "0", cash: str = "0", **purchase: Any
+) -> dict[str, Any]:
+    """An example worked out by hand from the quoted terms."""
+    expected = {"expected_points": points, "expected_cashback": cash}
+    return {"case_key": key, "description": description, "amount": amount, **expected, **purchase}
+
+
 def aurora(points: str, block: str) -> dict[str, Any]:
+    everyday, partner = {"150": ("80", "1264"), "200": ("75", "1250")}[block]
     return {
+        "test_cases": [
+            _case("everyday", "₹3,000 at a normal shop", "3000", points=everyday),
+            _case(
+                "partner",
+                "₹10,000 at a partner: base and bonus",
+                "10000",
+                points=partner,
+                merchant_slug="gadgethub",
+                category="SMARTPHONES",
+            ),
+            _case("emi", "EMI purchases earn nothing", "10000", payment_mode="NO_COST_EMI"),
+            _case("too_small", "Below the smallest block", "100"),
+        ],
         "points_expiry_months": 36,
         "merchant_sets": {"bonus_partners": ["stylestreet", "gadgethub", "skytrip"]},
         "earn_rules": [
@@ -98,6 +128,7 @@ def aurora(points: str, block: str) -> dict[str, Any]:
                 "conditions": [{"type": "TXN_TYPE_IN", "types": ["WALLET_LOAD"]}],
                 "quote": "A fee of 1% plus GST applies to wallet loads.",
             },
+            *_emi("15", "199"),
         ],
         "redemption_options": [
             {
@@ -145,6 +176,20 @@ def aurora(points: str, block: str) -> dict[str, Any]:
 
 
 BOREAL: dict[str, Any] = {
+    "test_cases": [
+        _case("online", "5X online", "10000", points="500", merchant_slug="shopkart"),
+        _case(
+            "partner",
+            "10X online at a partner",
+            "2000",
+            points="200",
+            merchant_slug="freshbasket",
+            category="GROCERIES",
+        ),
+        _case("in_store", "1X in a shop", "1000", points="10", channel="OFFLINE"),
+        _case("over_the_limit", "The bonus stops at 10,000 points", "300000", points="13000"),
+        _case("fuel", "Fuel is excluded", "2000", txn_type="FUEL", category="FUEL"),
+    ],
     "points_expiry_months": 24,
     "merchant_sets": {"click_partners": ["freshbasket", "cinebox"]},
     "earn_rules": [
@@ -208,7 +253,10 @@ BOREAL: dict[str, Any] = {
             "quote": "5X reward points are capped at 10,000 points per calendar month.",
         },
     ],
-    "fees": [_fee("499", "100000", "Annual fee of ₹499 plus GST, waived on yearly spends of ₹1,00,000.")],
+    "fees": [
+        _fee("499", "100000", "Annual fee of ₹499 plus GST, waived on yearly spends of ₹1,00,000."),
+        *_emi("16", "249"),
+    ],
     "redemption_options": [
         {
             "option_key": "voucher",
@@ -228,6 +276,35 @@ BOREAL: dict[str, Any] = {
 }
 
 COBALT: dict[str, Any] = {
+    "test_cases": [
+        _case(
+            "member",
+            "5% for Plus members",
+            "9999",
+            cash="499",
+            merchant_slug="shopkart",
+            facts={"SHOPKART_PLUS_MEMBER": True},
+        ),
+        _case(
+            "not_member",
+            "3% for everybody else",
+            "9999",
+            cash="299",
+            merchant_slug="shopkart",
+            facts={"SHOPKART_PLUS_MEMBER": False},
+        ),
+        _case(
+            "elsewhere",
+            "1% at other shops",
+            "1050",
+            cash="10",
+            merchant_slug="stylestreet",
+            category="FASHION",
+        ),
+        _case(
+            "emi", "EMI purchases earn nothing", "9999", merchant_slug="shopkart", payment_mode="NO_COST_EMI"
+        ),
+    ],
     "merchant_sets": {"store": ["shopkart"]},
     "earn_rules": [
         {
@@ -298,11 +375,33 @@ COBALT: dict[str, Any] = {
             "amount": "0",
             "gst_applicable": False,
             "quote": "There is no joining fee and no annual fee.",
-        }
+        },
+        *_emi("14.5", "199"),
     ],
 }
 
 DUNE: dict[str, Any] = {
+    "test_cases": [
+        _case(
+            "dinner",
+            "10% at a restaurant",
+            "2500",
+            cash="250",
+            mcc="5812",
+            category="DINING",
+            channel="OFFLINE",
+        ),
+        _case(
+            "over_the_limit",
+            "₹1,000 at 10%, then 1% on the remaining ₹5,000",
+            "15000",
+            cash="1050",
+            mcc="5812",
+            category="DINING",
+        ),
+        _case("elsewhere", "1% elsewhere", "1234.56", cash="12.34", mcc="5311"),
+        _case("rent", "Rent is excluded", "20000", txn_type="RENT", category="RENT"),
+    ],
     "mcc_sets": {"restaurants": ["5811-5814"]},
     "earn_rules": [
         {
@@ -352,6 +451,11 @@ DUNE: dict[str, Any] = {
 }
 
 EVERGLADE: dict[str, Any] = {
+    "test_cases": [
+        _case("flight", "Base and travel bonus", "20000", points="1200", category="FLIGHTS"),
+        _case("everyday", "2 points per ₹100", "1050", points="20"),
+        _case("fuel", "Fuel is excluded", "2000", txn_type="FUEL", category="FUEL"),
+    ],
     "points_expiry_months": 36,
     "earn_rules": [
         {
@@ -390,7 +494,10 @@ EVERGLADE: dict[str, Any] = {
             "quote": "Additional travel points are capped at 8,000 points per calendar month.",
         }
     ],
-    "fees": [_fee("4999", "800000", "Annual fee of ₹4,999 plus GST, waived on yearly spends of ₹8,00,000.")],
+    "fees": [
+        _fee("4999", "800000", "Annual fee of ₹4,999 plus GST, waived on yearly spends of ₹8,00,000."),
+        *_emi("16", "299"),
+    ],
     "redemption_options": [
         {
             "option_key": "statement_credit",
@@ -419,6 +526,50 @@ EVERGLADE: dict[str, Any] = {
         },
     ],
 }
+
+# Offers start a month before the seed runs and last a year.
+OFFERS: list[dict[str, Any]] = [
+    {
+        "merchant": "shopkart", "title": "₹5,000 off smartphones with Aurora cards",
+        "offer_type": "INSTANT_DISCOUNT", "value_type": "FLAT", "value": "5000", "once_per_card": True,
+        "conditions": [
+            {"type": "ISSUER_IN", "issuers": ["AURORA"]},
+            {"type": "CATEGORY_IN", "categories": ["SMARTPHONES"]},
+            {"type": "AMOUNT_AT_LEAST", "amount": "50000", "basis": "PRE_DISCOUNT"},
+            {"type": "PAYMENT_MODE_IN", "modes": ["FULL"]},
+        ],
+        "quote": "Flat ₹5,000 instant discount on smartphones of ₹50,000 or more with Aurora credit cards, full payment only, once per card.",
+    },
+    {
+        "merchant": "shopkart", "title": "10% cashback with Boreal cards, up to ₹1,500",
+        "offer_type": "POSTED_CASHBACK", "value_type": "PERCENT", "value": "10", "max_benefit": "1500", "once_per_card": True,
+        "conditions": [
+            {"type": "ISSUER_IN", "issuers": ["BOREAL"]},
+            {"type": "AMOUNT_AT_LEAST", "amount": "5000", "basis": "PRE_DISCOUNT"},
+        ],
+        "quote": "10% cashback up to ₹1,500 with Boreal credit cards on orders of ₹5,000 or more, credited within 60 days, once per card.",
+    },
+    {
+        "merchant": "gadgethub", "title": "₹2,500 off on EMI with Everglade cards",
+        "offer_type": "INSTANT_DISCOUNT", "value_type": "FLAT", "value": "2500",
+        "conditions": [
+            {"type": "ISSUER_IN", "issuers": ["EVERGLADE"]},
+            {"type": "PAYMENT_MODE_IN", "modes": ["NO_COST_EMI"]},
+            {"type": "EMI_TENURE_IN", "months": [6, 9, 12]},
+            {"type": "AMOUNT_AT_LEAST", "amount": "30000", "basis": "PRE_DISCOUNT"},
+        ],
+        "quote": "₹2,500 off with Everglade credit cards on no-cost EMI of 6, 9 or 12 months, minimum order ₹30,000.",
+    },
+    {
+        "merchant": "stylestreet", "title": "10% off with Visa cards, up to ₹750",
+        "offer_type": "INSTANT_DISCOUNT", "value_type": "PERCENT", "value": "10", "max_benefit": "750",
+        "conditions": [
+            {"type": "NETWORK_IN", "networks": ["VISA"]},
+            {"type": "AMOUNT_AT_LEAST", "amount": "2000", "basis": "PRE_DISCOUNT"},
+        ],
+        "quote": "10% instant discount up to ₹750 with Visa credit cards on orders of ₹2,000 or more.",
+    },
+]  # fmt: skip
 
 TERMS_START = date(2025, 4, 1)
 AURORA_REVISION = date(2026, 7, 1)

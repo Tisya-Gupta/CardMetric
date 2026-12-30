@@ -39,6 +39,7 @@ def engine() -> Iterator[Engine]:
     with Session(engine, expire_on_commit=False) as session:
         seed.seed_reference(session)
         seed.seed_demo_catalogue(session)
+        seed.seed_demo_offers(session)
     yield engine
     engine.dispose()
 
