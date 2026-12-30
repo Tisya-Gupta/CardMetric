@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Response
+from fastapi.responses import JSONResponse
 
 from app.api.dependencies.auth import USER_COOKIE, CurrentSession, CurrentUser, Db, rate_limit
 from app.core.timeutil import utc_now
@@ -12,7 +13,7 @@ from app.schemas.accounts import (
     UserResponse,
 )
 from app.schemas.base import Message
-from app.services import accounts
+from app.services import accounts, export
 
 router = APIRouter(prefix="/users/me", tags=["users"])
 
@@ -56,6 +57,13 @@ def update_facts(data: FactsRequest, user: CurrentUser, db: Db) -> UserResponse:
         accounts.set_fact(db, user.id, key, value)
     db.commit()
     return accounts.describe_user(db, user)
+
+
+@router.get("/export", dependencies=[rate_limit("export", 10, 600)])
+def export_me(user: CurrentUser, db: Db) -> JSONResponse:
+    """Everything stored about the user, as a file."""
+    headers = {"Content-Disposition": 'attachment; filename="cardmetric-data.json"'}
+    return JSONResponse(export.export(db, user), headers=headers)
 
 
 @router.post("/password", dependencies=[rate_limit("password", 10, 600)])

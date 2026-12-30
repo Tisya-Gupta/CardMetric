@@ -22,7 +22,14 @@ export default function Purchases() {
       <PageHeader
         title="Purchases"
         description="Purchases you recorded, with the rewards they should bring."
-        action={<ButtonLink href="/purchases/new">Record purchase</ButtonLink>}
+        action={
+          <div className="flex flex-wrap gap-3">
+            <ButtonLink variant="secondary" href="/receipts">
+              Upload receipt
+            </ButtonLink>
+            <ButtonLink href="/purchases/new">Record purchase</ButtonLink>
+          </div>
+        }
       />
       <div className="mb-4 grid gap-4 sm:max-w-lg sm:grid-cols-2">
         <Field label="Card">

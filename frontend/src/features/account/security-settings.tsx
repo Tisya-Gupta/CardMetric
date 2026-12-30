@@ -2,6 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
+import { Download } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import type { z } from "zod";
@@ -58,6 +59,27 @@ export function PasswordSettings() {
           Change password
         </Button>
       </form>
+    </Panel>
+  );
+}
+
+export function DownloadData() {
+  return (
+    <Panel>
+      <PanelHeading>Download my data</PanelHeading>
+      <p className="mb-4 max-w-prose text-muted">
+        One file (JSON) with everything stored about you: profile, consents, cards, comparisons, purchases,
+        checks and advice.
+      </p>
+      {/* A normal link, so the browser saves the file itself. */}
+      <a
+        href="/api/v1/users/me/export"
+        download="cardmetric-data.json"
+        className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line-strong bg-surface px-4 py-2 text-[0.9375rem] font-semibold hover:bg-sunken"
+      >
+        <Download className="size-4" aria-hidden />
+        Download my data
+      </a>
     </Panel>
   );
 }

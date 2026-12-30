@@ -10,7 +10,8 @@ from app.core.config import get_settings
 from app.core.errors import DomainError, Forbidden, Unauthenticated, ValidationFailed
 from app.core.timeutil import utc_now
 from app.integrations.mailer import send_mail
-from app.models import AccountToken, AdminUser, AuthSession, User, UserConsent, UserFact
+from app.integrations.storage import get_storage
+from app.models import AccountToken, AdminUser, AuthSession, Receipt, User, UserConsent, UserFact
 from app.schemas.accounts import RegisterRequest, UserResponse
 from app.security import passwords
 from app.security.tokens import hash_token, new_token
@@ -233,9 +234,12 @@ def delete_account(db: Session, user: User, password: str) -> None:
     if not passwords.verify_password(password, user.password_hash):
         raise ValidationFailed(errors=[{"field": "password", "message": "This password is incorrect"}])
     user_id = user.id
+    files = db.scalars(select(Receipt.storage_key).where(Receipt.user_id == user_id)).all()
     db.execute(delete(User).where(User.id == user_id))
     audit.record(db, action="USER.DELETE", entity_type="user", entity_id=user_id)
     db.commit()
+    for key in files:
+        get_storage().delete(key)
 
 
 def describe_user(db: Session, user: User) -> UserResponse:

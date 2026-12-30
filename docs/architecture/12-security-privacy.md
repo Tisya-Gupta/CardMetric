@@ -14,7 +14,7 @@ Covers section 18. Labels: **[Verified]** means checked against a primary source
 | Card holdings | which card products, nickname, statement day | Personal (financial profile) | `user_cards` | Same. **No card numbers, no last four digits** |
 | Purchases and rewards | merchant, amount, date, rewards credited | Personal (financial) | `user_transactions`, `actual_rewards`, ... | Same, plus field-level encryption for free-text notes |
 | User facts and spend profile | Prime membership, monthly category spend | Personal | `user_facts`, `spend_profiles` | Same |
-| Receipts (Phase 5) | images, extracted fields | Personal, may contain more than needed | Object storage (private) | Envelope-encrypted with the user's key. Deleted after extraction by default |
+| Receipts | images, extracted fields | Personal, may contain more than needed | Private folder outside the web root | Readable by the application only. Deleted on confirm or discard, otherwise after 7 days |
 | Consent ledger | purposes, notice version, timestamps | Personal, compliance evidence | `user_consents` | Append-only |
 | Knowledge base | rules, offers, sources | Non-personal | DB + object storage | Integrity controls (maker-checker, audit) |
 | Logs | request logs, audit logs | May contain pseudonymous IDs and IP hashes | India-region log storage | No request bodies, no amounts or emails in logs |
@@ -99,6 +99,8 @@ Applies to admin documents (MVP) and receipts (Phase 5).
 - Malware scan (ClamAV in the worker image) before the file is processed.
 - Stored in a private bucket under random keys, served only through short-lived signed URLs from a separate domain. Never rendered inline on the app domain.
 
+**What is built for receipts:** up to 5 MB, JPG, PNG, WebP or PDF (no HEIC). Pictures over 40 megapixels and PDFs with a password or more than 5 pages are refused. Pictures are always re-encoded, which removes location data and hidden content. A PDF itself is never stored. Printed card numbers, also masked ones, are removed from the text. The picture is served to its owner only, as a JPEG we made. There is no malware scanner, because no uploaded file is ever stored or served unchanged. Admin source PDFs are the exception: only administrators can upload them, and they are never served.
+
 ### 18.9 Audit logs [Engineering + Legal requirement]
 
 - **Logged:** admin actions (every knowledge change with a field diff), publications, role changes, support access, consent changes, export/deletion requests and completion, authentication anomalies (from the IdP), and changes to security configuration.
@@ -142,7 +144,7 @@ flowchart TD
 | Anonymous scenarios | 24 hours | n/a |
 | Signed-in optimization history | Results kept 12 months. Full traces of scenarios **not** linked to a recorded purchase pruned after 90 days (summary kept). Traces linked to a transaction live as long as the transaction | Deleted with the account |
 | User-asserted offers | Until offer expiry + 30 days | Deleted with the account |
-| Receipts (Phase 5) | Deleted right after extraction (default) | n/a |
+| Receipts | Picture deleted on confirm or discard, otherwise after 7 days | n/a |
 | Application logs | 1 year (DPDP) and ≥ 180 days in India (CERT-In) | Pseudonymous. Expire on schedule |
 | Backups (PITR + dumps) | 35 days | Expire. Encrypted fields already shredded |
 | Inactive accounts | [Engineering] Remind after 18 months of inactivity, propose deletion after 24 months. (The Third Schedule's 3-year inactivity erasure applies only to large e-commerce, gaming and social-media platforms [Verified], but minimisation is a good principle anyway) | |

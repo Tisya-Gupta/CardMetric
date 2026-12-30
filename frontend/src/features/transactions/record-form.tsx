@@ -11,6 +11,7 @@ import { useToast } from "@/components/ui/toast";
 import type { UserCard } from "@/features/cards/use-cards";
 import { CategoryField, PaymentFields, ShopField, type SharedForm } from "@/features/purchases/shared-fields";
 import type { Scenario } from "@/features/purchases/use-purchases";
+import type { Receipt } from "@/features/receipts/use-receipts";
 import { addDays, isZero, todayIST } from "@/lib/format";
 import { applyServerErrors } from "@/lib/form-errors";
 import { recordSchema, toRecordRequest, type RecordValues } from "@/schemas/transaction";
@@ -46,6 +47,20 @@ export function fromComparison(scenario: Scenario, optionId: string | null): Rec
     emi_months: String(scenario.emi_months ?? 6) as RecordValues["emi_months"],
     user_card_id: option?.user_card_id ?? "",
     offer_ids: option?.published_offers.map((offer) => offer.id) ?? [],
+  };
+}
+
+/** Suggestions from a receipt. The card stays empty: a receipt does not prove which one was used. */
+export function fromReceipt({ suggestion }: Receipt): RecordValues {
+  const { merchant } = suggestion;
+  return {
+    ...BLANK,
+    merchant: suggestion.merchant_name ?? "",
+    category: merchant?.default_category ?? "",
+    amount: suggestion.amount ? short(suggestion.amount) : "",
+    product: suggestion.product ?? "",
+    transaction_date: suggestion.purchase_date ?? "",
+    channel: merchant?.channel === "ONLINE" ? "ONLINE" : "OFFLINE",
   };
 }
 
@@ -136,16 +151,18 @@ export function RecordForm({
   scenario,
   optionId = null,
   existing,
+  receipt,
 }: {
   cards: UserCard[];
   categories: Schemas["CategoryResponse"][];
   scenario?: Scenario;
   optionId?: string | null;
   existing?: Transaction;
+  receipt?: Receipt;
 }) {
   const router = useRouter();
   const toast = useToast();
-  const save = useSaveTransaction(existing?.id);
+  const save = useSaveTransaction({ id: existing?.id, receipt: receipt?.id });
   const [message, setMessage] = useState<string | null>(null);
   // Sent along so that pressing the button twice, or retrying after a lost connection, saves one purchase.
   const [clientKey] = useState(() => crypto.randomUUID());
@@ -155,7 +172,9 @@ export function RecordForm({
       ? fromTransaction(existing)
       : scenario
         ? fromComparison(scenario, optionId)
-        : { ...BLANK, transaction_date: todayIST() },
+        : receipt
+          ? fromReceipt(receipt)
+          : { ...BLANK, transaction_date: todayIST() },
   });
   const { errors } = form.formState;
   const shared = form as unknown as SharedForm;
@@ -174,7 +193,7 @@ export function RecordForm({
     const body = toRecordRequest(values);
     try {
       const saved = await save.mutateAsync(
-        existing ? body : { ...body, client_key: clientKey, scenario_id: scenario?.id ?? null },
+        existing || receipt ? body : { ...body, client_key: clientKey, scenario_id: scenario?.id ?? null },
       );
       toast(existing ? "Changes saved" : "Purchase saved");
       router.replace(`/purchases/${saved.id}`);
@@ -245,10 +264,13 @@ export function RecordForm({
         </Field>
         <div className="flex flex-wrap gap-3">
           <Button type="submit" className="min-w-40" loading={busy}>
-            {existing ? "Save changes" : "Save purchase"}
+            {existing ? "Save changes" : receipt ? "Confirm purchase" : "Save purchase"}
           </Button>
-          <ButtonLink variant="quiet" href={existing ? `/purchases/${existing.id}` : "/purchases"}>
-            Cancel
+          <ButtonLink
+            variant="quiet"
+            href={existing ? `/purchases/${existing.id}` : receipt ? "/receipts" : "/purchases"}
+          >
+            {receipt ? "Decide later" : "Cancel"}
           </ButtonLink>
         </div>
       </form>

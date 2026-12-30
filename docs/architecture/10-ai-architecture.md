@@ -19,7 +19,7 @@ Covers section 16.
 | Suggesting merchant-alias matches | **AI, advisory only** | The analyst confirms |
 | Natural-language explanation of a finished trace (Phase 2–3) | **AI under a numeric guard**, template fallback | Readability. Can't introduce numbers |
 | Portfolio and advisor narratives (Phase 4) | **AI under a numeric guard** | Same |
-| Receipt / statement OCR (Phase 5) | **AI vision, then user confirmation** | Saves typing. The user confirms every field |
+| Receipt OCR | **Local text recognition and rules, then user confirmation** | Saves typing. The user confirms every field |
 | Chatbot, autonomous agents, tool-using loops | **Not built** | No product need. Adds risk |
 
 **The rule:** AI may *read* and *phrase*. It never *decides* or *calculates* anything financial, and nothing it produces reaches production data or a user without passing deterministic validation and, for rules, human approval.
@@ -156,12 +156,13 @@ def narrate_option(trace: Trace) -> Explanation:
 - Guard failures are counted. A failure rate above 2% disables narration automatically (feature flag) and alerts the team.
 - The UI labels AI-written text ("Explanation written by AI from our calculation"), and the numbers in the money breakdown always come from the engine, never from the narration.
 
-### 16.8 Receipt OCR (Phase 5)
+### 16.8 Receipt OCR
 
-- Requires the `RECEIPT_PROCESSING` consent.
-- The image is validated (Section 18.8) and sent to a vision model with an extraction schema (merchant, date, total, line items, payment-method hint).
-- Each field is returned with a quote/region and shown to the user **pre-filled but unconfirmed**. Nothing is saved until the user confirms.
-- By default the image is deleted right after extraction, and only the confirmed fields are stored. The user can opt to keep it, encrypted with their data key.
+- Text is read on our own server with an optional open-source package (`uv sync --extra ocr`). Nothing is sent to a language model or any other service, so no separate consent is needed. `RECEIPT_OCR_ENABLED=false`, or a missing package, switches the feature off and manual entry remains.
+- PDFs with a text layer are read directly, without text recognition.
+- Rules in `backend/app/document_processing/receipt_text.py` suggest shop, amount, date and product. An amount is only suggested when the receipt itself calls it a total.
+- Every suggestion is shown **pre-filled but unconfirmed**. No purchase exists until the user confirms. The card is never suggested.
+- The picture is deleted when the user confirms or discards, otherwise by the daily job after 7 days. After confirming, only the link between receipt and purchase is kept.
 - The engine never infers the MCC from a receipt (Section 1 of the brief: a receipt doesn't reveal the acquirer's MCC).
 
 ### 16.9 Prompt-injection and abuse threats

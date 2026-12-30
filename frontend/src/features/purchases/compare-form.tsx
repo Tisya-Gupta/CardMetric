@@ -14,6 +14,7 @@ import { addDays, formatQuantity, isZero, todayIST } from "@/lib/format";
 import { applyServerErrors } from "@/lib/form-errors";
 import { compareSchema, limitKey, toCompareRequest, type CompareValues } from "@/schemas/purchase";
 import type { Schemas } from "@/services/api";
+import { LinkField, type LinkResult } from "./link-field";
 import { CategoryField, PaymentFields, ShopField, type SharedForm } from "./shared-fields";
 import { useCompare, useLimits } from "./use-purchases";
 
@@ -162,6 +163,7 @@ export function CompareForm({ cards, categories }: { cards: UserCard[]; categori
   const params = useSearchParams();
   const compare = useCompare();
   const [message, setMessage] = useState<string | null>(null);
+  const [cleared, setCleared] = useState(0);
 
   const blank: CompareValues = {
     merchant: "", category: "", amount: "", product: "", purchase_date: todayIST(), channel: "ONLINE",
@@ -193,6 +195,14 @@ export function CompareForm({ cards, categories }: { cards: UserCard[]; categori
   const { errors } = form.formState;
   const shared = form as unknown as SharedForm;
 
+  function fillFromLink({ merchant, product }: LinkResult) {
+    if (product) form.setValue("product", product);
+    if (!merchant) return;
+    form.setValue("merchant", merchant.name, { shouldValidate: form.formState.isSubmitted });
+    form.setValue("category", merchant.default_category, { shouldValidate: form.formState.isSubmitted });
+    form.setValue("channel", "ONLINE");
+  }
+
   const submit = form.handleSubmit(async (values) => {
     setMessage(null);
     try {
@@ -213,6 +223,7 @@ export function CompareForm({ cards, categories }: { cards: UserCard[]; categori
               {message}
             </Alert>
           )}
+          <LinkField key={cleared} onRead={fillFromLink} />
           <div className="grid gap-4 sm:grid-cols-2">
             <ShopField form={shared} label="Where are you buying?" />
             <Field label="Price before discounts" error={errors.amount?.message}>
@@ -238,7 +249,13 @@ export function CompareForm({ cards, categories }: { cards: UserCard[]; categori
             <Button type="submit" className="min-w-44">
               Compare cards
             </Button>
-            <Button variant="quiet" onClick={() => form.reset(blank)}>
+            <Button
+              variant="quiet"
+              onClick={() => {
+                form.reset(blank);
+                setCleared(cleared + 1);
+              }}
+            >
               <RotateCcw className="size-4" aria-hidden />
               Clear
             </Button>

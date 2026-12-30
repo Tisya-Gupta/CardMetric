@@ -23,3 +23,12 @@ def pdf_pages(data: bytes, max_pages: int = MAX_PAGES) -> list[str]:
         raise
     except (PyPdfError, ValueError, KeyError, TypeError, RecursionError, OSError) as exc:
         raise UnreadablePdf("The PDF could not be read") from exc
+
+
+def first_picture(data: bytes) -> bytes | None:
+    """The largest picture on the first page, for PDFs that are only a scan."""
+    try:
+        images = [i.data for i in PdfReader(io.BytesIO(data)).pages[0].images if i.data]
+    except Exception:  # pypdf can fail in many ways on unusual pictures; there is then nothing to read
+        return None
+    return max(images, key=len, default=None)

@@ -1,4 +1,5 @@
 from pathlib import Path
+from time import time
 from uuid import uuid4
 
 from app.core.config import get_settings
@@ -30,6 +31,12 @@ class LocalStorage:
     def delete(self, key: str | None) -> None:
         if key:
             self._path(key).unlink(missing_ok=True)
+
+    def older_than(self, folder: str, seconds: int) -> list[str]:
+        """Keys of files last written before that many seconds ago."""
+        limit = time() - seconds
+        files = self._path(folder).glob("*")
+        return [f"{folder}/{file.name}" for file in files if file.is_file() and file.stat().st_mtime < limit]
 
 
 def get_storage() -> LocalStorage:

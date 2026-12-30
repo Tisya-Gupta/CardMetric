@@ -11,7 +11,7 @@ from app.core.config import get_settings
 from app.core.timeutil import utc_now
 from app.integrations.mailer import send_mail
 from app.models import Transaction, User
-from app.services import accounts, verification
+from app.services import accounts, receipts, verification
 from app.services.recorded_usage import current_prediction
 
 logger = logging.getLogger(__name__)
@@ -75,3 +75,8 @@ def send_reminders(db: Session, today: date) -> int:
             db.commit()
             sent += 1
     return sent
+
+
+def remove_old_receipts(db: Session, today: date) -> int:
+    """Receipts nobody confirmed are deleted, and so are files without a record."""
+    return receipts.remove_expired(db, today)

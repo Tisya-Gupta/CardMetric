@@ -1,4 +1,5 @@
 import os
+import tempfile
 
 os.environ["APP_ENV"] = "test"
 os.environ["DATABASE_URL"] = os.environ.get(
@@ -7,6 +8,7 @@ os.environ["DATABASE_URL"] = os.environ.get(
 os.environ["RATE_LIMIT_ENABLED"] = "false"
 os.environ["LLM_BASE_URL"] = ""
 os.environ["SMTP_HOST"] = ""
+os.environ["STORAGE_DIR"] = tempfile.mkdtemp(prefix="cardmetric-test-")
 
 from collections.abc import Callable, Iterator
 

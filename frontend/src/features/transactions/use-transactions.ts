@@ -9,7 +9,7 @@ export type Report = Schemas["ReportResponse"];
 export type Reply = "YES" | "NO" | "NOT_SURE";
 
 /** Recorded purchases also change limits, used offers and everything built on them. */
-const AFFECTED = ["purchases", "audit", "dashboard", "limits", "insights", "advisor", "receipts"];
+const AFFECTED = ["purchases", "audit", "dashboard", "limits", "insights", "advisor", "receipts", "receipt"];
 
 function useStore() {
   const client = useQueryClient();
@@ -50,12 +50,12 @@ export function useAudit() {
   });
 }
 
-/** Saves a new purchase, or changes an existing one when an id is given. */
-export function useSaveTransaction(id?: string) {
+/** Saves a new purchase, confirms a receipt, or changes an existing purchase when an id is given. */
+export function useSaveTransaction({ id, receipt }: { id?: string; receipt?: string }) {
+  const path = id ? `/transactions/${id}` : receipt ? `/receipts/${receipt}/confirm` : "/transactions";
   const store = useStore();
   return useMutation({
-    mutationFn: (body: unknown) =>
-      api<Transaction>(id ? `/transactions/${id}` : "/transactions", { method: id ? "PATCH" : "POST", body }),
+    mutationFn: (body: unknown) => api<Transaction>(path, { method: id ? "PATCH" : "POST", body }),
     onSuccess: store,
   });
 }

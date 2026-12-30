@@ -3,7 +3,7 @@
 import { PageHeader } from "@/components/layout/page";
 import { ConsentSettings, ProfileSettings } from "@/features/account/profile-settings";
 import { FactSettings, RewardStyleSettings } from "@/features/account/reward-settings";
-import { DeleteAccount, PasswordSettings } from "@/features/account/security-settings";
+import { DeleteAccount, DownloadData, PasswordSettings } from "@/features/account/security-settings";
 import { useMe } from "@/hooks/use-session";
 
 export default function Settings() {
@@ -18,6 +18,7 @@ export default function Settings() {
         <FactSettings user={user} />
         <ConsentSettings user={user} />
         <PasswordSettings />
+        <DownloadData />
         <DeleteAccount />
       </div>
     </>

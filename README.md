@@ -43,7 +43,7 @@ The demo seed refuses to run when `APP_ENV=production`. Real administrators are 
 `uv run python -m app.cli.create_admin EMAIL NAME EDITOR`.
 
 Run `uv run python -m app.cli.daily` once a day (for example with cron). It checks purchases whose waiting time
-ended and emails reminders to people who switched them on.
+ended, emails reminders to people who switched them on, and deletes receipts nobody confirmed for 7 days.
 
 Demo banks, cards and shops are fictional and marked **Demo**. A few real cards are listed without any reward rates, because rates appear only after an editor and a reviewer have checked them against the bank's own document.
 
@@ -75,4 +75,4 @@ Create the test database once: `docker compose exec db createdb -U cardmetric ca
 | 3 | Purchase optimizer, offers, valuation, explanations | Done |
 | 4 | Purchases and reward verification | Done |
 | 5 | Portfolio insights and card advisor | Done |
-| 6 | Receipts and shopping links | Next |
+| 6 | Receipts, shopping links, data download | Done |

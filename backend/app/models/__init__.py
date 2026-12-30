@@ -49,6 +49,9 @@ from app.models.purchases import (
     PurchaseScenario,
     RewardValuationRecord,
 )
+from app.models.receipts import (
+    Receipt,
+)
 from app.models.transactions import (
     ActualReward,
     RewardPrediction,
@@ -78,6 +81,7 @@ __all__ = [
     "OfferCompatibility",
     "PurchaseOption",
     "PurchaseScenario",
+    "Receipt",
     "RedemptionOptionRow",
     "RewardCapRow",
     "RewardConditionRow",
