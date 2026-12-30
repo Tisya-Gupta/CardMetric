@@ -20,7 +20,7 @@ The calculation engines are pure functions, so **most of the confidence comes fr
 | API | FastAPI TestClient, **Schemathesis** (OpenAPI-driven fuzzing) | Contracts, validation, error formats, idempotency | Every push |
 | Security | IDOR matrix, role matrix, upload samples, OWASP ZAP baseline (staging), `pip-audit`, `npm audit`, gitleaks | Isolation and hardening | Push + nightly |
 | End-to-end | Playwright (+ axe for accessibility) | Main journeys in a browser | On PRs to main, nightly |
-| AI evaluation | Eval runner (Batches API) | Extraction precision/recall, false-confidence rate (Section 16.6) | On prompt/model/schema change |
+| AI evaluation | Eval runner | Extraction precision/recall, false-confidence rate (Section 16.6) | On prompt/model/schema change |
 | Performance | Locust or k6 | Optimizer p95 < 300 ms at target load | Weekly + before launch |
 | Reproducibility | Nightly job | Re-running stored inputs reproduces stored `trace_hash` | Nightly (sampled) |
 

@@ -54,7 +54,7 @@ volumes: { pgdata: {} }
 | `IDP_ISSUER_ADMIN`, `IDP_AUDIENCE_ADMIN` | | Admin tenant (MFA required) |
 | `KMS_KEY_USER_DATA`, `KMS_KEY_RETENTION` | resource names | Envelope encryption KEKs |
 | `GCS_BUCKET_DOCUMENTS`, `GCS_BUCKET_RECEIPTS`, `GCS_BUCKET_RETENTION` | | Private buckets, Mumbai region |
-| `LLM_PROVIDER`, `LLM_MODEL_EXTRACTION`, `ANTHROPIC_API_KEY` | `anthropic`, `claude-opus-5-5` | Key from Secret Manager |
+| `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY` | empty = disabled | Optional. Key from Secret Manager |
 | `LLM_MODE` | `live` / `fake` | |
 | `MAIL_PROVIDER_API_KEY`, `MAIL_FROM` | | |
 | `SENTRY_DSN` | | PII scrubbing on |
@@ -82,7 +82,7 @@ flowchart LR
         LOG["Cloud Logging (regional bucket, 400-day retention) + Monitoring"]
         AR["Artifact Registry (Mumbai)"]
     end
-    W --> LLM["Claude API (admin extraction)"]
+    W --> LLM["LLM provider (optional, admin extraction)"]
     W --> MAIL["Email provider"]
     LB --> SEN["Sentry (PII-scrubbed)"]
 ```

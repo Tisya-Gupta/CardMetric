@@ -41,7 +41,6 @@ All items were checked against the listed sources in a research pass on **1 Dece
 | PostgreSQL 18 | https://www.postgresql.org/docs/18/functions-uuid.html | Released 25 Sep 2025. Native `uuidv7()` |
 | Python libraries | PyPI release pages | procrastinate 3.12.0 (19 Nov 2026), import-linter 2.17 (18 Nov 2026), schemathesis 4.34.4 (27 Nov 2026): all actively maintained |
 | MinIO | https://github.com/minio/minio | Repository archived, "no longer maintained". No maintained free community binary |
-| Claude API | Anthropic SDK documentation (Section 16) | Structured outputs via `messages.parse`. Citations can't be combined with structured outputs. PDF limits 32 MB / 600 pages. Message Batches. Current model IDs |
 
 ## C. Card terms used in examples (official pages, retrieved 1 Dec 2026)
 

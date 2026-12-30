@@ -84,12 +84,12 @@ backend/
 │   │   ├── explain/                 # deterministic explanation templates
 │   │   └── trace/                   # TraceBuilder + trace JSON schema (versioned)
 │   ├── ai/
-│   │   ├── client.py                # LlmClient protocol + Anthropic implementation
+│   │   ├── client.py                # LlmClient protocol + configurable HTTP implementation
 │   │   ├── prompts/                 # extract_card_rules/v1.md, narrate/v1.md ... (versioned, reviewed)
 │   │   ├── schemas.py               # ExtractionOutput, ExplanationDraft
 │   │   ├── validators.py            # quote-in-document, numbers-in-quote, range sanity
 │   │   ├── guard.py                 # numeric/name/forbidden-phrase guard for narration
-│   │   └── evals/                   # evaluation set manifests + runner (Batches API)
+│   │   └── evals/                   # evaluation set manifests + runner
 │   ├── integrations/
 │   │   ├── storage.py               # ObjectStore protocol: GCS + local filesystem (dev/tests)
 │   │   ├── kms.py                   # KeyManager protocol: Cloud KMS + local fake

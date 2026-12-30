@@ -45,7 +45,7 @@ flowchart TD
 
 ### 16.3 Model integration
 
-**[Recommendation]** Use the **Anthropic Claude API through the official Python SDK (`anthropic`)**, behind a small provider-neutral interface:
+**[Recommendation]** Do not depend on a specific vendor. Any hosted or self-hosted language model that offers a JSON chat-completions API can be configured (`LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`) behind a small provider-neutral interface. With no provider configured, a deterministic pattern extractor drafts candidates and every other feature keeps working:
 
 ```python
 class LlmClient(Protocol):
@@ -56,19 +56,19 @@ class LlmClient(Protocol):
 
 | Concern | Decision |
 |---|---|
-| Model | `claude-opus-5-5` (current Opus). Thinking is always on for this model. Set `output_config.effort` explicitly: `"high"` for extraction (its default is `medium`). Model choice per task is a measured decision: a cheaper model (for example Sonnet or Haiku) for narration is an option to evaluate against the evaluation set, and the decision is yours |
-| Structured output | The SDK's `client.messages.parse(..., output_format=<PydanticModel>)` returns a validated `parsed_output`. Our Pydantic model *is* the rule DSL candidate schema, so there is no free-text parsing |
-| Documents | PDFs are sent as base64 `document` content blocks (limits per request: 32 MB, 600 pages), or uploaded once through the Files API and referenced by `file_id` when re-run |
-| Quotes | The API's native citations feature **cannot be combined with structured outputs** (that combination returns HTTP 400). So the schema requires a verbatim `quote` and `page` per candidate, and **we verify quotes ourselves**, deterministically (16.4) |
-| Refusals | Check `stop_reason` before reading content. On `"refusal"` → job `NEEDS_MANUAL`. Optionally enable server-side fallbacks (beta header `server-side-fallback-2026-07-01`, `fallbacks: "default"`) |
-| Long outputs | Use streaming with the SDK's final-message helper for large documents, to avoid HTTP timeouts |
-| Cost | Prompt caching of the stable system prompt + schema. **Message Batches** (asynchronous, about 50% cheaper) for bulk re-extraction, e.g. re-checking all cards after a prompt change |
-| Retries | SDK default `max_retries=2` for 429/5xx. Our job layer adds its own idempotent retry with backoff |
+| Model | Set by configuration, not in code. Model choice per task is a measured decision: compare candidates against the evaluation set (16.6) before switching |
+| Structured output | The adapter asks for JSON and validates it against the Pydantic candidate schema, which *is* the rule DSL. Anything that fails validation is rejected, so there is no free-text parsing |
+| Documents | The text layer is extracted locally and sent page by page, so page numbers stay reliable |
+| Quotes | The schema requires a verbatim `quote` and `page` per candidate, and **we verify quotes ourselves**, deterministically (16.4) |
+| Refusals | An empty, refused or truncated answer sets the job to `NEEDS_MANUAL` |
+| Long outputs | Large documents are split into page chunks, to avoid HTTP timeouts |
+| Cost | Extraction runs only when an administrator asks for it. Token usage is stored per job |
+| Retries | Bounded retries with backoff for 429/5xx |
 | Provenance | Each `extraction_jobs` row stores `model_id`, `prompt_version`, `schema_version`, token usage, `stop_reason` and validator results |
 | Data sent | **MVP: only public bank documents.** No user data reaches any LLM. Later user-facing narration sends de-identified trace facts only, and only with `AI_NARRATION` consent |
 | Prompts | Versioned files in the repo (`ai/prompts/extract_card_rules/v3.md`), reviewed like code. Prompt changes require an evaluation run (16.6) |
 
-These API details are from the vendor's current SDK documentation. Re-check them when implementing, because the SDK evolves.
+Provider limits and behaviour differ. Check the chosen provider's documentation before enabling it.
 
 ### 16.4 Prompt and data validation strategy (extraction)
 
@@ -133,7 +133,7 @@ class ExtractionOutput(BaseModel, extra="forbid"):
   - quote-verification pass rate;
   - share of RED candidates;
   - **false-confidence rate**: GREEN candidates that are wrong. The target is 0, and this is the release-blocking metric.
-- **When it runs:** on every prompt, schema or model change (Batches API to keep cost low). Results are committed under `ai/evals/results/`. A change ships only if false-confidence does not increase and recall on caps and exclusions doesn't drop.
+- **When it runs:** on every prompt, schema or model change (in bulk mode where the provider supports it, to keep cost low). Results are committed under `ai/evals/results/`. A change ships only if false-confidence does not increase and recall on caps and exclusions doesn't drop.
 - **Fallback:** if the provider is down, refuses, or returns invalid output twice, the job becomes `NEEDS_MANUAL` and the analyst uses the same editor without AI drafts. **Nothing in the product depends on AI availability.**
 
 ### 16.7 Narration under a numeric guard (Phase 2–3, opt-in)

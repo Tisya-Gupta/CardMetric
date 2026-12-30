@@ -46,7 +46,7 @@ Covers section 8. Verified facts about vendors and libraries are cited in [appen
 | **Google Cloud Storage** | Documents, receipts later, backups | Private buckets, signed URLs, object lock | Ingestion, privacy | API / worker via SDK | Yes | S3, DO Spaces |
 | **Cloud KMS + Secret Manager** | Envelope encryption, secrets | Wrap per-user DEKs, store secrets | Security module | API / worker | Yes | AWS KMS / Secrets Manager. HashiCorp Vault (heavier) |
 | **Managed identity provider** (Identity Platform on GCP. Alternatives: Supabase Auth, Auth0, Clerk) | No password handling, MFA for admins | OIDC tokens | Web + API (JWKS) | n/a | Yes | Self-hosted Keycloak (ops cost) |
-| **Anthropic Claude API (`anthropic` SDK)** | Admin rule extraction. Later narration/OCR | Structured extraction, guarded narration | `ai/` adapter in worker | HTTPS | Admin extraction in Phase 2 | Any provider behind the `LlmClient` protocol |
+| **LLM provider (configurable HTTP adapter)** | Admin rule extraction. Later narration/OCR | Structured extraction, guarded narration | `ai/` adapter in worker | HTTPS | Admin extraction in Phase 2 | Built-in pattern extractor (no provider needed) |
 | **pypdf / pdfplumber** | Deterministic PDF text extraction (for quote verification) | Text + page map | Ingestion | n/a | Yes | pdfminer.six. PyMuPDF (AGPL) |
 | **Transactional email** (Amazon SES in Mumbai, Postmark, or Resend) | Reward-posting reminders (consented) | Send email | Worker | HTTPS/SMTP | Phase 3 | Any provider with a DPA |
 | **Sentry** (or self-hosted GlitchTip) | Error reporting | Exceptions with PII scrubbing | API, worker, web | HTTPS | Yes | Cloud Error Reporting |
@@ -62,7 +62,7 @@ Covers section 8. Verified facts about vendors and libraries are cited in [appen
 Frontend   Next.js (App Router) · React · TypeScript · Tailwind · shadcn/ui · TanStack Query
            react-hook-form + zod · generated OpenAPI client · Vercel (Pro plan, functions in bom1/Mumbai)
 Backend    Python 3.12+ · FastAPI · Pydantic v2 · SQLAlchemy 2.0 (psycopg 3) · Alembic
-           Procrastinate (Postgres job queue) · pypdf/pdfplumber · cryptography · anthropic SDK
+           Procrastinate (Postgres job queue) · pypdf/pdfplumber · cryptography · httpx (optional LLM adapter)
 Data       PostgreSQL 17/18 (Cloud SQL, Mumbai) · Cloud Storage (Mumbai) · Cloud KMS · Secret Manager
 Identity   Managed OIDC provider (Identity Platform: separate user and admin tenants, admin MFA)
 Ops        Docker · Cloud Run (Mumbai: api + worker) · GitHub Actions (OIDC to GCP)
