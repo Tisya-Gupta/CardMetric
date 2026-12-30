@@ -7,6 +7,7 @@ import { QueryView } from "@/components/ui/states";
 import { Alert, EmptyState, LoadingRows, Panel, PanelHeading } from "@/components/ui/surface";
 import { QuickCompare } from "@/features/dashboard/quick-compare";
 import { ComparisonList } from "@/features/purchases/comparison-list";
+import { TransactionList } from "@/features/transactions/transaction-list";
 import { useMe } from "@/hooks/use-session";
 import { plural } from "@/lib/format";
 import { api, type Schemas } from "@/services/api";
@@ -39,6 +40,20 @@ function Overview({ data }: { data: DashboardData }) {
           </Link>
         </Alert>
       )}
+      {data.to_check.count > 0 && (
+        <Panel>
+          <PanelHeading
+            action={
+              <Link href="/reward-verification" className={textLink}>
+                Open verification
+              </Link>
+            }
+          >
+            {plural(data.to_check.count, "purchase")} to check
+          </PanelHeading>
+          <TransactionList items={data.to_check.items} />
+        </Panel>
+      )}
       <Panel>
         <PanelHeading
           action={
@@ -57,6 +72,20 @@ function Overview({ data }: { data: DashboardData }) {
           <p className="text-muted">Your comparisons appear here, so you can come back to them.</p>
         )}
       </Panel>
+      {data.recent_purchases.length > 0 && (
+        <Panel>
+          <PanelHeading
+            action={
+              <Link href="/purchases" className={textLink}>
+                All purchases
+              </Link>
+            }
+          >
+            Recent purchases
+          </PanelHeading>
+          <TransactionList items={data.recent_purchases} />
+        </Panel>
+      )}
     </div>
   );
 }

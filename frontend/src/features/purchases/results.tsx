@@ -296,6 +296,12 @@ function OptionRow({
           How we calculated this<span className="sr-only"> for {option.card.name}</span>
           <ChevronDown className={cn("size-4 transition-transform", open && "rotate-180")} aria-hidden />
         </Button>
+        <ButtonLink
+          variant="secondary"
+          href={`/purchases/new${query({ comparison: scenario.id, result: option.id })}`}
+        >
+          I bought this<span className="sr-only"> with {option.card.name}</span>
+        </ButtonLink>
       </div>
       <div id={panelId} hidden={!open} className="mt-4 border-t border-line pt-5">
         {open && <Receipt scenarioId={scenario.id} optionId={option.id} />}

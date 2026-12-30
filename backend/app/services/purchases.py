@@ -1,6 +1,6 @@
 """Runs a purchase comparison, stores it with its calculation steps, and reads it back."""
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from datetime import date, timedelta
 from decimal import Decimal
 from uuid import UUID, uuid5
@@ -8,7 +8,7 @@ from uuid import UUID, uuid5
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, aliased, selectinload
 
-from app.core.errors import Conflict, NotFound, ValidationFailed
+from app.core.errors import Conflict, NotFound, ValidationFailed, field_error
 from app.core.hashing import content_hash, jsonable
 from app.core.timeutil import today_ist
 from app.engines.purchase import explain
@@ -51,17 +51,13 @@ class NoCards(ValidationFailed):
     title = "Add a card first"
 
 
-def _field_error(field: str, message: str) -> ValidationFailed:
-    return ValidationFailed(errors=[{"field": field, "message": message}])
-
-
 def _choose_cards(db: Session, user: User, card_ids: Sequence[UUID] | None) -> list[UserCard]:
     held = catalogue.active_cards(db, user.id)
     if not held:
         raise NoCards()
     if card_ids is None:
         if len(held) > MAX_CARDS:
-            raise _field_error("card_ids", f"Choose up to {MAX_CARDS} cards")
+            raise field_error("card_ids", f"Choose up to {MAX_CARDS} cards")
         return list(held)
     wanted = set(card_ids)
     if wanted - {card.id for card in held}:
@@ -74,7 +70,7 @@ def _checkout_offer(data: s.CheckoutOfferIn, cards: Sequence[UserCard]) -> Offer
     if data.card_id:
         card = next((c for c in cards if c.id == data.card_id), None)
         if card is None:
-            raise _field_error("checkout_offer.card_id", "Choose one of the cards you are comparing")
+            raise field_error("checkout_offer.card_id", "Choose one of the cards you are comparing")
         conditions = (CardIn(cards=(card.card_product.slug,)),)
     return Offer(
         id=uuid5(USER_OFFER_NAMESPACE, content_hash(data)),
@@ -99,7 +95,7 @@ def limit_usage(
     }
     for item in stated:
         if item.card_id not in usage:
-            raise _field_error("cap_usage", "This card is not part of the comparison")
+            raise field_error("cap_usage", "This card is not part of the comparison")
         usage[item.card_id][item.cap_key] = CapUsage(used=item.used, confirmed=True)
     return usage
 
@@ -107,9 +103,9 @@ def limit_usage(
 def compare(db: Session, user: User, data: s.CompareRequest) -> PurchaseScenario:
     today = today_ist()
     if not today - timedelta(days=365) <= data.purchase_date <= today + timedelta(days=90):
-        raise _field_error("purchase_date", "Choose a date from the past year up to 90 days ahead")
+        raise field_error("purchase_date", "Choose a date from the past year up to 90 days ahead")
     if data.checkout_offer and data.checkout_offer.amount > data.amount:
-        raise _field_error("checkout_offer.amount", "This is more than the price")
+        raise field_error("checkout_offer.amount", "This is more than the price")
     return _run(db, user, data, answers={}, parent=None)
 
 
@@ -124,7 +120,7 @@ def answer(db: Session, user: User, scenario_id: UUID, answers: dict[str, bool])
         if item.key
     }
     if unknown := set(answers) - askable:
-        raise _field_error("answers", f"This comparison does not depend on {sorted(unknown)[0]}")
+        raise field_error("answers", f"This comparison does not depend on {sorted(unknown)[0]}")
     for key, value in answers.items():
         if key.startswith("FACT:"):
             accounts.set_fact(db, user.id, key.removeprefix("FACT:"), value)
@@ -145,8 +141,8 @@ def _run(
     cards = _choose_cards(db, user, data.card_ids)
     category = db.get(SpendCategory, data.category)
     if category is None:
-        raise _field_error("category", "Choose a category from the list")
-    merchant = _find_merchant(db, data)
+        raise field_error("category", "Choose a category from the list")
+    merchant = find_merchant(db, data.merchant_slug, data.merchant_name)
     day = data.purchase_date
     rules = knowledge.rule_sets_on(db, [c.card_product_id for c in cards], day)
     usage = limit_usage(db, cards, rules, day, data.cap_usage)
@@ -196,13 +192,13 @@ def _run(
     return get(db, user, scenario.id)
 
 
-def _find_merchant(db: Session, data: s.CompareRequest) -> Merchant | None:
-    if data.merchant_slug:
-        merchant = merchants.by_slug(db, data.merchant_slug)
+def find_merchant(db: Session, slug: str | None, name: str | None) -> Merchant | None:
+    if slug:
+        merchant = merchants.by_slug(db, slug)
         if merchant is None:
-            raise _field_error("merchant_slug", "Unknown shop")
+            raise field_error("merchant_slug", "Unknown shop")
         return merchant
-    return merchants.by_name(db, data.merchant_name or "")
+    return merchants.by_name(db, name or "")
 
 
 def _option_rows(
@@ -257,14 +253,19 @@ def get(db: Session, user: User, scenario_id: UUID) -> PurchaseScenario:
     return scenario
 
 
-def _option_response(row: PurchaseOption, option: Option) -> s.OptionResponse:
+def _option_response(row: PurchaseOption, option: Option, published: Collection[str]) -> s.OptionResponse:
     result = option.expected
     costs = [mode.effective_cost for mode in option.modes.values()]
     return s.OptionResponse(
         id=row.id, user_card_id=row.user_card_id, card=engine_inputs.card_ref(row.card_product),
         confidence=option.confidence, is_uncertain=option.status == "UNCERTAIN",
-        offers=list(option.offer_titles), amount_payable=result.payable,
-        instant_discount=result.instant_discount, card_fees=result.fees_at_payment, emi_extra=result.emi_extra,
+        offers=list(option.offer_titles), published_offers=[
+            s.OfferRef(id=i, title=t)
+            for i, t in zip(option.offer_ids, option.offer_titles, strict=True)
+            if str(i) in published
+        ],
+        amount_payable=result.payable,
+        instant_discount=result.instant_discount, amount_after_discount=result.charged, card_fees=result.fees_at_payment, emi_extra=result.emi_extra,
         points=result.points, points_value=result.points_value,
         points_valued_as=result.valuation.label if result.valuation else None,
         cashback=result.cashback, store_balance=result.merchant_balance, posted_offers=result.posted_offers,
@@ -285,7 +286,7 @@ def describe_scenario(db: Session, scenario: PurchaseScenario) -> s.ScenarioResp
     for row in scenario.options:
         names[row.card_product.slug] = row.card_product.name
         if option := stored(row):
-            options.append(_option_response(row, option))
+            options.append(_option_response(row, option, scenario.inputs["offers"]))
             ids[row.option_key] = row.id
         else:
             reason = explain.REASONS.get(row.reason or "", "This card can't be compared.")
@@ -381,7 +382,7 @@ def explanation(db: Session, user: User, scenario_id: UUID, option_id: UUID) -> 
         return engine_inputs.to_source(citations.get(citation_id) if citation_id else None)
 
     return s.ExplanationResponse(
-        option=_option_response(row, option), scenario_id=scenario.id, merchant_name=scenario.merchant_name,
+        option=_option_response(row, option, scenario.inputs["offers"]), scenario_id=scenario.id, merchant_name=scenario.merchant_name,
         amount=scenario.amount, purchase_date=scenario.purchase_date, summary=_summary(row, option),
         reworded_summary=row.reworded_summary, can_reword=narration.is_allowed(db, user),
         steps=[

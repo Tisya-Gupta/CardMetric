@@ -271,3 +271,20 @@ Many banks show points per statement, not per purchase. For a `statement_reward_
 ### 15.14 Back-dated entries and cap fairness
 
 If the user records an earlier-dated purchase in a period that has already been predicted, the service recomputes cap allocation for every *later* transaction in that period. It inserts `REVISED_CAP_ALLOCATION` predictions only where the numbers change, and then re-runs reconciliation for any affected transaction that already has actuals. This happens inside one database transaction, with an advisory lock on `(user_card_id, cap period)` so that concurrent edits can't interleave.
+
+### 15.15 What the first version contains
+
+Code: `backend/app/engines/reconciliation/` (calculation) and `backend/app/services/verification.py` (storage).
+
+| Part of this design | State |
+|---|---|
+| Six statuses, append-only predictions and reconciliations, all prediction kinds | Built |
+| Caps shared between purchases by date, revised when an earlier purchase is entered late | Built. The card row is locked instead of an advisory lock |
+| `BONUS_PENDING`, `CAP_REACHED`, `BASE_ONLY`, `EXCLUDED`, `ALT_ROUNDING`, `REWARD_BASE_GROSS`, `REFUND_METHOD`, `RULE_VERSION_BOUNDARY`, `EMI_CONVERSION`, `WRONG_VARIANT`, `UNMODELLED_PROMOTION` | Built |
+| `BETTER_RATE_APPLIED` (unknown MCC qualified after all) and `UNKNOWN_FACT` (for example a membership) | Added. They make the range check of 15.7 concrete |
+| `ALT_CAP_INTERPRETATION`, `CAP_POSTING_ORDER` | Not tested separately. Both lead to the same question as `CAP_REACHED` |
+| `AMOUNT_MISMATCH` | Not tested. Some amount always reproduces the received value, so a fit would prove nothing. The amount can be edited instead |
+| Statement-level reconciliation (15.11) | Not built. Rewards are entered per purchase |
+| Reminders and the check after a waiting time ends | `python -m app.cli.daily` |
+
+Two rules decide between several fits: a reason that gives exactly the received figure beats one that only comes within the tolerance, and `CAP_REACHED` is offered only when part of the bonus arrived. When the whole bonus is missing, `BASE_ONLY` covers it.

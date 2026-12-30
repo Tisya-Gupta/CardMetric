@@ -4,9 +4,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ChevronDown, LoaderCircle, RotateCcw } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { Controller, useForm, useWatch, type UseFormReturn } from "react-hook-form";
+import { useForm, useWatch, type UseFormReturn } from "react-hook-form";
 import { Button } from "@/components/ui/button";
-import { Segmented } from "@/components/ui/choice";
 import { Field, Input, RupeeInput, Select } from "@/components/ui/field";
 import { Alert, Panel } from "@/components/ui/surface";
 import type { UserCard } from "@/features/cards/use-cards";
@@ -15,7 +14,7 @@ import { addDays, formatQuantity, isZero, todayIST } from "@/lib/format";
 import { applyServerErrors } from "@/lib/form-errors";
 import { compareSchema, limitKey, toCompareRequest, type CompareValues } from "@/schemas/purchase";
 import type { Schemas } from "@/services/api";
-import { MerchantInput } from "./merchant-field";
+import { CategoryField, PaymentFields, ShopField, type SharedForm } from "./shared-fields";
 import { useCompare, useLimits } from "./use-purchases";
 
 type Category = Schemas["CategoryResponse"];
@@ -192,7 +191,7 @@ export function CompareForm({ cards, categories }: { cards: UserCard[]; categori
     },
   });
   const { errors } = form.formState;
-  const mode = useWatch({ control: form.control, name: "payment_mode" });
+  const shared = form as unknown as SharedForm;
 
   const submit = form.handleSubmit(async (values) => {
     setMessage(null);
@@ -215,45 +214,11 @@ export function CompareForm({ cards, categories }: { cards: UserCard[]; categori
             </Alert>
           )}
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Where are you buying?" error={errors.merchant?.message}>
-              <Controller
-                control={form.control}
-                name="merchant"
-                render={({ field }) => (
-                  <MerchantInput
-                    value={field.value}
-                    onChange={field.onChange}
-                    onBlur={field.onBlur}
-                    inputRef={field.ref}
-                    onPick={(merchant) => {
-                      form.setValue("category", merchant.default_category, {
-                        shouldValidate: form.formState.isSubmitted,
-                      });
-                      if (merchant.channel !== "BOTH") {
-                        form.setValue("channel", merchant.channel as CompareValues["channel"]);
-                      }
-                    }}
-                  />
-                )}
-              />
-            </Field>
+            <ShopField form={shared} label="Where are you buying?" />
             <Field label="Price before discounts" error={errors.amount?.message}>
               <RupeeInput placeholder="24,999" {...form.register("amount")} />
             </Field>
-            <Field
-              label="What are you buying?"
-              error={errors.category?.message}
-              hint="Some offers and rewards depend on this."
-            >
-              <Select {...form.register("category")}>
-                <option value="">Choose a category</option>
-                {categories.map((category) => (
-                  <option key={category.key} value={category.key}>
-                    {category.label}
-                  </option>
-                ))}
-              </Select>
-            </Field>
+            <CategoryField form={shared} label="What are you buying?" categories={categories} />
             <Field label="Product" optional error={errors.product?.message} hint="Only for your own history.">
               <Input autoComplete="off" {...form.register("product")} />
             </Field>
@@ -265,47 +230,7 @@ export function CompareForm({ cards, categories }: { cards: UserCard[]; categori
                 {...form.register("purchase_date")}
               />
             </Field>
-            <Controller
-              control={form.control}
-              name="channel"
-              render={({ field }) => (
-                <Segmented
-                  legend="How"
-                  value={field.value}
-                  onChange={field.onChange}
-                  options={[
-                    ["ONLINE", "Online"],
-                    ["OFFLINE", "In a shop"],
-                  ]}
-                />
-              )}
-            />
-            <Controller
-              control={form.control}
-              name="payment_mode"
-              render={({ field }) => (
-                <Segmented
-                  legend="Payment"
-                  value={field.value}
-                  onChange={field.onChange}
-                  options={[
-                    ["FULL", "Pay in full"],
-                    ["NO_COST_EMI", "No-cost EMI"],
-                  ]}
-                />
-              )}
-            />
-            {mode === "NO_COST_EMI" && (
-              <Field label="EMI months" hint="GST on interest and processing fees are included.">
-                <Select {...form.register("emi_months")}>
-                  {["3", "6", "9", "12"].map((months) => (
-                    <option key={months} value={months}>
-                      {months} months
-                    </option>
-                  ))}
-                </Select>
-              </Field>
-            )}
+            <PaymentFields form={shared} />
           </div>
           <CardChoice form={form} cards={cards} />
           <MoreDetails form={form} cards={cards} />

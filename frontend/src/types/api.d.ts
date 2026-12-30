@@ -1002,6 +1002,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/reconciliations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Audit */
+        get: operations["reward_verification_audit"];
+        put?: never;
+        /** Check Again */
+        post: operations["reward_verification_check_again"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reconciliations/{report_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read */
+        get: operations["reward_verification_read"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reconciliations/{report_id}/answers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Answer */
+        post: operations["reward_verification_answer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/rewards/valuate": {
         parameters: {
             query?: never;
@@ -1014,6 +1066,111 @@ export interface paths {
         /** Valuate */
         post: operations["rewards_valuate"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transactions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Transactions */
+        get: operations["transactions_list_transactions"];
+        put?: never;
+        /** Record */
+        post: operations["transactions_record"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transactions/{transaction_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read */
+        get: operations["transactions_read"];
+        put?: never;
+        post?: never;
+        /** Remove */
+        delete: operations["transactions_remove"];
+        options?: never;
+        head?: never;
+        /** Update */
+        patch: operations["transactions_update"];
+        trace?: never;
+    };
+    "/api/v1/transactions/{transaction_id}/actual-rewards": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Actual Reward */
+        post: operations["transactions_add_actual_reward"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transactions/{transaction_id}/actual-rewards/{reward_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove Actual Reward */
+        delete: operations["transactions_remove_actual_reward"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transactions/{transaction_id}/adjustments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Adjustment */
+        post: operations["transactions_add_adjustment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/transactions/{transaction_id}/adjustments/{adjustment_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove Adjustment */
+        delete: operations["transactions_remove_adjustment"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1138,6 +1295,52 @@ export interface components {
              */
             rule_version_id: string;
         };
+        /** ActualRewardRequest */
+        ActualRewardRequest: {
+            /**
+             * Credited On
+             * Format: date
+             */
+            credited_on: string;
+            /**
+             * Is Separate
+             * @description Save although the same entry already exists
+             * @default false
+             */
+            is_separate: boolean;
+            /** Quantity */
+            quantity: number | string;
+            /** Reported Mcc */
+            reported_mcc?: string | null;
+            /**
+             * Unchanged
+             * @description The user confirms: no refund and no EMI conversion
+             * @default false
+             */
+            unchanged: boolean;
+            /**
+             * Unit
+             * @enum {string}
+             */
+            unit: "POINTS" | "CASHBACK_INR" | "MERCHANT_BALANCE_INR";
+        };
+        /** ActualRewardResponse */
+        ActualRewardResponse: {
+            /**
+             * Credited On
+             * Format: date
+             */
+            credited_on: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Quantity */
+            quantity: string;
+            /** Unit */
+            unit: string;
+        };
         /** AddCardRequest */
         AddCardRequest: {
             /** Card Slug */
@@ -1146,6 +1349,39 @@ export interface components {
             nickname?: string | null;
             /** Statement Day */
             statement_day?: number | null;
+        };
+        /** AdjustmentRequest */
+        AdjustmentRequest: {
+            /**
+             * Adjustment Date
+             * Format: date
+             */
+            adjustment_date: string;
+            /**
+             * Adjustment Type
+             * @default REFUND
+             * @enum {string}
+             */
+            adjustment_type: "REFUND" | "REVERSAL" | "CHARGEBACK";
+            /** Amount */
+            amount: number | string;
+        };
+        /** AdjustmentResponse */
+        AdjustmentResponse: {
+            /**
+             * Adjustment Date
+             * Format: date
+             */
+            adjustment_date: string;
+            /** Adjustment Type */
+            adjustment_type: string;
+            /** Amount */
+            amount: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
         };
         /** AdminCard */
         AdminCard: {
@@ -1439,6 +1675,13 @@ export interface components {
             items: components["schemas"]["AuditEntry"][];
             /** Next Before */
             next_before: number | null;
+        };
+        /** AuditResponse */
+        AuditResponse: {
+            /** Groups */
+            groups: components["schemas"]["GroupResponse"][];
+            /** Total */
+            total: number;
         };
         /** Body_admin_add_pdf_source */
         Body_admin_add_pdf_source: {
@@ -1809,6 +2052,18 @@ export interface components {
              */
             purchase_date: string;
         };
+        /** ComparisonLink */
+        ComparisonLink: {
+            /** Notes */
+            notes: string[];
+            /** Recommended Card */
+            recommended_card: string | null;
+            /**
+             * Scenario Id
+             * Format: uuid
+             */
+            scenario_id: string;
+        };
         /** CompatibilityRequest */
         CompatibilityRequest: {
             /** Combine */
@@ -1828,6 +2083,22 @@ export interface components {
             id: string;
             /** Title */
             title: string;
+        };
+        /** ComponentResponse */
+        ComponentResponse: {
+            /** Best */
+            best: string;
+            /** Expected */
+            expected: string;
+            /**
+             * Post By
+             * Format: date
+             */
+            post_by: string;
+            /** Title */
+            title: string;
+            /** Worst */
+            worst: string;
         };
         /** ConditionResponse */
         ConditionResponse: {
@@ -1868,6 +2139,9 @@ export interface components {
             cards_without_rules: number;
             /** Recent Comparisons */
             recent_comparisons: components["schemas"]["ScenarioSummary"][];
+            /** Recent Purchases */
+            recent_purchases: components["schemas"]["TransactionSummary"][];
+            to_check: components["schemas"]["ToCheck"];
         };
         /**
          * DateWithin
@@ -2229,6 +2503,18 @@ export interface components {
             /** Waiver Annual Spend */
             waiver_annual_spend?: string | null;
         };
+        /** GroupResponse */
+        GroupResponse: {
+            /** Count */
+            count: number;
+            /** Items */
+            items: components["schemas"]["TransactionSummary"][];
+            /**
+             * Key
+             * @enum {string}
+             */
+            key: "NEEDS_ANSWER" | "ASK_BANK" | "OVERDUE" | "AWAITING" | "CHECKED" | "NOT_COVERED";
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -2384,6 +2670,28 @@ export interface components {
             /** Reason */
             reason: string;
         };
+        /** OfferChoice */
+        OfferChoice: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Kind */
+            kind: string;
+            /** Title */
+            title: string;
+        };
+        /** OfferRef */
+        OfferRef: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Title */
+            title: string;
+        };
         /** OfferRequest */
         OfferRequest: {
             /**
@@ -2443,6 +2751,8 @@ export interface components {
         };
         /** OptionResponse */
         OptionResponse: {
+            /** Amount After Discount */
+            amount_after_discount: string;
             /** Amount Payable */
             amount_payable: string;
             /** Assumptions */
@@ -2486,6 +2796,8 @@ export interface components {
             points_valued_as: string | null;
             /** Posted Offers */
             posted_offers: string;
+            /** Published Offers */
+            published_offers: components["schemas"]["OfferRef"][];
             /** Rejected Offers */
             rejected_offers: components["schemas"]["RejectedOfferResponse"][];
             /** Reward Value */
@@ -2530,6 +2842,64 @@ export interface components {
              */
             type: "PAYMENT_MODE_IN";
         };
+        /** PredictionEntry */
+        PredictionEntry: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Expected */
+            expected: string;
+            /** Is Current */
+            is_current: boolean;
+            /** Kind */
+            kind: string;
+            /** Label */
+            label: string;
+            /** Unit */
+            unit: string;
+        };
+        /** PredictionResponse */
+        PredictionResponse: {
+            /** Assumptions */
+            assumptions: components["schemas"]["AssumptionResponse"][];
+            /** Best */
+            best: string;
+            /** Components */
+            components: components["schemas"]["ComponentResponse"][];
+            /** Expected */
+            expected: string;
+            /** Offer Credits */
+            offer_credits: string;
+            /** Official Terms Url */
+            official_terms_url: string;
+            /**
+             * Post By
+             * Format: date
+             */
+            post_by: string;
+            /**
+             * Rules Last Verified On
+             * Format: date
+             */
+            rules_last_verified_on: string;
+            /**
+             * Rules Valid From
+             * Format: date
+             */
+            rules_valid_from: string;
+            /** Rules Version */
+            rules_version: number;
+            /** Steps */
+            steps: components["schemas"]["StepResponse"][];
+            /** Unit */
+            unit: string;
+            /** Value */
+            value: string;
+            /** Worst */
+            worst: string;
+        };
         /** PreferencesRequest */
         PreferencesRequest: {
             /** Custom Inr Per Point */
@@ -2553,6 +2923,15 @@ export interface components {
             valid_from?: string | null;
             /** Valid To */
             valid_to?: string | null;
+        };
+        /** QuestionItem */
+        QuestionItem: {
+            /** Key */
+            key: string;
+            /** Reply */
+            reply: ("YES" | "NO" | "NOT_SURE") | null;
+            /** Text */
+            text: string;
         };
         /** QuestionResponse */
         QuestionResponse: {
@@ -2602,6 +2981,70 @@ export interface components {
             highest_reward: components["schemas"]["RankingResponse"];
             lowest_effective_cost: components["schemas"]["RankingResponse"];
             lowest_payable: components["schemas"]["RankingResponse"];
+        };
+        /** RecheckRequest */
+        RecheckRequest: {
+            /**
+             * Transaction Id
+             * Format: uuid
+             */
+            transaction_id: string;
+        };
+        /** RecordRequest */
+        RecordRequest: {
+            /** Amount Charged */
+            amount_charged: number | string;
+            /** Category */
+            category: string;
+            /**
+             * Channel
+             * @default ONLINE
+             * @enum {string}
+             */
+            channel: "ONLINE" | "OFFLINE";
+            /**
+             * Client Key
+             * Format: uuid
+             * @description Made once per form. Sending it again returns the saved purchase
+             */
+            client_key: string;
+            /** Emi Months */
+            emi_months?: (3 | 6 | 9 | 12) | null;
+            /** Merchant Name */
+            merchant_name?: string | null;
+            /** Merchant Slug */
+            merchant_slug?: string | null;
+            /** Note */
+            note?: string | null;
+            /**
+             * Offer Ids
+             * @default []
+             */
+            offer_ids: string[];
+            /** Original Price */
+            original_price?: number | string | null;
+            /**
+             * Payment Mode
+             * @default FULL
+             * @enum {string}
+             */
+            payment_mode: "FULL" | "NO_COST_EMI";
+            /** Product */
+            product?: string | null;
+            /** Reported Mcc */
+            reported_mcc?: string | null;
+            /** Scenario Id */
+            scenario_id?: string | null;
+            /**
+             * Transaction Date
+             * Format: date
+             */
+            transaction_date: string;
+            /**
+             * User Card Id
+             * Format: uuid
+             */
+            user_card_id: string;
         };
         /** RedemptionOption */
         "RedemptionOption-Input": {
@@ -2793,6 +3236,81 @@ export interface components {
             reason: string;
             /** Title */
             title: string;
+        };
+        /** RepliesRequest */
+        RepliesRequest: {
+            /** Answers */
+            answers: {
+                [key: string]: "YES" | "NO" | "NOT_SURE";
+            };
+        };
+        /** ReportEntry */
+        ReportEntry: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Headline */
+            headline: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Status */
+            status: string;
+        };
+        /** ReportResponse */
+        ReportResponse: {
+            /** Actual */
+            actual: string | null;
+            /** Bank Message */
+            bank_message: string | null;
+            /** Causes */
+            causes: string[];
+            /** Checked */
+            checked: string[];
+            /** Confidence */
+            confidence: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Difference */
+            difference: string | null;
+            /** Expected */
+            expected: string | null;
+            /** Explanations */
+            explanations: string[];
+            /**
+             * Group
+             * @enum {string}
+             */
+            group: "NEEDS_ANSWER" | "ASK_BANK" | "OVERDUE" | "AWAITING" | "CHECKED" | "NOT_COVERED";
+            /** Headline */
+            headline: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Is Overdue */
+            is_overdue: boolean;
+            /** Missing */
+            missing: string[];
+            /** Questions */
+            questions: components["schemas"]["QuestionItem"][];
+            /** Status */
+            status: string;
+            /**
+             * Transaction Id
+             * Format: uuid
+             */
+            transaction_id: string;
+            /** Unit */
+            unit: string;
         };
         /** ResetPasswordRequest */
         ResetPasswordRequest: {
@@ -3257,10 +3775,195 @@ export interface components {
             /** Url */
             url: string;
         };
+        /** ToCheck */
+        ToCheck: {
+            /** Count */
+            count: number;
+            /** Items */
+            items: components["schemas"]["TransactionSummary"][];
+        };
         /** TokenRequest */
         TokenRequest: {
             /** Token */
             token: string;
+        };
+        /** TransactionFields */
+        TransactionFields: {
+            /** Amount Charged */
+            amount_charged: number | string;
+            /** Category */
+            category: string;
+            /**
+             * Channel
+             * @default ONLINE
+             * @enum {string}
+             */
+            channel: "ONLINE" | "OFFLINE";
+            /** Emi Months */
+            emi_months?: (3 | 6 | 9 | 12) | null;
+            /** Merchant Name */
+            merchant_name?: string | null;
+            /** Merchant Slug */
+            merchant_slug?: string | null;
+            /** Note */
+            note?: string | null;
+            /**
+             * Offer Ids
+             * @default []
+             */
+            offer_ids: string[];
+            /** Original Price */
+            original_price?: number | string | null;
+            /**
+             * Payment Mode
+             * @default FULL
+             * @enum {string}
+             */
+            payment_mode: "FULL" | "NO_COST_EMI";
+            /** Product */
+            product?: string | null;
+            /** Reported Mcc */
+            reported_mcc?: string | null;
+            /**
+             * Transaction Date
+             * Format: date
+             */
+            transaction_date: string;
+            /**
+             * User Card Id
+             * Format: uuid
+             */
+            user_card_id: string;
+        };
+        /** TransactionPage */
+        TransactionPage: {
+            /** Items */
+            items: components["schemas"]["TransactionSummary"][];
+            /** Next Before */
+            next_before: string | null;
+        };
+        /** TransactionResponse */
+        TransactionResponse: {
+            /** Actual */
+            actual: string | null;
+            /** Actual Rewards */
+            actual_rewards: components["schemas"]["ActualRewardResponse"][];
+            /** Adjustments */
+            adjustments: components["schemas"]["AdjustmentResponse"][];
+            /** Amount Charged */
+            amount_charged: string;
+            card: components["schemas"]["CardRef"];
+            /** Card Is Active */
+            card_is_active: boolean;
+            /** Card Name */
+            card_name: string;
+            /** Category */
+            category: string;
+            /** Category Label */
+            category_label: string;
+            /** Channel */
+            channel: string;
+            comparison: components["schemas"]["ComparisonLink"] | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Emi Months */
+            emi_months: number | null;
+            /** Expected */
+            expected: string | null;
+            /**
+             * Group
+             * @enum {string}
+             */
+            group: "NEEDS_ANSWER" | "ASK_BANK" | "OVERDUE" | "AWAITING" | "CHECKED" | "NOT_COVERED";
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Merchant Name */
+            merchant_name: string;
+            /** Merchant Slug */
+            merchant_slug: string | null;
+            /** Note */
+            note: string | null;
+            /** Offers */
+            offers: components["schemas"]["OfferChoice"][];
+            /** Original Price */
+            original_price: string | null;
+            /** Payment Mode */
+            payment_mode: string;
+            /** Post By */
+            post_by: string | null;
+            prediction: components["schemas"]["PredictionResponse"] | null;
+            /** Prediction History */
+            prediction_history: components["schemas"]["PredictionEntry"][];
+            /** Product */
+            product: string | null;
+            /** Refundable */
+            refundable: string;
+            /** Refunded */
+            refunded: string;
+            report: components["schemas"]["ReportResponse"];
+            /** Report History */
+            report_history: components["schemas"]["ReportEntry"][];
+            /** Reported Mcc */
+            reported_mcc: string | null;
+            /** Status */
+            status: string;
+            /**
+             * Transaction Date
+             * Format: date
+             */
+            transaction_date: string;
+            /** Unit */
+            unit: string | null;
+            /**
+             * User Card Id
+             * Format: uuid
+             */
+            user_card_id: string;
+        };
+        /** TransactionSummary */
+        TransactionSummary: {
+            /** Actual */
+            actual: string | null;
+            /** Amount Charged */
+            amount_charged: string;
+            card: components["schemas"]["CardRef"];
+            /** Card Name */
+            card_name: string;
+            /** Category Label */
+            category_label: string;
+            /** Expected */
+            expected: string | null;
+            /**
+             * Group
+             * @enum {string}
+             */
+            group: "NEEDS_ANSWER" | "ASK_BANK" | "OVERDUE" | "AWAITING" | "CHECKED" | "NOT_COVERED";
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Merchant Name */
+            merchant_name: string;
+            /** Post By */
+            post_by: string | null;
+            /** Product */
+            product: string | null;
+            /** Status */
+            status: string;
+            /**
+             * Transaction Date
+             * Format: date
+             */
+            transaction_date: string;
+            /** Unit */
+            unit: string | null;
         };
         /** TxnTypeIn */
         TxnTypeIn: {
@@ -5550,6 +6253,125 @@ export interface operations {
             };
         };
     };
+    reward_verification_audit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuditResponse"];
+                };
+            };
+        };
+    };
+    reward_verification_check_again: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecheckRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reward_verification_read: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                report_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reward_verification_answer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                report_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RepliesRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransactionResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     rewards_valuate: {
         parameters: {
             query?: never;
@@ -5570,6 +6392,302 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ValuationResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    transactions_list_transactions: {
+        parameters: {
+            query?: {
+                card_id?: string | null;
+                status?: ("AWAITING_REWARDS" | "MATCHED" | "EXPLAINED_DIFFERENCE" | "NEEDS_INVESTIGATION" | "INSUFFICIENT_INFORMATION" | "INVALIDATED_BY_REFUND") | null;
+                before?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransactionPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    transactions_record: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecordRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransactionResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    transactions_read: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transaction_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransactionResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    transactions_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transaction_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    transactions_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transaction_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransactionFields"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransactionResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    transactions_add_actual_reward: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transaction_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ActualRewardRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransactionResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    transactions_remove_actual_reward: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transaction_id: string;
+                reward_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransactionResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    transactions_add_adjustment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transaction_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdjustmentRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransactionResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    transactions_remove_adjustment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transaction_id: string;
+                adjustment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransactionResponse"];
                 };
             };
             /** @description Validation Error */

@@ -45,9 +45,17 @@ from app.models.purchases import (
     PurchaseScenario,
     RewardValuationRecord,
 )
+from app.models.transactions import (
+    ActualReward,
+    RewardPrediction,
+    RewardReconciliation,
+    Transaction,
+    TransactionAdjustment,
+)
 
 __all__ = [
     "AccountToken",
+    "ActualReward",
     "AdminUser",
     "AuditLog",
     "AuthSession",
@@ -68,6 +76,8 @@ __all__ = [
     "RedemptionOptionRow",
     "RewardCapRow",
     "RewardConditionRow",
+    "RewardPrediction",
+    "RewardReconciliation",
     "RewardRuleRow",
     "RewardValuationRecord",
     "RuleSetRow",
@@ -77,6 +87,8 @@ __all__ = [
     "SourceDocument",
     "SpendCategory",
     "TaxRate",
+    "Transaction",
+    "TransactionAdjustment",
     "UnmodelledTermRow",
     "User",
     "UserCard",

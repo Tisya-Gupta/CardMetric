@@ -57,3 +57,7 @@ class RateLimited(DomainError):
 
 class Unavailable(DomainError):
     status, code, title = 503, "UNAVAILABLE", "This service is temporarily unavailable"
+
+
+def field_error(field: str, message: str) -> ValidationFailed:
+    return ValidationFailed(errors=[{"field": field, "message": message}])

@@ -16,7 +16,7 @@ from app.engines.rules.checks import citation_ids, duplicate_keys, find_problems
 from app.engines.rules.models import RuleContent, RuleSet
 from app.models import AdminUser, CardProduct, CardRuleVersion, Merchant
 from app.repositories import knowledge
-from app.services import audit
+from app.services import audit, verification
 
 
 class MakerChecker(Forbidden):
@@ -231,6 +231,9 @@ def publish(
             ) from exc
         raise
     _log(db, admin, "PUBLISH", version, valid_from=str(valid_from), content_hash=version.content_hash)
+    if valid_from and valid_from <= today_ist():
+        db.expire_all()
+        verification.apply_new_rules(db, version.card_product_id, valid_from, valid_to)
     db.commit()
     db.expire_all()
     return get(db, version_id)

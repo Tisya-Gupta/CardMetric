@@ -1,5 +1,6 @@
 from collections.abc import Callable
 from datetime import date
+from uuid import uuid4
 
 import pytest
 from fastapi.testclient import TestClient
@@ -198,6 +199,31 @@ def test_correction_replaces_but_keeps_history(editor: TestClient, reviewer: Tes
     assert knowledge.rule_sets_on(db, [product], day)[product].content.earn_rules[0].rate == 3
     assert str(knowledge.version_known_at(db, product, day, believed_wrong)) == first["id"]
     assert str(knowledge.version_known_at(db, product, day, utc_now())) == fix["id"]
+
+
+def test_correction_adds_a_second_expectation(
+    editor: TestClient, reviewer: TestClient, user_client: TestClient
+):  # R10
+    card_id = new_card(editor)
+    first = draft_with_rules(editor, card_id, new_source(editor), rate="30")
+    ok(publish(editor, reviewer, first["id"]))
+    slug = "example-plain-visa"
+    held = ok(user_client.post("/api/v1/cards", json={"card_slug": slug}), 201)["id"]
+    body = {
+        "client_key": str(uuid4()), "user_card_id": held, "merchant_name": "Corner shop", "category": "OTHER",
+        "transaction_date": "2026-06-01", "amount_charged": "1000",
+    }  # fmt: skip
+    before = ok(user_client.post("/api/v1/transactions", json=body), 201)
+    request = {"change_reason": "CORRECTION", "change_summary": "Typo", "clone_from": first["id"]}
+    fix = ok(editor.post(f"{ADMIN}/cards/{card_id}/rule-versions", json=request), 201)
+    content = fix["content"]
+    content["earn_rules"][0]["rate"] = "3"
+    content["test_cases"][0]["expected_points"] = "30"
+    ok(editor.put(f"{ADMIN}/rule-versions/{fix['id']}/content", json=content))
+    ok(publish(editor, reviewer, fix["id"], None))
+    after = ok(user_client.get(f"/api/v1/transactions/{before['id']}"))
+    history = [(p["kind"], p["expected"]) for p in after["prediction_history"]]
+    assert history == [("AT_TRANSACTION", "300"), ("REVISED_RULE_CORRECTION", "30")]
 
 
 def test_database_refuses_edits_to_published_rules(db: Session):

@@ -2,3 +2,5 @@ src/types/api.d.ts
 openapi.json
 package-lock.json
 .next
+test-results
+playwright-report

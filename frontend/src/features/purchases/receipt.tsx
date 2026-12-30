@@ -1,8 +1,8 @@
 "use client";
 
 import { Printer } from "lucide-react";
-import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
+import { Disclosure } from "@/components/ui/disclosure";
 import { QueryView } from "@/components/ui/states";
 import { Alert, Badge, LoadingRows, type Tone } from "@/components/ui/surface";
 import { SourceNote } from "@/features/cards/source-note";
@@ -12,10 +12,10 @@ import { formatDate, formatINR, formatQuantity, isNegative, isZero } from "@/lib
 import { errorMessage } from "@/services/api";
 import { useExplanation, useReword, type Explanation } from "./use-purchases";
 
-type Step = Explanation["steps"][number];
+export type Step = Explanation["steps"][number];
 
 const TOTALS = ["PRICE", "PAYABLE", "EFFECTIVE"];
-const LEFT_OUT = ["SKIPPED", "EXCLUSION"];
+export const LEFT_OUT = ["SKIPPED", "EXCLUSION"];
 const REWARDS = ["EARN", "POSTED", "VALUATION"];
 
 function amountText(step: Step): string {
@@ -25,7 +25,7 @@ function amountText(step: Step): string {
   return `${sign}${formatINR(step.amount)}`;
 }
 
-function StepLine({ step }: { step: Step }) {
+export function StepLine({ step }: { step: Step }) {
   const total = TOTALS.includes(step.kind);
   return (
     <li className={cn("py-2.5", step.kind === "PAYABLE" && "border-t border-dashed border-line-strong/70")}>
@@ -52,15 +52,6 @@ const RESULTS: Record<string, { label: string; tone: Tone }> = {
   FALSE: { label: "Not met", tone: "neutral" },
   UNKNOWN: { label: "Unknown", tone: "warn" },
 };
-
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <details className="border-t border-line">
-      <summary className="flex min-h-12 items-center font-semibold hover:text-brand">{title}</summary>
-      <div className="pb-4">{children}</div>
-    </details>
-  );
-}
 
 function Reworded({ scenarioId, data }: { scenarioId: string; data: Explanation }) {
   const reword = useReword(scenarioId, data.option.id);
@@ -111,7 +102,7 @@ function Body({ scenarioId, data }: { scenarioId: string; data: Explanation }) {
       </div>
       <div>
         {leftOut.length > 0 && (
-          <Section title="Rules that did not add rewards">
+          <Disclosure title="Rules that did not add rewards">
             <ul className="space-y-3">
               {leftOut.map((step, index) => (
                 <li key={index}>
@@ -121,10 +112,10 @@ function Body({ scenarioId, data }: { scenarioId: string; data: Explanation }) {
                 </li>
               ))}
             </ul>
-          </Section>
+          </Disclosure>
         )}
         {data.conditions.length > 0 && (
-          <Section title="Conditions we checked">
+          <Disclosure title="Conditions we checked">
             <ul className="space-y-2">
               {data.conditions.map((item, index) => (
                 <li key={index} className="flex items-start justify-between gap-4">
@@ -136,14 +127,14 @@ function Body({ scenarioId, data }: { scenarioId: string; data: Explanation }) {
                 </li>
               ))}
             </ul>
-          </Section>
+          </Disclosure>
         )}
         {data.point_values.length > 0 && (
-          <Section title="Other ways to use these points">
+          <Disclosure title="Other ways to use these points">
             <PointValueTable options={data.point_values} />
-          </Section>
+          </Disclosure>
         )}
-        <Section title="Where the rules come from">
+        <Disclosure title="Where the rules come from">
           <p>
             Version {data.rules_version} of the card&apos;s rules, valid from{" "}
             {formatDate(data.rules_valid_from)} and last compared with the bank&apos;s document on{" "}
@@ -157,7 +148,7 @@ function Body({ scenarioId, data }: { scenarioId: string; data: Explanation }) {
           >
             Open the bank&apos;s page
           </a>
-        </Section>
+        </Disclosure>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="max-w-prose text-sm text-muted">{data.disclaimer}</p>

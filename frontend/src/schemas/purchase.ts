@@ -33,6 +33,12 @@ export const shopFields = {
   amount: amountField,
 };
 
+export const paymentFields = {
+  channel: z.enum(["ONLINE", "OFFLINE"]),
+  payment_mode: z.enum(["FULL", "NO_COST_EMI"]),
+  emi_months: z.enum(["3", "6", "9", "12"]),
+};
+
 export const compareSchema = z
   .object({
     ...shopFields,
@@ -44,9 +50,7 @@ export const compareSchema = z
         (day) => day >= addDays(todayIST(), -365) && day <= addDays(todayIST(), 90),
         "Choose a date from the past year up to 90 days ahead",
       ),
-    channel: z.enum(["ONLINE", "OFFLINE"]),
-    payment_mode: z.enum(["FULL", "NO_COST_EMI"]),
-    emi_months: z.enum(["3", "6", "9", "12"]),
+    ...paymentFields,
     card_ids: z.array(z.string()).min(1, "Choose at least one card").max(10, "Choose at most 10 cards"),
     limits: z.record(z.string(), z.string().regex(/^[\d,\s]*(\.\d{1,2})?$/, "Enter a number")),
     offer_kind: z.enum(["", "INSTANT_DISCOUNT", "POSTED_CASHBACK"]),

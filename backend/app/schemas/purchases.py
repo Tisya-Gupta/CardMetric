@@ -72,6 +72,11 @@ class RejectedOfferResponse(Response):
     reason: str
 
 
+class OfferRef(Response):
+    id: UUID
+    title: str
+
+
 class OptionResponse(Response):
     id: UUID
     user_card_id: UUID
@@ -79,8 +84,10 @@ class OptionResponse(Response):
     confidence: Literal["HIGH", "MEDIUM", "LOW"]
     is_uncertain: bool
     offers: list[str]
+    published_offers: list[OfferRef]
     amount_payable: Money
     instant_discount: Money
+    amount_after_discount: Money
     card_fees: Money
     emi_extra: Money
     points: Quantity
