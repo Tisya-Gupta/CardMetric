@@ -1,0 +1,51 @@
+name: cardmetric
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-cardmetric}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cardmetric}
+      POSTGRES_DB: ${POSTGRES_DB:-cardmetric}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    profiles: ["full"]
+    build: ./backend
+    environment:
+      APP_ENV: local
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-cardmetric}:${POSTGRES_PASSWORD:-cardmetric}@db:5432/${POSTGRES_DB:-cardmetric}
+      SECRET_KEY: ${SECRET_KEY:-local-development-only-secret}
+      PUBLIC_WEB_URL: http://localhost:3000
+      TRUST_PROXY_HEADERS: "true"
+      STORAGE_DIR: /data/storage
+    volumes:
+      - storage-data:/data/storage
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    profiles: ["full"]
+    build:
+      context: ./frontend
+      args:
+        BACKEND_URL: http://backend:8000
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  db-data:
+  storage-data:

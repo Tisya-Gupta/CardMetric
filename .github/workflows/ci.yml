@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: cardmetric
+          POSTGRES_PASSWORD: cardmetric
+          POSTGRES_DB: cardmetric_test
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U cardmetric" --health-interval 5s --health-timeout 3s --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --frozen --all-extras
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+      - run: uv run lint-imports
+      - run: uv run pytest --cov=app --cov-report=term
+      - name: Models match migrations
+        env:
+          DATABASE_URL: postgresql+psycopg://cardmetric:cardmetric@localhost:5433/cardmetric_test
+        run: uv run alembic check
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: astral-sh/setup-uv@v6
+      - run: cd backend && uv sync --frozen
+      - run: cd frontend && npm ci
+      - name: Generated API types are up to date
+        run: ./scripts/generate-api-types.sh && git diff --exit-code frontend/openapi.json frontend/src/types/api.d.ts
+      - run: cd frontend && npm run lint && npm run typecheck && npm run format:check
+      - run: cd frontend && npm test
+      - run: cd frontend && npm run build

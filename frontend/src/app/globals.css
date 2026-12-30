@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #f1f4f4;
+  --color-surface: #ffffff;
+  --color-sunken: #f7f9f9;
+  --color-line: #d8e0e0;
+  --color-line-strong: #7d8f90;
+  --color-ink: #10272a;
+  --color-muted: #536668;
+
+  --color-deep: #0c2b2e;
+  --color-brand: #0b6266;
+  --color-brand-dark: #084a4d;
+  --color-brand-soft: #dff0ef;
+  --color-marigold: #f2a900;
+
+  --color-good: #1b6b3a;
+  --color-good-soft: #e2f3e8;
+  --color-warn: #7a5200;
+  --color-warn-soft: #fdf0d0;
+  --color-bad: #a02c22;
+  --color-bad-soft: #fbe8e5;
+  --color-info: #2b4f8c;
+  --color-info-soft: #e6edf9;
+
+  --shadow-panel: 0 1px 2px rgb(16 39 42 / 0.05), 0 6px 20px -12px rgb(16 39 42 / 0.18);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled),
+  summary,
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-marigold);
+    outline-offset: 2px;
+  }
+  .on-dark :focus-visible {
+    outline-color: #ffffff;
+  }
+}
+
+@utility figures {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* The torn lower edge of the calculation receipt. */
+@utility receipt-edge {
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / 14px 7px repeat-x,
+    linear-gradient(#000 0 0) 50% 0 / 100% calc(100% - 7px) no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
