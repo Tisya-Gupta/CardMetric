@@ -11,6 +11,7 @@ from app.main import app
 PUBLIC = {
     "/api/v1/health", "/api/v1/auth/register", "/api/v1/auth/verify-email", "/api/v1/auth/resend-verification",
     "/api/v1/auth/forgot-password", "/api/v1/auth/reset-password", "/api/v1/auth/login", "/api/v1/auth/logout",
+    "/api/v1/auth/session",
     "/api/v1/admin/auth/login", "/api/v1/admin/auth/logout",
 }  # fmt: skip
 ROUTES = [(method.upper(), path) for path, item in app.openapi()["paths"].items() for method in item]

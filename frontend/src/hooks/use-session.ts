@@ -1,21 +1,15 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { api, ApiError, type Schemas } from "@/services/api";
+import { api, type Schemas } from "@/services/api";
 
 export type User = Schemas["UserResponse"];
-
-const isSignedOut = (error: unknown) => error instanceof ApiError && error.status === 401;
 
 /** The signed-in user, or null when there is no session. */
 export function useMe() {
   return useQuery({
     queryKey: ["me"],
-    queryFn: ({ signal }) =>
-      api<User>("/users/me", { signal }).catch((error) => {
-        if (isSignedOut(error)) return null;
-        throw error;
-      }),
+    queryFn: async ({ signal }) => (await api<Schemas["SessionResponse"]>("/auth/session", { signal })).user,
     staleTime: 60_000,
   });
 }

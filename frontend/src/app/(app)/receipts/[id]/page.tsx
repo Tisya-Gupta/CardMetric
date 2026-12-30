@@ -2,6 +2,7 @@
 
 import { Trash2 } from "lucide-react";
 import { notFound, useParams, useRouter } from "next/navigation";
+import { useState } from "react";
 import { PageHeader } from "@/components/layout/page";
 import { ButtonLink } from "@/components/ui/button";
 import { ConfirmButton } from "@/components/ui/dialog";
@@ -17,16 +18,19 @@ import { ApiError } from "@/services/api";
 const loading = <LoadingRows rows={4} label="Loading the receipt" />;
 
 function Preview({ receipt }: { receipt: Receipt }) {
+  const [missing, setMissing] = useState(false);
+  const hasPicture = receipt.has_picture && !missing;
   return (
     <Panel className="lg:sticky lg:top-6">
-      <PanelHeading>{receipt.has_picture ? "Your receipt" : "What we read"}</PanelHeading>
-      {receipt.has_picture ? (
+      <PanelHeading>{hasPicture ? "Your receipt" : "What we read"}</PanelHeading>
+      {hasPicture ? (
         <a href={`/api/v1/receipts/${receipt.id}/picture`} target="_blank" rel="noreferrer noopener">
           {/* A private picture behind the session, so the image optimiser must not see it. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={`/api/v1/receipts/${receipt.id}/picture`}
             alt="Uploaded receipt, opens in full size"
+            onError={() => setMissing(true)}
             className="max-h-[32rem] w-full rounded-lg border border-line bg-sunken object-contain"
           />
         </a>

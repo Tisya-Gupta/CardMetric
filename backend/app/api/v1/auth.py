@@ -4,12 +4,14 @@ from fastapi import APIRouter, Request, Response
 
 from app.api.dependencies.auth import USER_COOKIE, Db, rate_limit, set_cookie
 from app.core.config import get_settings
+from app.models import User
 from app.schemas.accounts import (
     EmailRequest,
     LinkResponse,
     LoginRequest,
     RegisterRequest,
     ResetPasswordRequest,
+    SessionResponse,
     TokenRequest,
     UserResponse,
 )
@@ -58,6 +60,14 @@ def login(data: LoginRequest, response: Response, db: Db) -> UserResponse:
     max_age = int(timedelta(days=get_settings().user_session_days).total_seconds())
     set_cookie(response, USER_COOKIE, token, max_age)
     return accounts.describe_user(db, user)
+
+
+@router.get("/session")
+def session(request: Request, db: Db) -> SessionResponse:
+    """Who is signed in, for pages that visitors can open too. Being signed out is not an error here."""
+    found = accounts.find_session(db, request.cookies.get(USER_COOKIE))
+    user = db.get(User, found.user_id) if found and found.user_id else None
+    return SessionResponse(user=accounts.describe_user(db, user) if user else None)
 
 
 @router.post("/logout")

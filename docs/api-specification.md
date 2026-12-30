@@ -80,6 +80,7 @@ JSON bodies may have up to 256 KB, receipts 5 MB, and source documents 10 MB.
 | POST | `/auth/resend-verification` | New confirmation link |
 | POST | `/auth/forgot-password`, `/auth/reset-password` | Password recovery. A reset signs out every session |
 | POST | `/auth/login`, `/auth/logout` | Session |
+| GET | `/auth/session` | The signed-in user, or `null` for a visitor |
 
 Outside production, when no mail server is set, the link is part of the answer so that it can be shown on screen.
 

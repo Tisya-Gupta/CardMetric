@@ -1,4 +1,4 @@
-import { expect, expectAccessible, expectFits, newEmail, PASSWORD, signIn, test } from "./support";
+import { CARDS, expect, expectAccessible, expectFits, newEmail, PASSWORD, signIn, test } from "./support";
 
 test("a new user registers, confirms the email, logs in and chooses cards", async ({ page }) => {
   const email = newEmail();
@@ -41,6 +41,27 @@ test("wrong passwords and private pages are refused", async ({ page }) => {
   await page.getByLabel("Password", { exact: true }).fill("not-the-password");
   await page.getByRole("button", { name: "Log in" }).click();
   await expect(page.getByText("Email or password is incorrect")).toBeVisible();
+});
+
+test("a session that ends during use leads back to the login page", async ({ page }) => {
+  await signIn(page, [CARDS.aurora]);
+  await page.goto("/cards");
+  await expect(page.getByRole("button", { name: /Remove.*Voyager Gold/ })).toBeVisible();
+  await page.context().clearCookies();
+  await page.getByRole("link", { name: "Purchases", exact: true }).first().click();
+  await expect(page).toHaveURL(/\/login\?next=%2Fpurchases/);
+
+  // Somebody else logs in on the same screen and sees nothing of the first person.
+  const cookies = await page.context().cookies();
+  const { email } = await signIn(page);
+  await page.context().clearCookies();
+  await page.context().addCookies(cookies);
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
+  await page.getByRole("button", { name: "Log in" }).click();
+  await page.waitForURL((url) => !url.pathname.startsWith("/login"));
+  await page.getByRole("link", { name: "My Cards" }).first().click();
+  await expect(page.getByText("You have not added any cards")).toBeVisible();
 });
 
 test("the password can be reset", async ({ page }) => {

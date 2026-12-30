@@ -82,6 +82,10 @@ class UpdateUserRequest(Request):
     onboarded: Literal[True] | None = None
 
 
+class SessionResponse(Response):
+    user: UserResponse | None
+
+
 class PreferencesRequest(Request):
     valuation_profile: ValuationProfile
     custom_inr_per_point: Decimal | None = Field(default=None, ge=Decimal("0.01"), le=10, decimal_places=4)

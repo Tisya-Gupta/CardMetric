@@ -70,6 +70,13 @@ def test_logout_ends_the_session(user_client):
     user_client.post("/api/v1/auth/logout")
     user_client.cookies.set("cm_session", token)
     assert user_client.get("/api/v1/users/me").status_code == 401
+    assert user_client.get("/api/v1/auth/session").json() == {"user": None}
+
+
+def test_visitors_have_no_session(user_client, new_client):
+    assert user_client.get("/api/v1/auth/session").json()["user"]["email"] == BODY["email"]
+    response = new_client().get("/api/v1/auth/session")
+    assert response.status_code == 200 and response.json() == {"user": None}
 
 
 def test_password_reset_ends_other_sessions(user_client, new_client):

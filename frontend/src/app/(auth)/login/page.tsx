@@ -17,7 +17,7 @@ function Login() {
   const login = useMutation({
     mutationFn: (body: LoginValues) => api<User>("/auth/login", { method: "POST", body }),
     onSuccess: (user) => {
-      client.clear();
+      client.clear(); // nothing of an earlier session may be shown
       client.setQueryData(["me"], user);
       router.replace(safeNext(next, user.onboarded ? "/dashboard" : "/welcome"));
     },

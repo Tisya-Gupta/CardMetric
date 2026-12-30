@@ -1,12 +1,20 @@
 "use client";
 
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { MutationCache, QueryCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import { ToastProvider } from "@/components/ui/toast";
 import { ApiError } from "@/services/api";
 
 function createClient() {
-  return new QueryClient({
+  // When a session ends while the app is open, ask again who is signed in. The app then goes to the login page.
+  const onError = (error: unknown) => {
+    if (!(error instanceof ApiError && error.code === "UNAUTHENTICATED")) return;
+    client.invalidateQueries({ queryKey: ["me"] });
+    client.invalidateQueries({ queryKey: ["admin", "me"] });
+  };
+  const client = new QueryClient({
+    queryCache: new QueryCache({ onError }),
+    mutationCache: new MutationCache({ onError }),
     defaultOptions: {
       queries: {
         staleTime: 15_000,
@@ -15,6 +23,7 @@ function createClient() {
       },
     },
   });
+  return client;
 }
 
 export function Providers({ children }: { children: ReactNode }) {

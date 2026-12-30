@@ -15,6 +15,7 @@ export default function AdminLogin() {
     mutationFn: (body: LoginValues) => api<Admin>("/admin/auth/login", { method: "POST", body }),
     onSuccess: (admin) => {
       client.removeQueries({ queryKey: ["admin"] });
+      client.clear(); // nothing of an earlier session may be shown
       client.setQueryData(["admin", "me"], admin);
       router.push("/admin");
     },
