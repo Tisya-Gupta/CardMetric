@@ -27,6 +27,12 @@ export function formatQuantity(value: string): string {
   return `${sign}${groupIndian(whole)}${trimmed ? `.${trimmed}` : ""}`;
 }
 
+/** A value per point keeps at least two decimals: "0.5" becomes "₹0.50". */
+export function formatRate(value: string): string {
+  const { sign, whole, fraction } = split(value);
+  return `${sign}₹${groupIndian(whole)}.${fraction.replace(/0+$/, "").padEnd(2, "0")}`;
+}
+
 export function isZero(value: string | null | undefined): boolean {
   return !value || /^-?0*(\.0*)?$/.test(value);
 }

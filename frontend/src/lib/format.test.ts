@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { addDays, formatDate, formatINR, formatQuantity, isNegative, isZero, todayIST } from "./format";
+import {
+  addDays,
+  formatDate,
+  formatINR,
+  formatQuantity,
+  formatRate,
+  isNegative,
+  isZero,
+  todayIST,
+} from "./format";
 
 describe("money formatting", () => {
   it.each([
@@ -37,5 +46,13 @@ describe("Indian calendar dates", () => {
   it("formats and shifts dates without time zone drift", () => {
     expect(formatDate("2026-05-15")).toBe("15 May 2026");
     expect(addDays("2026-02-28", 1)).toBe("2026-03-01");
+  });
+});
+
+describe("formatRate", () => {
+  it("shows at least two decimals and keeps finer ones", () => {
+    expect(formatRate("0.5")).toBe("₹0.50");
+    expect(formatRate("0.326636")).toBe("₹0.326636");
+    expect(formatRate("1")).toBe("₹1.00");
   });
 });

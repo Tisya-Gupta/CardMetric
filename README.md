@@ -21,6 +21,7 @@ cd backend
 cp .env.example .env
 uv sync --all-extras
 uv run alembic upgrade head
+uv run python -m app.cli.seed --demo         # categories, shops, fictional cards, demo accounts
 uv run uvicorn app.main:app --reload         # http://localhost:8000/api/docs
 
 cd ../frontend                               # in a second terminal
@@ -30,11 +31,25 @@ npm run dev                                  # http://localhost:3000
 
 No mail server is needed: outside production, confirmation links are shown on screen.
 
+### Demo accounts (local only)
+
+| Account | Where | Email | Password |
+|---|---|---|---|
+| User | `/login` | `demo@example.com` | `cardmetric-demo` |
+| Editor | `/admin/login` | `editor@example.com` | `cardmetric-demo` |
+| Reviewer | `/admin/login` | `reviewer@example.com` | `cardmetric-demo` |
+
+The demo seed refuses to run when `APP_ENV=production`. Real administrators are created with
+`uv run python -m app.cli.create_admin EMAIL NAME EDITOR`.
+
+Demo banks, cards and shops are fictional and marked **Demo**. A few real cards are listed without any reward rates, because rates appear only after an editor and a reviewer have checked them against the bank's own document.
+
 ## Tests
 
 ```bash
 cd backend && uv run pytest                  # needs the cardmetric_test database, see below
 cd frontend && npm test
+scripts/e2e.sh                               # browser tests, on their own ports and database
 ```
 
 Create the test database once: `docker compose exec db createdb -U cardmetric cardmetric_test`
@@ -53,8 +68,8 @@ Create the test database once: `docker compose exec db createdb -U cardmetric ca
 | Phase | Scope | State |
 |---|---|---|
 | 1 | Foundation: accounts, sessions, database, app shell | Done |
-| 2 | Card knowledge base and admin | Next |
-| 3 | Purchase optimizer, valuation, explanations | Planned |
+| 2 | Card knowledge base and admin | Done |
+| 3 | Purchase optimizer, valuation, explanations | Next |
 | 4 | Purchases and reward verification | Planned |
 | 5 | Portfolio insights and card advisor | Planned |
 | 6 | Receipts and shopping links | Planned |

@@ -1,3 +1,5 @@
+"""Importing this package registers every table with the metadata used by migrations."""
+
 from app.models.base import Base
 from app.models.identity import (
     AccountToken,
@@ -8,6 +10,30 @@ from app.models.identity import (
     UserConsent,
     UserFact,
 )
+from app.models.knowledge import (
+    CardFeeRow,
+    CardIssuer,
+    CardProduct,
+    CardRuleVersion,
+    ExtractionCandidate,
+    RedemptionOptionRow,
+    RewardCapRow,
+    RewardConditionRow,
+    RewardRuleRow,
+    RuleSetRow,
+    RuleVersionVerification,
+    SourceCitation,
+    SourceDocument,
+    TaxRate,
+    UnmodelledTermRow,
+    UserCard,
+)
+from app.models.merchants import (
+    Merchant,
+    MerchantAlias,
+    MerchantMccEvidence,
+    SpendCategory,
+)
 
 __all__ = [
     "AccountToken",
@@ -15,7 +41,27 @@ __all__ = [
     "AuditLog",
     "AuthSession",
     "Base",
+    "CardFeeRow",
+    "CardIssuer",
+    "CardProduct",
+    "CardRuleVersion",
+    "ExtractionCandidate",
+    "Merchant",
+    "MerchantAlias",
+    "MerchantMccEvidence",
+    "RedemptionOptionRow",
+    "RewardCapRow",
+    "RewardConditionRow",
+    "RewardRuleRow",
+    "RuleSetRow",
+    "RuleVersionVerification",
+    "SourceCitation",
+    "SourceDocument",
+    "SpendCategory",
+    "TaxRate",
+    "UnmodelledTermRow",
     "User",
+    "UserCard",
     "UserConsent",
     "UserFact",
 ]

@@ -4,6 +4,40 @@
  */
 
 export interface paths {
+    "/api/v1/admin/audit-logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Audit Logs */
+        get: operations["admin_audit_logs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/audit-logs/integrity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Audit Integrity */
+        get: operations["admin_audit_integrity"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/auth/login": {
         parameters: {
             query?: never;
@@ -49,6 +83,350 @@ export interface paths {
         get: operations["admin_auth_me"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/candidates/{candidate_id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Accept Candidate */
+        post: operations["admin_accept_candidate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/candidates/{candidate_id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reject Candidate */
+        post: operations["admin_reject_candidate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/cards": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Cards */
+        get: operations["admin_list_cards"];
+        put?: never;
+        /** Create Card */
+        post: operations["admin_create_card"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/cards/{card_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Card */
+        get: operations["admin_read_card"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Card */
+        patch: operations["admin_update_card"];
+        trace?: never;
+    };
+    "/api/v1/admin/cards/{card_id}/rule-versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Version */
+        post: operations["admin_create_version"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/issuers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Issuers */
+        get: operations["admin_list_issuers"];
+        put?: never;
+        /** Create Issuer */
+        post: operations["admin_create_issuer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Overview */
+        get: operations["admin_overview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/rule-versions/{version_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Version */
+        get: operations["admin_read_version"];
+        put?: never;
+        post?: never;
+        /** Delete Draft */
+        delete: operations["admin_delete_draft"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/rule-versions/{version_id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve */
+        post: operations["admin_approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/rule-versions/{version_id}/content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save Content */
+        put: operations["admin_save_content"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/rule-versions/{version_id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Publish */
+        post: operations["admin_publish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/rule-versions/{version_id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reject */
+        post: operations["admin_reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/rule-versions/{version_id}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Submit */
+        post: operations["admin_submit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/rule-versions/{version_id}/verifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reverify */
+        post: operations["admin_reverify"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/sources": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Sources */
+        get: operations["admin_list_sources"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/sources/pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Pdf Source */
+        post: operations["admin_add_pdf_source"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/sources/text": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Text Source */
+        post: operations["admin_add_text_source"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/sources/{document_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Source */
+        get: operations["admin_read_source"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/sources/{document_id}/citations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Citation */
+        post: operations["admin_add_citation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/sources/{document_id}/extract": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Extract */
+        post: operations["admin_extract"];
         delete?: never;
         options?: never;
         head?: never;
@@ -174,6 +552,110 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/cards": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Cards */
+        get: operations["cards_list_cards"];
+        put?: never;
+        /** Add Card */
+        post: operations["cards_add_card"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cards/catalog": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search Catalog */
+        get: operations["cards_search_catalog"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cards/catalog/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Catalog Card */
+        get: operations["cards_catalog_card"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cards/{card_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove Card */
+        delete: operations["cards_remove_card"];
+        options?: never;
+        head?: never;
+        /** Update Card */
+        patch: operations["cards_update_card"];
+        trace?: never;
+    };
+    "/api/v1/cards/{card_id}/details": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Card Details */
+        get: operations["cards_card_details"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Categories */
+        get: operations["merchants_list_categories"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/health": {
         parameters: {
             query?: never;
@@ -183,6 +665,23 @@ export interface paths {
         };
         /** Health */
         get: operations["health_health"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/merchants": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search Merchants */
+        get: operations["merchants_search_merchants"];
         put?: never;
         post?: never;
         delete?: never;
@@ -298,6 +797,109 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AcceptCandidateRequest */
+        AcceptCandidateRequest: {
+            /** Proposed */
+            proposed?: {
+                [key: string]: unknown;
+            } | null;
+            /**
+             * Rule Version Id
+             * Format: uuid
+             */
+            rule_version_id: string;
+        };
+        /** AddCardRequest */
+        AddCardRequest: {
+            /** Card Slug */
+            card_slug: string;
+            /** Nickname */
+            nickname?: string | null;
+            /** Statement Day */
+            statement_day?: number | null;
+        };
+        /** AdminCard */
+        AdminCard: {
+            /** Current Version */
+            current_version: number | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Is Demo */
+            is_demo: boolean;
+            /** Is Stale */
+            is_stale: boolean;
+            /** Issuer */
+            issuer: string;
+            /** Last Verified On */
+            last_verified_on: string | null;
+            /** Name */
+            name: string;
+            /** Network */
+            network: string;
+            /** Official Product Url */
+            official_product_url: string;
+            /** Official Terms Url */
+            official_terms_url: string | null;
+            /** Slug */
+            slug: string;
+            /** Status */
+            status: string;
+            /** Summary */
+            summary: string;
+        };
+        /** AdminCardDetails */
+        AdminCardDetails: {
+            /** Current Version */
+            current_version: number | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Is Demo */
+            is_demo: boolean;
+            /** Is Stale */
+            is_stale: boolean;
+            /** Issuer */
+            issuer: string;
+            /** Last Verified On */
+            last_verified_on: string | null;
+            /** Name */
+            name: string;
+            /** Network */
+            network: string;
+            /** Official Product Url */
+            official_product_url: string;
+            /** Official Terms Url */
+            official_terms_url: string | null;
+            /** Slug */
+            slug: string;
+            /** Status */
+            status: string;
+            /** Summary */
+            summary: string;
+            /** Versions */
+            versions: components["schemas"]["VersionListItem"][];
+        };
+        /** AdminIssuer */
+        AdminIssuer: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Is Demo */
+            is_demo: boolean;
+            /** Name */
+            name: string;
+            /** Short Code */
+            short_code: string;
+            /** Website Url */
+            website_url: string | null;
+        };
         /** AdminResponse */
         AdminResponse: {
             /** Display Name */
@@ -312,12 +914,416 @@ export interface components {
             /** Roles */
             roles: string[];
         };
+        /** AmountAtLeast */
+        "AmountAtLeast-Input": {
+            /** Amount */
+            amount: number | string;
+            /**
+             * Basis
+             * @default PRE_DISCOUNT
+             * @enum {string}
+             */
+            basis: "PRE_DISCOUNT" | "CHARGED";
+            /**
+             * Negate
+             * @default false
+             */
+            negate: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "AMOUNT_AT_LEAST";
+        };
+        /** AmountAtLeast */
+        "AmountAtLeast-Output": {
+            /** Amount */
+            amount: string;
+            /**
+             * Basis
+             * @default PRE_DISCOUNT
+             * @enum {string}
+             */
+            basis: "PRE_DISCOUNT" | "CHARGED";
+            /**
+             * Negate
+             * @default false
+             */
+            negate: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "AMOUNT_AT_LEAST";
+        };
+        /** AmountAtMost */
+        "AmountAtMost-Input": {
+            /** Amount */
+            amount: number | string;
+            /**
+             * Basis
+             * @default PRE_DISCOUNT
+             * @enum {string}
+             */
+            basis: "PRE_DISCOUNT" | "CHARGED";
+            /**
+             * Negate
+             * @default false
+             */
+            negate: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "AMOUNT_AT_MOST";
+        };
+        /** AmountAtMost */
+        "AmountAtMost-Output": {
+            /** Amount */
+            amount: string;
+            /**
+             * Basis
+             * @default PRE_DISCOUNT
+             * @enum {string}
+             */
+            basis: "PRE_DISCOUNT" | "CHARGED";
+            /**
+             * Negate
+             * @default false
+             */
+            negate: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "AMOUNT_AT_MOST";
+        };
+        /** AuditEntry */
+        AuditEntry: {
+            /** Action */
+            action: string;
+            /** Actor */
+            actor: string | null;
+            /** Actor Type */
+            actor_type: string;
+            /** Details */
+            details: {
+                [key: string]: unknown;
+            };
+            /** Entity Id */
+            entity_id: string | null;
+            /** Entity Type */
+            entity_type: string;
+            /** Id */
+            id: number;
+            /**
+             * Occurred At
+             * Format: date-time
+             */
+            occurred_at: string;
+        };
+        /** AuditIntegrity */
+        AuditIntegrity: {
+            /** Entries Checked */
+            entries_checked: number;
+            /** First Broken Id */
+            first_broken_id: number | null;
+            /** Intact */
+            intact: boolean;
+        };
+        /** AuditPage */
+        AuditPage: {
+            /** Items */
+            items: components["schemas"]["AuditEntry"][];
+            /** Next Before */
+            next_before: number | null;
+        };
+        /** Body_admin_add_pdf_source */
+        Body_admin_add_pdf_source: {
+            /**
+             * File
+             * Format: binary
+             */
+            file: string;
+            /** Issuer Id */
+            issuer_id?: string | null;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+        };
+        /** CandidateResponse */
+        CandidateResponse: {
+            /** Candidate Type */
+            candidate_type: string;
+            /** Checks */
+            checks: {
+                [key: string]: boolean;
+            };
+            /** Extractor */
+            extractor: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Page */
+            page: number;
+            /** Proposed */
+            proposed: {
+                [key: string]: unknown;
+            };
+            /** Quote */
+            quote: string;
+            /** Review Status */
+            review_status: string;
+            /**
+             * Triage
+             * @enum {string}
+             */
+            triage: "GREEN" | "AMBER" | "RED";
+        };
+        /** CardDetails */
+        CardDetails: {
+            /** Held Card Id */
+            held_card_id: string | null;
+            /** History */
+            history: components["schemas"]["VersionSummary"][];
+            /** Is Demo */
+            is_demo: boolean;
+            /** Issuer */
+            issuer: string;
+            /** Issuer Code */
+            issuer_code: string;
+            /** Name */
+            name: string;
+            /** Network */
+            network: string;
+            /** Official Product Url */
+            official_product_url: string;
+            /** Official Terms Url */
+            official_terms_url: string | null;
+            /** Slug */
+            slug: string;
+            /** Status */
+            status: string;
+            /** Summary */
+            summary: string;
+            terms: components["schemas"]["CardTerms"] | null;
+            verification: components["schemas"]["Verification"];
+        };
+        /** CardIn */
+        CardIn: {
+            /** Cards */
+            cards: string[];
+            /**
+             * Negate
+             * @default false
+             */
+            negate: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "CARD_IN";
+        };
+        /** CardRequest */
+        CardRequest: {
+            /**
+             * Issuer Id
+             * Format: uuid
+             */
+            issuer_id: string;
+            /** Name */
+            name: string;
+            /**
+             * Network
+             * @enum {string}
+             */
+            network: "VISA" | "MASTERCARD" | "RUPAY" | "AMEX" | "DINERS";
+            /** Official Product Url */
+            official_product_url: string;
+            /** Official Terms Url */
+            official_terms_url?: string | null;
+            /**
+             * Summary
+             * @default
+             */
+            summary: string;
+        };
+        /** CardSummary */
+        CardSummary: {
+            /** Is Demo */
+            is_demo: boolean;
+            /** Issuer */
+            issuer: string;
+            /** Issuer Code */
+            issuer_code: string;
+            /** Name */
+            name: string;
+            /** Network */
+            network: string;
+            /** Slug */
+            slug: string;
+            /** Status */
+            status: string;
+            /** Summary */
+            summary: string;
+            verification: components["schemas"]["Verification"];
+        };
+        /** CardTerms */
+        CardTerms: {
+            /** Earning */
+            earning: components["schemas"]["EarningTerm"][];
+            /** Exclusions */
+            exclusions: components["schemas"]["Term"][];
+            /** Fees */
+            fees: components["schemas"]["Term"][];
+            /** Not Modelled */
+            not_modelled: string[];
+            /** Points Expiry Months */
+            points_expiry_months: number | null;
+            /** Redemptions */
+            redemptions: components["schemas"]["RedemptionTerm"][];
+        };
+        /** CardUpdateRequest */
+        CardUpdateRequest: {
+            /** Official Product Url */
+            official_product_url?: string | null;
+            /** Official Terms Url */
+            official_terms_url?: string | null;
+            /** Status */
+            status?: ("ACTIVE" | "CLOSED_TO_NEW" | "RETIRED") | null;
+            /** Summary */
+            summary?: string | null;
+        };
+        /** CatalogueItem */
+        CatalogueItem: {
+            /** Held Card Id */
+            held_card_id: string | null;
+            /** Is Demo */
+            is_demo: boolean;
+            /** Issuer */
+            issuer: string;
+            /** Issuer Code */
+            issuer_code: string;
+            /** Name */
+            name: string;
+            /** Network */
+            network: string;
+            /** Slug */
+            slug: string;
+            /** Status */
+            status: string;
+            /** Summary */
+            summary: string;
+            verification: components["schemas"]["Verification"];
+        };
+        /** CatalogueResponse */
+        CatalogueResponse: {
+            /** Issuers */
+            issuers: components["schemas"]["IssuerResponse"][];
+            /** Items */
+            items: components["schemas"]["CatalogueItem"][];
+        };
+        /** CategoryIn */
+        CategoryIn: {
+            /** Categories */
+            categories: string[];
+            /**
+             * Negate
+             * @default false
+             */
+            negate: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "CATEGORY_IN";
+        };
+        /** CategoryResponse */
+        CategoryResponse: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Portfolio Group */
+            portfolio_group: string;
+            /** Txn Type */
+            txn_type: string;
+        };
+        /** Change */
+        Change: {
+            /** Detail */
+            detail: string;
+            /** Item */
+            item: string;
+            /** Key */
+            key: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "ADDED" | "REMOVED" | "CHANGED";
+        };
         /** ChangePasswordRequest */
         ChangePasswordRequest: {
             /** Current Password */
             current_password: string;
             /** New Password */
             new_password: string;
+        };
+        /** ChannelIn */
+        ChannelIn: {
+            /** Channels */
+            channels: ("ONLINE" | "OFFLINE")[];
+            /**
+             * Negate
+             * @default false
+             */
+            negate: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "CHANNEL_IN";
+        };
+        /** CitationRequest */
+        CitationRequest: {
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /** Page */
+            page: number;
+            /** Quote */
+            quote: string;
+        };
+        /** CitationResponse */
+        CitationResponse: {
+            /** Document Title */
+            document_title: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Page */
+            page: number;
+            /** Quote Verified */
+            quote_verified: boolean;
+            /** Quoted Text */
+            quoted_text: string;
+            /** Reviewer Note */
+            reviewer_note: string;
+            /**
+             * Source Document Id
+             * Format: uuid
+             */
+            source_document_id: string;
+            /** Url */
+            url: string;
         };
         /** ConsentsRequest */
         ConsentsRequest: {
@@ -326,10 +1332,209 @@ export interface components {
             /** Reward Reminders */
             REWARD_REMINDERS?: boolean | null;
         };
+        /** CreateVersionRequest */
+        CreateVersionRequest: {
+            /**
+             * Change Reason
+             * @enum {string}
+             */
+            change_reason: "INITIAL" | "ISSUER_CHANGE" | "CORRECTION";
+            /** Change Summary */
+            change_summary: string;
+            /** Clone From */
+            clone_from?: string | null;
+        };
+        /**
+         * DateWithin
+         * @description Both ends inclusive, as banks write them.
+         */
+        DateWithin: {
+            /**
+             * First Day
+             * Format: date
+             */
+            first_day: string;
+            /**
+             * Last Day
+             * Format: date
+             */
+            last_day: string;
+            /**
+             * Negate
+             * @default false
+             */
+            negate: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "DATE_WITHIN";
+        };
+        /** DayOfWeekIn */
+        DayOfWeekIn: {
+            /** Days */
+            days: ("MON" | "TUE" | "WED" | "THU" | "FRI" | "SAT" | "SUN")[];
+            /**
+             * Negate
+             * @default false
+             */
+            negate: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "DAY_OF_WEEK_IN";
+        };
         /** DeleteAccountRequest */
         DeleteAccountRequest: {
             /** Password */
             password: string;
+        };
+        /** EarnRule */
+        "EarnRule-Input": {
+            /** Cap Key */
+            cap_key?: string | null;
+            /** Citation Id */
+            citation_id?: string | null;
+            /**
+             * Conditions
+             * @default []
+             */
+            conditions: (components["schemas"]["MerchantInSet"] | components["schemas"]["MccInSet"] | components["schemas"]["CategoryIn"] | components["schemas"]["ChannelIn"] | components["schemas"]["TxnTypeIn"] | components["schemas"]["PaymentModeIn"] | components["schemas"]["AmountAtLeast-Input"] | components["schemas"]["AmountAtMost-Input"] | components["schemas"]["DateWithin"] | components["schemas"]["DayOfWeekIn"] | components["schemas"]["UserFactEquals"] | components["schemas"]["IssuerIn"] | components["schemas"]["CardIn"] | components["schemas"]["NetworkIn"] | components["schemas"]["EmiTenureIn"])[];
+            /** Description */
+            description: string;
+            /** Exclusive Group */
+            exclusive_group?: string | null;
+            /** Min Txn Amount */
+            min_txn_amount?: number | string | null;
+            /** Per Txn Cap */
+            per_txn_cap?: number | string | null;
+            /**
+             * Posting Lag Days
+             * @default 45
+             */
+            posting_lag_days: number;
+            /**
+             * Priority
+             * @default 0
+             */
+            priority: number;
+            /** Rate */
+            rate: number | string;
+            /** Rate Basis Amount */
+            rate_basis_amount: number | string;
+            /**
+             * Rate Semantics
+             * @default TOTAL
+             * @enum {string}
+             */
+            rate_semantics: "TOTAL" | "INCREMENTAL";
+            /**
+             * Refund Method
+             * @default RECOMPUTE_NET
+             * @enum {string}
+             */
+            refund_method: "RECOMPUTE_NET" | "PRO_RATA" | "FULL_REVERSAL";
+            /**
+             * Reward Base
+             * @default CHARGED_AMOUNT
+             * @enum {string}
+             */
+            reward_base: "CHARGED_AMOUNT" | "PRE_DISCOUNT_AMOUNT";
+            /**
+             * Reward Unit
+             * @enum {string}
+             */
+            reward_unit: "POINTS" | "CASHBACK_INR" | "MERCHANT_BALANCE_INR";
+            /**
+             * Rounding Method
+             * @default FLOOR_BLOCKS
+             * @enum {string}
+             */
+            rounding_method: "FLOOR_BLOCKS" | "PRO_RATA_FLOOR" | "PRO_RATA_HALF_UP" | "PRO_RATA_2DP_DOWN";
+            /** Rule Key */
+            rule_key: string;
+        };
+        /** EarnRule */
+        "EarnRule-Output": {
+            /** Cap Key */
+            cap_key?: string | null;
+            /** Citation Id */
+            citation_id?: string | null;
+            /**
+             * Conditions
+             * @default []
+             */
+            conditions: (components["schemas"]["MerchantInSet"] | components["schemas"]["MccInSet"] | components["schemas"]["CategoryIn"] | components["schemas"]["ChannelIn"] | components["schemas"]["TxnTypeIn"] | components["schemas"]["PaymentModeIn"] | components["schemas"]["AmountAtLeast-Output"] | components["schemas"]["AmountAtMost-Output"] | components["schemas"]["DateWithin"] | components["schemas"]["DayOfWeekIn"] | components["schemas"]["UserFactEquals"] | components["schemas"]["IssuerIn"] | components["schemas"]["CardIn"] | components["schemas"]["NetworkIn"] | components["schemas"]["EmiTenureIn"])[];
+            /** Description */
+            description: string;
+            /** Exclusive Group */
+            exclusive_group?: string | null;
+            /** Min Txn Amount */
+            min_txn_amount?: string | null;
+            /** Per Txn Cap */
+            per_txn_cap?: string | null;
+            /**
+             * Posting Lag Days
+             * @default 45
+             */
+            posting_lag_days: number;
+            /**
+             * Priority
+             * @default 0
+             */
+            priority: number;
+            /** Rate */
+            rate: string;
+            /** Rate Basis Amount */
+            rate_basis_amount: string;
+            /**
+             * Rate Semantics
+             * @default TOTAL
+             * @enum {string}
+             */
+            rate_semantics: "TOTAL" | "INCREMENTAL";
+            /**
+             * Refund Method
+             * @default RECOMPUTE_NET
+             * @enum {string}
+             */
+            refund_method: "RECOMPUTE_NET" | "PRO_RATA" | "FULL_REVERSAL";
+            /**
+             * Reward Base
+             * @default CHARGED_AMOUNT
+             * @enum {string}
+             */
+            reward_base: "CHARGED_AMOUNT" | "PRE_DISCOUNT_AMOUNT";
+            /**
+             * Reward Unit
+             * @enum {string}
+             */
+            reward_unit: "POINTS" | "CASHBACK_INR" | "MERCHANT_BALANCE_INR";
+            /**
+             * Rounding Method
+             * @default FLOOR_BLOCKS
+             * @enum {string}
+             */
+            rounding_method: "FLOOR_BLOCKS" | "PRO_RATA_FLOOR" | "PRO_RATA_HALF_UP" | "PRO_RATA_2DP_DOWN";
+            /** Rule Key */
+            rule_key: string;
+        };
+        /** EarningTerm */
+        EarningTerm: {
+            /** Cap */
+            cap: string | null;
+            /** Conditions */
+            conditions: string[];
+            /** Description */
+            description: string;
+            /** Key */
+            key: string;
+            /** Minimum */
+            minimum: string | null;
+            /** Rate */
+            rate: string;
+            source: components["schemas"]["Source"] | null;
         };
         /** EmailRequest */
         EmailRequest: {
@@ -339,6 +1544,53 @@ export interface components {
              */
             email: string;
         };
+        /** EmiTenureIn */
+        EmiTenureIn: {
+            /** Months */
+            months: number[];
+            /**
+             * Negate
+             * @default false
+             */
+            negate: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "EMI_TENURE_IN";
+        };
+        /** ExclusionRule */
+        "ExclusionRule-Input": {
+            /** Citation Id */
+            citation_id?: string | null;
+            /** Conditions */
+            conditions: (components["schemas"]["MerchantInSet"] | components["schemas"]["MccInSet"] | components["schemas"]["CategoryIn"] | components["schemas"]["ChannelIn"] | components["schemas"]["TxnTypeIn"] | components["schemas"]["PaymentModeIn"] | components["schemas"]["AmountAtLeast-Input"] | components["schemas"]["AmountAtMost-Input"] | components["schemas"]["DateWithin"] | components["schemas"]["DayOfWeekIn"] | components["schemas"]["UserFactEquals"] | components["schemas"]["IssuerIn"] | components["schemas"]["CardIn"] | components["schemas"]["NetworkIn"] | components["schemas"]["EmiTenureIn"])[];
+            /** Description */
+            description: string;
+            /**
+             * Excludes Rule Keys
+             * @default []
+             */
+            excludes_rule_keys: string[];
+            /** Rule Key */
+            rule_key: string;
+        };
+        /** ExclusionRule */
+        "ExclusionRule-Output": {
+            /** Citation Id */
+            citation_id?: string | null;
+            /** Conditions */
+            conditions: (components["schemas"]["MerchantInSet"] | components["schemas"]["MccInSet"] | components["schemas"]["CategoryIn"] | components["schemas"]["ChannelIn"] | components["schemas"]["TxnTypeIn"] | components["schemas"]["PaymentModeIn"] | components["schemas"]["AmountAtLeast-Output"] | components["schemas"]["AmountAtMost-Output"] | components["schemas"]["DateWithin"] | components["schemas"]["DayOfWeekIn"] | components["schemas"]["UserFactEquals"] | components["schemas"]["IssuerIn"] | components["schemas"]["CardIn"] | components["schemas"]["NetworkIn"] | components["schemas"]["EmiTenureIn"])[];
+            /** Description */
+            description: string;
+            /**
+             * Excludes Rule Keys
+             * @default []
+             */
+            excludes_rule_keys: string[];
+            /** Rule Key */
+            rule_key: string;
+        };
         /** FactsRequest */
         FactsRequest: {
             /** Facts */
@@ -346,10 +1598,99 @@ export interface components {
                 [key: string]: boolean | null;
             };
         };
+        /** FeeRule */
+        "FeeRule-Input": {
+            /**
+             * Amount
+             * @description Rupees for flat fees, percent for TXN_PERCENT and EMI_INTEREST_APR
+             */
+            amount: number | string;
+            /** Citation Id */
+            citation_id?: string | null;
+            /**
+             * Conditions
+             * @default []
+             */
+            conditions: (components["schemas"]["MerchantInSet"] | components["schemas"]["MccInSet"] | components["schemas"]["CategoryIn"] | components["schemas"]["ChannelIn"] | components["schemas"]["TxnTypeIn"] | components["schemas"]["PaymentModeIn"] | components["schemas"]["AmountAtLeast-Input"] | components["schemas"]["AmountAtMost-Input"] | components["schemas"]["DateWithin"] | components["schemas"]["DayOfWeekIn"] | components["schemas"]["UserFactEquals"] | components["schemas"]["IssuerIn"] | components["schemas"]["CardIn"] | components["schemas"]["NetworkIn"] | components["schemas"]["EmiTenureIn"])[];
+            /** Fee Key */
+            fee_key: string;
+            /**
+             * Fee Type
+             * @enum {string}
+             */
+            fee_type: "JOINING" | "ANNUAL" | "TXN_PERCENT" | "TXN_FLAT" | "EMI_PROCESSING" | "EMI_INTEREST_APR";
+            /**
+             * Gst Applicable
+             * @default true
+             */
+            gst_applicable: boolean;
+            /** Waiver Annual Spend */
+            waiver_annual_spend?: number | string | null;
+        };
+        /** FeeRule */
+        "FeeRule-Output": {
+            /**
+             * Amount
+             * @description Rupees for flat fees, percent for TXN_PERCENT and EMI_INTEREST_APR
+             */
+            amount: string;
+            /** Citation Id */
+            citation_id?: string | null;
+            /**
+             * Conditions
+             * @default []
+             */
+            conditions: (components["schemas"]["MerchantInSet"] | components["schemas"]["MccInSet"] | components["schemas"]["CategoryIn"] | components["schemas"]["ChannelIn"] | components["schemas"]["TxnTypeIn"] | components["schemas"]["PaymentModeIn"] | components["schemas"]["AmountAtLeast-Output"] | components["schemas"]["AmountAtMost-Output"] | components["schemas"]["DateWithin"] | components["schemas"]["DayOfWeekIn"] | components["schemas"]["UserFactEquals"] | components["schemas"]["IssuerIn"] | components["schemas"]["CardIn"] | components["schemas"]["NetworkIn"] | components["schemas"]["EmiTenureIn"])[];
+            /** Fee Key */
+            fee_key: string;
+            /**
+             * Fee Type
+             * @enum {string}
+             */
+            fee_type: "JOINING" | "ANNUAL" | "TXN_PERCENT" | "TXN_FLAT" | "EMI_PROCESSING" | "EMI_INTEREST_APR";
+            /**
+             * Gst Applicable
+             * @default true
+             */
+            gst_applicable: boolean;
+            /** Waiver Annual Spend */
+            waiver_annual_spend?: string | null;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** IssuerIn */
+        IssuerIn: {
+            /** Issuers */
+            issuers: string[];
+            /**
+             * Negate
+             * @default false
+             */
+            negate: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "ISSUER_IN";
+        };
+        /** IssuerRequest */
+        IssuerRequest: {
+            /** Name */
+            name: string;
+            /** Short Code */
+            short_code: string;
+            /** Website Url */
+            website_url?: string | null;
+        };
+        /** IssuerResponse */
+        IssuerResponse: {
+            /** Name */
+            name: string;
+            /** Short Code */
+            short_code: string;
         };
         /** LinkResponse */
         LinkResponse: {
@@ -371,10 +1712,98 @@ export interface components {
             /** Password */
             password: string;
         };
+        /** MccInSet */
+        MccInSet: {
+            /**
+             * Negate
+             * @default false
+             */
+            negate: boolean;
+            /** Set Key */
+            set_key: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "MCC_IN_SET";
+        };
+        /** MerchantInSet */
+        MerchantInSet: {
+            /**
+             * Negate
+             * @default false
+             */
+            negate: boolean;
+            /** Set Key */
+            set_key: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "MERCHANT_IN_SET";
+        };
+        /** MerchantResponse */
+        MerchantResponse: {
+            /** Channel */
+            channel: string;
+            /** Default Category */
+            default_category: string;
+            /** Is Demo */
+            is_demo: boolean;
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+        };
         /** Message */
         Message: {
             /** Message */
             message: string;
+        };
+        /** NetworkIn */
+        NetworkIn: {
+            /**
+             * Negate
+             * @default false
+             */
+            negate: boolean;
+            /** Networks */
+            networks: string[];
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "NETWORK_IN";
+        };
+        /** Overview */
+        Overview: {
+            /** Cards Without Rules */
+            cards_without_rules: number;
+            /** Drafts */
+            drafts: components["schemas"]["QueueItem"][];
+            /** Pending Candidates */
+            pending_candidates: number;
+            /** Published Cards */
+            published_cards: number;
+            /** Stale Cards */
+            stale_cards: components["schemas"]["AdminCard"][];
+            /** Waiting */
+            waiting: components["schemas"]["QueueItem"][];
+        };
+        /** PaymentModeIn */
+        PaymentModeIn: {
+            /** Modes */
+            modes: ("FULL" | "NO_COST_EMI" | "STANDARD_EMI")[];
+            /**
+             * Negate
+             * @default false
+             */
+            negate: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "PAYMENT_MODE_IN";
         };
         /** PreferencesRequest */
         PreferencesRequest: {
@@ -385,6 +1814,175 @@ export interface components {
              * @enum {string}
              */
             valuation_profile: "CONSERVATIVE" | "PRACTICAL" | "TRAVEL" | "CUSTOM";
+        };
+        /** Problem */
+        Problem: {
+            /** Message */
+            message: string;
+            /** Where */
+            where: string;
+        };
+        /** PublishRequest */
+        PublishRequest: {
+            /** Valid From */
+            valid_from?: string | null;
+            /** Valid To */
+            valid_to?: string | null;
+        };
+        /** QueueItem */
+        QueueItem: {
+            /** Author */
+            author: string;
+            /**
+             * Card Id
+             * Format: uuid
+             */
+            card_id: string;
+            /** Card Name */
+            card_name: string;
+            /** Change Summary */
+            change_summary: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Is Mine */
+            is_mine: boolean;
+            /** Status */
+            status: string;
+            /** Version Number */
+            version_number: number;
+        };
+        /** RedemptionOption */
+        "RedemptionOption-Input": {
+            /**
+             * Availability
+             * @default AVAILABLE
+             * @enum {string}
+             */
+            availability: "AVAILABLE" | "LIMITED" | "SUSPENDED";
+            /**
+             * Channel
+             * @enum {string}
+             */
+            channel: "STATEMENT_CREDIT" | "PRODUCT_CATALOGUE" | "VOUCHER" | "TRAVEL_PORTAL" | "AIRLINE_TRANSFER" | "HOTEL_TRANSFER";
+            /** Citation Id */
+            citation_id?: string | null;
+            /**
+             * Fee Gst Applicable
+             * @default true
+             */
+            fee_gst_applicable: boolean;
+            /**
+             * Has Conflicting Sources
+             * @default false
+             */
+            has_conflicting_sources: boolean;
+            /** Inr Per Point */
+            inr_per_point?: number | string | null;
+            /**
+             * Is Upper Bound
+             * @default false
+             */
+            is_upper_bound: boolean;
+            /** Label */
+            label: string;
+            /** Max Share Of Booking */
+            max_share_of_booking?: number | string | null;
+            /** Min Points */
+            min_points?: number | string | null;
+            /** Monthly Cap Points */
+            monthly_cap_points?: number | string | null;
+            /** Option Key */
+            option_key: string;
+            /** Points Per Target Unit */
+            points_per_target_unit?: number | string | null;
+            /**
+             * Redemption Fee
+             * @default 0
+             */
+            redemption_fee: number | string;
+            /**
+             * Restrictions
+             * @default
+             */
+            restrictions: string;
+            /** Target Unit Value Estimate */
+            target_unit_value_estimate?: number | string | null;
+        };
+        /** RedemptionOption */
+        "RedemptionOption-Output": {
+            /**
+             * Availability
+             * @default AVAILABLE
+             * @enum {string}
+             */
+            availability: "AVAILABLE" | "LIMITED" | "SUSPENDED";
+            /**
+             * Channel
+             * @enum {string}
+             */
+            channel: "STATEMENT_CREDIT" | "PRODUCT_CATALOGUE" | "VOUCHER" | "TRAVEL_PORTAL" | "AIRLINE_TRANSFER" | "HOTEL_TRANSFER";
+            /** Citation Id */
+            citation_id?: string | null;
+            /**
+             * Fee Gst Applicable
+             * @default true
+             */
+            fee_gst_applicable: boolean;
+            /**
+             * Has Conflicting Sources
+             * @default false
+             */
+            has_conflicting_sources: boolean;
+            /** Inr Per Point */
+            inr_per_point?: string | null;
+            /**
+             * Is Upper Bound
+             * @default false
+             */
+            is_upper_bound: boolean;
+            /** Label */
+            label: string;
+            /** Max Share Of Booking */
+            max_share_of_booking?: string | null;
+            /** Min Points */
+            min_points?: string | null;
+            /** Monthly Cap Points */
+            monthly_cap_points?: string | null;
+            /** Option Key */
+            option_key: string;
+            /** Points Per Target Unit */
+            points_per_target_unit?: string | null;
+            /**
+             * Redemption Fee
+             * @default 0
+             */
+            redemption_fee: string;
+            /**
+             * Restrictions
+             * @default
+             */
+            restrictions: string;
+            /** Target Unit Value Estimate */
+            target_unit_value_estimate?: string | null;
+        };
+        /** RedemptionTerm */
+        RedemptionTerm: {
+            /** Availability */
+            availability: string;
+            /** Inr Per Point */
+            inr_per_point: string | null;
+            /** Is Upper Bound */
+            is_upper_bound: boolean;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Restrictions */
+            restrictions: string;
+            source: components["schemas"]["Source"] | null;
         };
         /** RegisterRequest */
         RegisterRequest: {
@@ -407,6 +2005,11 @@ export interface components {
              */
             reward_reminders: boolean;
         };
+        /** RejectRequest */
+        RejectRequest: {
+            /** Reason */
+            reason: string;
+        };
         /** ResetPasswordRequest */
         ResetPasswordRequest: {
             /** Password */
@@ -414,10 +2017,280 @@ export interface components {
             /** Token */
             token: string;
         };
+        /** RewardCap */
+        "RewardCap-Input": {
+            /** Cap Amount */
+            cap_amount: number | string;
+            /** Cap Key */
+            cap_key: string;
+            /**
+             * Cap Unit
+             * @default REWARD
+             * @enum {string}
+             */
+            cap_unit: "REWARD" | "SPEND_INR";
+            /** Citation Id */
+            citation_id?: string | null;
+            /**
+             * Interpretation Note
+             * @default
+             */
+            interpretation_note: string;
+            /**
+             * Period
+             * @default CALENDAR_MONTH
+             * @enum {string}
+             */
+            period: "CALENDAR_MONTH" | "STATEMENT_CYCLE" | "CALENDAR_QUARTER" | "CALENDAR_YEAR";
+        };
+        /** RewardCap */
+        "RewardCap-Output": {
+            /** Cap Amount */
+            cap_amount: string;
+            /** Cap Key */
+            cap_key: string;
+            /**
+             * Cap Unit
+             * @default REWARD
+             * @enum {string}
+             */
+            cap_unit: "REWARD" | "SPEND_INR";
+            /** Citation Id */
+            citation_id?: string | null;
+            /**
+             * Interpretation Note
+             * @default
+             */
+            interpretation_note: string;
+            /**
+             * Period
+             * @default CALENDAR_MONTH
+             * @enum {string}
+             */
+            period: "CALENDAR_MONTH" | "STATEMENT_CYCLE" | "CALENDAR_QUARTER" | "CALENDAR_YEAR";
+        };
+        /**
+         * RuleContent
+         * @description Everything one rule version says about a card.
+         */
+        "RuleContent-Input": {
+            /**
+             * Caps
+             * @default []
+             */
+            caps: components["schemas"]["RewardCap-Input"][];
+            /**
+             * Earn Rules
+             * @default []
+             */
+            earn_rules: components["schemas"]["EarnRule-Input"][];
+            /**
+             * Exclusion Rules
+             * @default []
+             */
+            exclusion_rules: components["schemas"]["ExclusionRule-Input"][];
+            /**
+             * Fees
+             * @default []
+             */
+            fees: components["schemas"]["FeeRule-Input"][];
+            /** Mcc Sets */
+            mcc_sets?: {
+                [key: string]: string[];
+            };
+            /** Merchant Sets */
+            merchant_sets?: {
+                [key: string]: string[];
+            };
+            /** Points Expiry Months */
+            points_expiry_months?: number | null;
+            /**
+             * Redemption Options
+             * @default []
+             */
+            redemption_options: components["schemas"]["RedemptionOption-Input"][];
+            /**
+             * Unmodelled Terms
+             * @default []
+             */
+            unmodelled_terms: components["schemas"]["UnmodelledTerm"][];
+        };
+        /**
+         * RuleContent
+         * @description Everything one rule version says about a card.
+         */
+        "RuleContent-Output": {
+            /**
+             * Caps
+             * @default []
+             */
+            caps: components["schemas"]["RewardCap-Output"][];
+            /**
+             * Earn Rules
+             * @default []
+             */
+            earn_rules: components["schemas"]["EarnRule-Output"][];
+            /**
+             * Exclusion Rules
+             * @default []
+             */
+            exclusion_rules: components["schemas"]["ExclusionRule-Output"][];
+            /**
+             * Fees
+             * @default []
+             */
+            fees: components["schemas"]["FeeRule-Output"][];
+            /** Mcc Sets */
+            mcc_sets?: {
+                [key: string]: string[];
+            };
+            /** Merchant Sets */
+            merchant_sets?: {
+                [key: string]: string[];
+            };
+            /** Points Expiry Months */
+            points_expiry_months?: number | null;
+            /**
+             * Redemption Options
+             * @default []
+             */
+            redemption_options: components["schemas"]["RedemptionOption-Output"][];
+            /**
+             * Unmodelled Terms
+             * @default []
+             */
+            unmodelled_terms: components["schemas"]["UnmodelledTerm"][];
+        };
+        /** Source */
+        Source: {
+            /** Page */
+            page: number;
+            /** Quote */
+            quote: string;
+            /**
+             * Retrieved On
+             * Format: date
+             */
+            retrieved_on: string;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+        };
+        /** SourceDetails */
+        SourceDetails: {
+            /** Candidates */
+            candidates: components["schemas"]["CandidateResponse"][];
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Is Demo */
+            is_demo: boolean;
+            /** Issuer */
+            issuer: string | null;
+            /** Page Count */
+            page_count: number;
+            /** Pages */
+            pages: string[];
+            /** Pending Candidates */
+            pending_candidates: number;
+            /**
+             * Retrieved At
+             * Format: date-time
+             */
+            retrieved_at: string;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+        };
+        /** SourceListItem */
+        SourceListItem: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Is Demo */
+            is_demo: boolean;
+            /** Issuer */
+            issuer: string | null;
+            /** Page Count */
+            page_count: number;
+            /** Pending Candidates */
+            pending_candidates: number;
+            /**
+             * Retrieved At
+             * Format: date-time
+             */
+            retrieved_at: string;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+        };
+        /** Term */
+        Term: {
+            /** Conditions */
+            conditions: string[];
+            /** Description */
+            description: string;
+            /** Key */
+            key: string;
+            source: components["schemas"]["Source"] | null;
+        };
+        /** TextSourceRequest */
+        TextSourceRequest: {
+            /** Issuer Id */
+            issuer_id?: string | null;
+            /** Text */
+            text: string;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+        };
         /** TokenRequest */
         TokenRequest: {
             /** Token */
             token: string;
+        };
+        /** TxnTypeIn */
+        TxnTypeIn: {
+            /**
+             * Negate
+             * @default false
+             */
+            negate: boolean;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "TXN_TYPE_IN";
+            /** Types */
+            types: ("PURCHASE" | "WALLET_LOAD" | "RENT" | "FUEL" | "GIFT_CARD")[];
+        };
+        /** UnmodelledTerm */
+        UnmodelledTerm: {
+            /** Citation Id */
+            citation_id?: string | null;
+            /** Description */
+            description: string;
+            /**
+             * Impact
+             * @default UNKNOWN
+             * @enum {string}
+             */
+            impact: "MAY_INCREASE" | "MAY_DECREASE" | "UNKNOWN";
+        };
+        /** UpdateCardRequest */
+        UpdateCardRequest: {
+            /** Nickname */
+            nickname?: string | null;
+            /** Statement Day */
+            statement_day?: number | null;
         };
         /** UpdateUserRequest */
         UpdateUserRequest: {
@@ -425,6 +2298,41 @@ export interface components {
             display_name?: string | null;
             /** Onboarded */
             onboarded?: true | null;
+        };
+        /** UserCardResponse */
+        UserCardResponse: {
+            card: components["schemas"]["CardSummary"];
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Nickname */
+            nickname: string | null;
+            /** Statement Day */
+            statement_day: number | null;
+        };
+        /** UserFactEquals */
+        UserFactEquals: {
+            /** Fact */
+            fact: string;
+            /**
+             * Negate
+             * @default false
+             */
+            negate: boolean;
+            /** Question */
+            question: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "USER_FACT_EQUALS";
+            /**
+             * Value
+             * @default true
+             */
+            value: boolean;
         };
         /** UserResponse */
         UserResponse: {
@@ -468,6 +2376,117 @@ export interface components {
             /** Error Type */
             type: string;
         };
+        /** Verification */
+        Verification: {
+            /** Days Since Verified */
+            days_since_verified?: number | null;
+            /** Last Verified On */
+            last_verified_on?: string | null;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "VERIFIED" | "STALE" | "NOT_VERIFIED";
+            /** Valid From */
+            valid_from?: string | null;
+            /** Version Number */
+            version_number?: number | null;
+        };
+        /** VerifyRequest */
+        VerifyRequest: {
+            /**
+             * Notes
+             * @default
+             */
+            notes: string;
+        };
+        /** VersionDetails */
+        VersionDetails: {
+            /** Author */
+            author: string;
+            /** Can Review */
+            can_review: boolean;
+            /**
+             * Card Id
+             * Format: uuid
+             */
+            card_id: string;
+            /** Card Name */
+            card_name: string;
+            /** Change Reason */
+            change_reason: string;
+            /** Change Summary */
+            change_summary: string;
+            /** Changes */
+            changes: components["schemas"]["Change"][];
+            /** Citations */
+            citations: components["schemas"]["CitationResponse"][];
+            content: components["schemas"]["RuleContent-Output"];
+            /** Content Hash */
+            content_hash: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Last Verified On */
+            last_verified_on: string | null;
+            /** Problems */
+            problems: components["schemas"]["Problem"][];
+            /** Rejection Reason */
+            rejection_reason: string | null;
+            /** Reviewer */
+            reviewer: string | null;
+            /** Status */
+            status: string;
+            /** Valid From */
+            valid_from: string | null;
+            /** Valid To */
+            valid_to: string | null;
+            /** Version Number */
+            version_number: number;
+        };
+        /** VersionListItem */
+        VersionListItem: {
+            /** Change Reason */
+            change_reason: string;
+            /** Change Summary */
+            change_summary: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Status */
+            status: string;
+            /** Valid From */
+            valid_from: string | null;
+            /** Valid To */
+            valid_to: string | null;
+            /** Version Number */
+            version_number: number;
+        };
+        /** VersionSummary */
+        VersionSummary: {
+            /** Change Summary */
+            change_summary: string;
+            /** Valid From */
+            valid_from: string | null;
+            /** Valid To */
+            valid_to: string | null;
+            /** Version Number */
+            version_number: number;
+        };
     };
     responses: never;
     parameters: never;
@@ -477,6 +2496,59 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    admin_audit_logs: {
+        parameters: {
+            query?: {
+                before?: number | null;
+                entity_type?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuditPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_audit_integrity: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuditIntegrity"];
+                };
+            };
+        };
+    };
     admin_auth_login: {
         parameters: {
             query?: never;
@@ -546,6 +2618,744 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AdminResponse"];
+                };
+            };
+        };
+    };
+    admin_accept_candidate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                candidate_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcceptCandidateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VersionDetails"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_reject_candidate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                candidate_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CandidateResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_list_cards: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCard"][];
+                };
+            };
+        };
+    };
+    admin_create_card: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CardRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCardDetails"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_read_card: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                card_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCardDetails"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_update_card: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                card_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CardUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCardDetails"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_create_version: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                card_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateVersionRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VersionDetails"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_list_issuers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminIssuer"][];
+                };
+            };
+        };
+    };
+    admin_create_issuer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IssuerRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminIssuer"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_overview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Overview"];
+                };
+            };
+        };
+    };
+    admin_read_version: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                version_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VersionDetails"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_delete_draft: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                version_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_approve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                version_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VersionDetails"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_save_content: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                version_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RuleContent-Input"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VersionDetails"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_publish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                version_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PublishRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VersionDetails"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_reject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                version_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RejectRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VersionDetails"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_submit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                version_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VersionDetails"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_reverify: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                version_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VerifyRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VersionDetails"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_list_sources: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceListItem"][];
+                };
+            };
+        };
+    };
+    admin_add_pdf_source: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_admin_add_pdf_source"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceDetails"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_add_text_source: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TextSourceRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceDetails"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_read_source: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                document_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceDetails"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_add_citation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                document_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CitationRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CitationResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_extract: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                document_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceDetails"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -768,6 +3578,237 @@ export interface operations {
             };
         };
     };
+    cards_list_cards: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserCardResponse"][];
+                };
+            };
+        };
+    };
+    cards_add_card: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddCardRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserCardResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cards_search_catalog: {
+        parameters: {
+            query?: {
+                q?: string;
+                issuer?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogueResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cards_catalog_card: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardDetails"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cards_remove_card: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                card_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cards_update_card: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                card_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCardRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserCardResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cards_card_details: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                card_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardDetails"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    merchants_list_categories: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryResponse"][];
+                };
+            };
+        };
+    };
     health_health: {
         parameters: {
             query?: never;
@@ -786,6 +3827,37 @@ export interface operations {
                     "application/json": {
                         [key: string]: string;
                     };
+                };
+            };
+        };
+    };
+    merchants_search_merchants: {
+        parameters: {
+            query?: {
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MerchantResponse"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

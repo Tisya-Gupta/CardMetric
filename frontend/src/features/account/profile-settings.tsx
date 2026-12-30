@@ -63,6 +63,8 @@ const consents = [
 
 export function ConsentSettings({ user }: { user: User }) {
   const save = useSaveUser("/users/me/consents", "PUT");
+  // Shows the new choice at once, while it is being saved.
+  const [saving, setSaving] = useState<Record<string, boolean>>({});
   return (
     <Panel>
       <PanelHeading>Optional consents</PanelHeading>
@@ -75,9 +77,13 @@ export function ConsentSettings({ user }: { user: User }) {
         <Checkbox
           key={key}
           label={label}
-          checked={user.consents[key] ?? false}
+          checked={saving[key] ?? user.consents[key] ?? false}
           disabled={save.isPending}
-          onChange={(event) => save.mutate({ [key]: event.target.checked })}
+          onChange={(event) => {
+            const choice = { [key]: event.target.checked };
+            setSaving(choice);
+            save.mutate(choice, { onSettled: () => setSaving({}) });
+          }}
         />
       ))}
     </Panel>

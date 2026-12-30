@@ -17,6 +17,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine, create_engine, text
 from sqlalchemy.orm import Session
 
+from app.cli import seed
 from app.core.config import get_settings
 from app.core.db import get_db
 from app.main import app
@@ -35,6 +36,9 @@ def engine() -> Iterator[Engine]:
         connection.execute(text("DROP SCHEMA public CASCADE"))
         connection.execute(text("CREATE SCHEMA public"))
     command.upgrade(Config("alembic.ini"), "head")
+    with Session(engine, expire_on_commit=False) as session:
+        seed.seed_reference(session)
+        seed.seed_demo_catalogue(session)
     yield engine
     engine.dispose()
 
@@ -84,7 +88,7 @@ def user_client(client: TestClient) -> TestClient:
 @pytest.fixture
 def admin_client(db: Session, new_client: Callable[[], TestClient]) -> Callable[..., TestClient]:
     def build(role: str, email: str | None = None) -> TestClient:
-        email = email or f"{role.lower()}@example.com"
+        email = email or f"{role.lower()}@test.example.com"
         db.add(AdminUser(email=email, display_name=role, roles=[role], password_hash=hash_password(PASSWORD)))
         db.commit()
         client = new_client()

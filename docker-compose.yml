@@ -27,6 +27,7 @@ services:
       PUBLIC_WEB_URL: http://localhost:3000
       TRUST_PROXY_HEADERS: "true"
       STORAGE_DIR: /data/storage
+      SEED_ARGS: --demo
     volumes:
       - storage-data:/data/storage
     ports:

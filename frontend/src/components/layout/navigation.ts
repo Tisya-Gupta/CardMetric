@@ -1,9 +1,10 @@
-import { LayoutDashboard, Settings, type LucideIcon } from "lucide-react";
+import { CreditCard, LayoutDashboard, Settings, type LucideIcon } from "lucide-react";
 
 export type NavItem = { href: string; label: string; short?: string; icon: LucideIcon };
 
 export const primaryNav: NavItem[] = [
   { href: "/dashboard", label: "Dashboard", short: "Home", icon: LayoutDashboard },
+  { href: "/cards", label: "My Cards", icon: CreditCard },
 ];
 
 export const accountNav: NavItem[] = [{ href: "/settings", label: "Settings and privacy", icon: Settings }];

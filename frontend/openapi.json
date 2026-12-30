@@ -1,6 +1,315 @@
 {
   "components": {
     "schemas": {
+      "AcceptCandidateRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "proposed": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposed"
+          },
+          "rule_version_id": {
+            "format": "uuid",
+            "title": "Rule Version Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rule_version_id"
+        ],
+        "title": "AcceptCandidateRequest",
+        "type": "object"
+      },
+      "AddCardRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "card_slug": {
+            "maxLength": 80,
+            "title": "Card Slug",
+            "type": "string"
+          },
+          "nickname": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nickname"
+          },
+          "statement_day": {
+            "anyOf": [
+              {
+                "maximum": 31.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Statement Day"
+          }
+        },
+        "required": [
+          "card_slug"
+        ],
+        "title": "AddCardRequest",
+        "type": "object"
+      },
+      "AdminCard": {
+        "properties": {
+          "current_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Version"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_demo": {
+            "title": "Is Demo",
+            "type": "boolean"
+          },
+          "is_stale": {
+            "title": "Is Stale",
+            "type": "boolean"
+          },
+          "issuer": {
+            "title": "Issuer",
+            "type": "string"
+          },
+          "last_verified_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Verified On"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "network": {
+            "title": "Network",
+            "type": "string"
+          },
+          "official_product_url": {
+            "title": "Official Product Url",
+            "type": "string"
+          },
+          "official_terms_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Official Terms Url"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "issuer",
+          "network",
+          "status",
+          "summary",
+          "is_demo",
+          "official_product_url",
+          "official_terms_url",
+          "current_version",
+          "last_verified_on",
+          "is_stale"
+        ],
+        "title": "AdminCard",
+        "type": "object"
+      },
+      "AdminCardDetails": {
+        "properties": {
+          "current_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Version"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_demo": {
+            "title": "Is Demo",
+            "type": "boolean"
+          },
+          "is_stale": {
+            "title": "Is Stale",
+            "type": "boolean"
+          },
+          "issuer": {
+            "title": "Issuer",
+            "type": "string"
+          },
+          "last_verified_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Verified On"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "network": {
+            "title": "Network",
+            "type": "string"
+          },
+          "official_product_url": {
+            "title": "Official Product Url",
+            "type": "string"
+          },
+          "official_terms_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Official Terms Url"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "versions": {
+            "items": {
+              "$ref": "#/components/schemas/VersionListItem"
+            },
+            "title": "Versions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "issuer",
+          "network",
+          "status",
+          "summary",
+          "is_demo",
+          "official_product_url",
+          "official_terms_url",
+          "current_version",
+          "last_verified_on",
+          "is_stale",
+          "versions"
+        ],
+        "title": "AdminCardDetails",
+        "type": "object"
+      },
+      "AdminIssuer": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_demo": {
+            "title": "Is Demo",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "short_code": {
+            "title": "Short Code",
+            "type": "string"
+          },
+          "website_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Website Url"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "short_code",
+          "website_url",
+          "is_demo"
+        ],
+        "title": "AdminIssuer",
+        "type": "object"
+      },
       "AdminResponse": {
         "properties": {
           "display_name": {
@@ -33,6 +342,926 @@
         "title": "AdminResponse",
         "type": "object"
       },
+      "AmountAtLeast-Input": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "anyOf": [
+              {
+                "maximum": 999999999999.99,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Amount"
+          },
+          "basis": {
+            "default": "PRE_DISCOUNT",
+            "enum": [
+              "PRE_DISCOUNT",
+              "CHARGED"
+            ],
+            "title": "Basis",
+            "type": "string"
+          },
+          "negate": {
+            "default": false,
+            "title": "Negate",
+            "type": "boolean"
+          },
+          "type": {
+            "const": "AMOUNT_AT_LEAST",
+            "default": "AMOUNT_AT_LEAST",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount"
+        ],
+        "title": "AmountAtLeast",
+        "type": "object"
+      },
+      "AmountAtLeast-Output": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "string"
+          },
+          "basis": {
+            "default": "PRE_DISCOUNT",
+            "enum": [
+              "PRE_DISCOUNT",
+              "CHARGED"
+            ],
+            "title": "Basis",
+            "type": "string"
+          },
+          "negate": {
+            "default": false,
+            "title": "Negate",
+            "type": "boolean"
+          },
+          "type": {
+            "const": "AMOUNT_AT_LEAST",
+            "default": "AMOUNT_AT_LEAST",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount"
+        ],
+        "title": "AmountAtLeast",
+        "type": "object"
+      },
+      "AmountAtMost-Input": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "anyOf": [
+              {
+                "maximum": 999999999999.99,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Amount"
+          },
+          "basis": {
+            "default": "PRE_DISCOUNT",
+            "enum": [
+              "PRE_DISCOUNT",
+              "CHARGED"
+            ],
+            "title": "Basis",
+            "type": "string"
+          },
+          "negate": {
+            "default": false,
+            "title": "Negate",
+            "type": "boolean"
+          },
+          "type": {
+            "const": "AMOUNT_AT_MOST",
+            "default": "AMOUNT_AT_MOST",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount"
+        ],
+        "title": "AmountAtMost",
+        "type": "object"
+      },
+      "AmountAtMost-Output": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "string"
+          },
+          "basis": {
+            "default": "PRE_DISCOUNT",
+            "enum": [
+              "PRE_DISCOUNT",
+              "CHARGED"
+            ],
+            "title": "Basis",
+            "type": "string"
+          },
+          "negate": {
+            "default": false,
+            "title": "Negate",
+            "type": "boolean"
+          },
+          "type": {
+            "const": "AMOUNT_AT_MOST",
+            "default": "AMOUNT_AT_MOST",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount"
+        ],
+        "title": "AmountAtMost",
+        "type": "object"
+      },
+      "AuditEntry": {
+        "properties": {
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "actor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actor"
+          },
+          "actor_type": {
+            "title": "Actor Type",
+            "type": "string"
+          },
+          "details": {
+            "additionalProperties": true,
+            "title": "Details",
+            "type": "object"
+          },
+          "entity_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entity Id"
+          },
+          "entity_type": {
+            "title": "Entity Type",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "occurred_at": {
+            "format": "date-time",
+            "title": "Occurred At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "occurred_at",
+          "actor_type",
+          "actor",
+          "action",
+          "entity_type",
+          "entity_id",
+          "details"
+        ],
+        "title": "AuditEntry",
+        "type": "object"
+      },
+      "AuditIntegrity": {
+        "properties": {
+          "entries_checked": {
+            "title": "Entries Checked",
+            "type": "integer"
+          },
+          "first_broken_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Broken Id"
+          },
+          "intact": {
+            "title": "Intact",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "entries_checked",
+          "intact",
+          "first_broken_id"
+        ],
+        "title": "AuditIntegrity",
+        "type": "object"
+      },
+      "AuditPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AuditEntry"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_before": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Before"
+          }
+        },
+        "required": [
+          "items",
+          "next_before"
+        ],
+        "title": "AuditPage",
+        "type": "object"
+      },
+      "Body_admin_add_pdf_source": {
+        "properties": {
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "format": "binary",
+            "title": "File",
+            "type": "string"
+          },
+          "issuer_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issuer Id"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 3,
+            "title": "Title",
+            "type": "string"
+          },
+          "url": {
+            "maxLength": 500,
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file",
+          "title",
+          "url"
+        ],
+        "title": "Body_admin_add_pdf_source",
+        "type": "object"
+      },
+      "CandidateResponse": {
+        "properties": {
+          "candidate_type": {
+            "title": "Candidate Type",
+            "type": "string"
+          },
+          "checks": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "title": "Checks",
+            "type": "object"
+          },
+          "extractor": {
+            "title": "Extractor",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "page": {
+            "title": "Page",
+            "type": "integer"
+          },
+          "proposed": {
+            "additionalProperties": true,
+            "title": "Proposed",
+            "type": "object"
+          },
+          "quote": {
+            "title": "Quote",
+            "type": "string"
+          },
+          "review_status": {
+            "title": "Review Status",
+            "type": "string"
+          },
+          "triage": {
+            "enum": [
+              "GREEN",
+              "AMBER",
+              "RED"
+            ],
+            "title": "Triage",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "candidate_type",
+          "proposed",
+          "quote",
+          "page",
+          "checks",
+          "triage",
+          "extractor",
+          "review_status"
+        ],
+        "title": "CandidateResponse",
+        "type": "object"
+      },
+      "CardDetails": {
+        "properties": {
+          "held_card_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Held Card Id"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/VersionSummary"
+            },
+            "title": "History",
+            "type": "array"
+          },
+          "is_demo": {
+            "title": "Is Demo",
+            "type": "boolean"
+          },
+          "issuer": {
+            "title": "Issuer",
+            "type": "string"
+          },
+          "issuer_code": {
+            "title": "Issuer Code",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "network": {
+            "title": "Network",
+            "type": "string"
+          },
+          "official_product_url": {
+            "title": "Official Product Url",
+            "type": "string"
+          },
+          "official_terms_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Official Terms Url"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "terms": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CardTerms"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "verification": {
+            "$ref": "#/components/schemas/Verification"
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "issuer",
+          "issuer_code",
+          "network",
+          "summary",
+          "is_demo",
+          "status",
+          "verification",
+          "held_card_id",
+          "official_product_url",
+          "official_terms_url",
+          "terms",
+          "history"
+        ],
+        "title": "CardDetails",
+        "type": "object"
+      },
+      "CardIn": {
+        "additionalProperties": false,
+        "properties": {
+          "cards": {
+            "items": {
+              "pattern": "^[a-z0-9][a-z0-9-]{0,79}$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Cards",
+            "type": "array"
+          },
+          "negate": {
+            "default": false,
+            "title": "Negate",
+            "type": "boolean"
+          },
+          "type": {
+            "const": "CARD_IN",
+            "default": "CARD_IN",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cards"
+        ],
+        "title": "CardIn",
+        "type": "object"
+      },
+      "CardRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "issuer_id": {
+            "format": "uuid",
+            "title": "Issuer Id",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 100,
+            "minLength": 2,
+            "title": "Name",
+            "type": "string"
+          },
+          "network": {
+            "enum": [
+              "VISA",
+              "MASTERCARD",
+              "RUPAY",
+              "AMEX",
+              "DINERS"
+            ],
+            "title": "Network",
+            "type": "string"
+          },
+          "official_product_url": {
+            "maxLength": 500,
+            "title": "Official Product Url",
+            "type": "string"
+          },
+          "official_terms_url": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Official Terms Url"
+          },
+          "summary": {
+            "default": "",
+            "maxLength": 240,
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "issuer_id",
+          "name",
+          "network",
+          "official_product_url"
+        ],
+        "title": "CardRequest",
+        "type": "object"
+      },
+      "CardSummary": {
+        "properties": {
+          "is_demo": {
+            "title": "Is Demo",
+            "type": "boolean"
+          },
+          "issuer": {
+            "title": "Issuer",
+            "type": "string"
+          },
+          "issuer_code": {
+            "title": "Issuer Code",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "network": {
+            "title": "Network",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "verification": {
+            "$ref": "#/components/schemas/Verification"
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "issuer",
+          "issuer_code",
+          "network",
+          "summary",
+          "is_demo",
+          "status",
+          "verification"
+        ],
+        "title": "CardSummary",
+        "type": "object"
+      },
+      "CardTerms": {
+        "properties": {
+          "earning": {
+            "items": {
+              "$ref": "#/components/schemas/EarningTerm"
+            },
+            "title": "Earning",
+            "type": "array"
+          },
+          "exclusions": {
+            "items": {
+              "$ref": "#/components/schemas/Term"
+            },
+            "title": "Exclusions",
+            "type": "array"
+          },
+          "fees": {
+            "items": {
+              "$ref": "#/components/schemas/Term"
+            },
+            "title": "Fees",
+            "type": "array"
+          },
+          "not_modelled": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Not Modelled",
+            "type": "array"
+          },
+          "points_expiry_months": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Points Expiry Months"
+          },
+          "redemptions": {
+            "items": {
+              "$ref": "#/components/schemas/RedemptionTerm"
+            },
+            "title": "Redemptions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "earning",
+          "exclusions",
+          "fees",
+          "redemptions",
+          "not_modelled",
+          "points_expiry_months"
+        ],
+        "title": "CardTerms",
+        "type": "object"
+      },
+      "CardUpdateRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "official_product_url": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Official Product Url"
+          },
+          "official_terms_url": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Official Terms Url"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "enum": [
+                  "ACTIVE",
+                  "CLOSED_TO_NEW",
+                  "RETIRED"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "maxLength": 240,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          }
+        },
+        "title": "CardUpdateRequest",
+        "type": "object"
+      },
+      "CatalogueItem": {
+        "properties": {
+          "held_card_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Held Card Id"
+          },
+          "is_demo": {
+            "title": "Is Demo",
+            "type": "boolean"
+          },
+          "issuer": {
+            "title": "Issuer",
+            "type": "string"
+          },
+          "issuer_code": {
+            "title": "Issuer Code",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "network": {
+            "title": "Network",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "verification": {
+            "$ref": "#/components/schemas/Verification"
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "issuer",
+          "issuer_code",
+          "network",
+          "summary",
+          "is_demo",
+          "status",
+          "verification",
+          "held_card_id"
+        ],
+        "title": "CatalogueItem",
+        "type": "object"
+      },
+      "CatalogueResponse": {
+        "properties": {
+          "issuers": {
+            "items": {
+              "$ref": "#/components/schemas/IssuerResponse"
+            },
+            "title": "Issuers",
+            "type": "array"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CatalogueItem"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items",
+          "issuers"
+        ],
+        "title": "CatalogueResponse",
+        "type": "object"
+      },
+      "CategoryIn": {
+        "additionalProperties": false,
+        "properties": {
+          "categories": {
+            "items": {
+              "pattern": "^[A-Z][A-Z0-9_]{1,59}$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Categories",
+            "type": "array"
+          },
+          "negate": {
+            "default": false,
+            "title": "Negate",
+            "type": "boolean"
+          },
+          "type": {
+            "const": "CATEGORY_IN",
+            "default": "CATEGORY_IN",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "categories"
+        ],
+        "title": "CategoryIn",
+        "type": "object"
+      },
+      "CategoryResponse": {
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "portfolio_group": {
+            "title": "Portfolio Group",
+            "type": "string"
+          },
+          "txn_type": {
+            "title": "Txn Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "portfolio_group",
+          "txn_type"
+        ],
+        "title": "CategoryResponse",
+        "type": "object"
+      },
+      "Change": {
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "item": {
+            "title": "Item",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "ADDED",
+              "REMOVED",
+              "CHANGED"
+            ],
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "item",
+          "key",
+          "detail"
+        ],
+        "title": "Change",
+        "type": "object"
+      },
       "ChangePasswordRequest": {
         "additionalProperties": false,
         "properties": {
@@ -54,6 +1283,117 @@
           "new_password"
         ],
         "title": "ChangePasswordRequest",
+        "type": "object"
+      },
+      "ChannelIn": {
+        "additionalProperties": false,
+        "properties": {
+          "channels": {
+            "items": {
+              "enum": [
+                "ONLINE",
+                "OFFLINE"
+              ],
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Channels",
+            "type": "array"
+          },
+          "negate": {
+            "default": false,
+            "title": "Negate",
+            "type": "boolean"
+          },
+          "type": {
+            "const": "CHANNEL_IN",
+            "default": "CHANNEL_IN",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "channels"
+        ],
+        "title": "ChannelIn",
+        "type": "object"
+      },
+      "CitationRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "note": {
+            "default": "",
+            "maxLength": 400,
+            "title": "Note",
+            "type": "string"
+          },
+          "page": {
+            "minimum": 1.0,
+            "title": "Page",
+            "type": "integer"
+          },
+          "quote": {
+            "maxLength": 2000,
+            "minLength": 8,
+            "title": "Quote",
+            "type": "string"
+          }
+        },
+        "required": [
+          "page",
+          "quote"
+        ],
+        "title": "CitationRequest",
+        "type": "object"
+      },
+      "CitationResponse": {
+        "properties": {
+          "document_title": {
+            "title": "Document Title",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "page": {
+            "title": "Page",
+            "type": "integer"
+          },
+          "quote_verified": {
+            "title": "Quote Verified",
+            "type": "boolean"
+          },
+          "quoted_text": {
+            "title": "Quoted Text",
+            "type": "string"
+          },
+          "reviewer_note": {
+            "title": "Reviewer Note",
+            "type": "string"
+          },
+          "source_document_id": {
+            "format": "uuid",
+            "title": "Source Document Id",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "source_document_id",
+          "document_title",
+          "url",
+          "page",
+          "quoted_text",
+          "quote_verified",
+          "reviewer_note"
+        ],
+        "title": "CitationResponse",
         "type": "object"
       },
       "ConsentsRequest": {
@@ -85,6 +1425,115 @@
         "title": "ConsentsRequest",
         "type": "object"
       },
+      "CreateVersionRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "change_reason": {
+            "enum": [
+              "INITIAL",
+              "ISSUER_CHANGE",
+              "CORRECTION"
+            ],
+            "title": "Change Reason",
+            "type": "string"
+          },
+          "change_summary": {
+            "maxLength": 400,
+            "minLength": 3,
+            "title": "Change Summary",
+            "type": "string"
+          },
+          "clone_from": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clone From"
+          }
+        },
+        "required": [
+          "change_reason",
+          "change_summary"
+        ],
+        "title": "CreateVersionRequest",
+        "type": "object"
+      },
+      "DateWithin": {
+        "additionalProperties": false,
+        "description": "Both ends inclusive, as banks write them.",
+        "properties": {
+          "first_day": {
+            "format": "date",
+            "title": "First Day",
+            "type": "string"
+          },
+          "last_day": {
+            "format": "date",
+            "title": "Last Day",
+            "type": "string"
+          },
+          "negate": {
+            "default": false,
+            "title": "Negate",
+            "type": "boolean"
+          },
+          "type": {
+            "const": "DATE_WITHIN",
+            "default": "DATE_WITHIN",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "first_day",
+          "last_day"
+        ],
+        "title": "DateWithin",
+        "type": "object"
+      },
+      "DayOfWeekIn": {
+        "additionalProperties": false,
+        "properties": {
+          "days": {
+            "items": {
+              "enum": [
+                "MON",
+                "TUE",
+                "WED",
+                "THU",
+                "FRI",
+                "SAT",
+                "SUN"
+              ],
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Days",
+            "type": "array"
+          },
+          "negate": {
+            "default": false,
+            "title": "Negate",
+            "type": "boolean"
+          },
+          "type": {
+            "const": "DAY_OF_WEEK_IN",
+            "default": "DAY_OF_WEEK_IN",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "days"
+        ],
+        "title": "DayOfWeekIn",
+        "type": "object"
+      },
       "DeleteAccountRequest": {
         "additionalProperties": false,
         "properties": {
@@ -101,6 +1550,553 @@
         "title": "DeleteAccountRequest",
         "type": "object"
       },
+      "EarnRule-Input": {
+        "additionalProperties": false,
+        "properties": {
+          "cap_key": {
+            "anyOf": [
+              {
+                "pattern": "^[a-z][a-z0-9_]{1,59}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cap Key"
+          },
+          "citation_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Citation Id"
+          },
+          "conditions": {
+            "default": [],
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "AMOUNT_AT_LEAST": "#/components/schemas/AmountAtLeast-Input",
+                  "AMOUNT_AT_MOST": "#/components/schemas/AmountAtMost-Input",
+                  "CARD_IN": "#/components/schemas/CardIn",
+                  "CATEGORY_IN": "#/components/schemas/CategoryIn",
+                  "CHANNEL_IN": "#/components/schemas/ChannelIn",
+                  "DATE_WITHIN": "#/components/schemas/DateWithin",
+                  "DAY_OF_WEEK_IN": "#/components/schemas/DayOfWeekIn",
+                  "EMI_TENURE_IN": "#/components/schemas/EmiTenureIn",
+                  "ISSUER_IN": "#/components/schemas/IssuerIn",
+                  "MCC_IN_SET": "#/components/schemas/MccInSet",
+                  "MERCHANT_IN_SET": "#/components/schemas/MerchantInSet",
+                  "NETWORK_IN": "#/components/schemas/NetworkIn",
+                  "PAYMENT_MODE_IN": "#/components/schemas/PaymentModeIn",
+                  "TXN_TYPE_IN": "#/components/schemas/TxnTypeIn",
+                  "USER_FACT_EQUALS": "#/components/schemas/UserFactEquals"
+                },
+                "propertyName": "type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/MerchantInSet"
+                },
+                {
+                  "$ref": "#/components/schemas/MccInSet"
+                },
+                {
+                  "$ref": "#/components/schemas/CategoryIn"
+                },
+                {
+                  "$ref": "#/components/schemas/ChannelIn"
+                },
+                {
+                  "$ref": "#/components/schemas/TxnTypeIn"
+                },
+                {
+                  "$ref": "#/components/schemas/PaymentModeIn"
+                },
+                {
+                  "$ref": "#/components/schemas/AmountAtLeast-Input"
+                },
+                {
+                  "$ref": "#/components/schemas/AmountAtMost-Input"
+                },
+                {
+                  "$ref": "#/components/schemas/DateWithin"
+                },
+                {
+                  "$ref": "#/components/schemas/DayOfWeekIn"
+                },
+                {
+                  "$ref": "#/components/schemas/UserFactEquals"
+                },
+                {
+                  "$ref": "#/components/schemas/IssuerIn"
+                },
+                {
+                  "$ref": "#/components/schemas/CardIn"
+                },
+                {
+                  "$ref": "#/components/schemas/NetworkIn"
+                },
+                {
+                  "$ref": "#/components/schemas/EmiTenureIn"
+                }
+              ]
+            },
+            "title": "Conditions",
+            "type": "array"
+          },
+          "description": {
+            "maxLength": 200,
+            "minLength": 3,
+            "title": "Description",
+            "type": "string"
+          },
+          "exclusive_group": {
+            "anyOf": [
+              {
+                "pattern": "^[a-z][a-z0-9_]{1,59}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exclusive Group"
+          },
+          "min_txn_amount": {
+            "anyOf": [
+              {
+                "maximum": 999999999999.99,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Txn Amount"
+          },
+          "per_txn_cap": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Per Txn Cap"
+          },
+          "posting_lag_days": {
+            "default": 45,
+            "maximum": 365.0,
+            "minimum": 0.0,
+            "title": "Posting Lag Days",
+            "type": "integer"
+          },
+          "priority": {
+            "default": 0,
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Priority",
+            "type": "integer"
+          },
+          "rate": {
+            "anyOf": [
+              {
+                "maximum": 100000.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Rate"
+          },
+          "rate_basis_amount": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 1000000.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Rate Basis Amount"
+          },
+          "rate_semantics": {
+            "default": "TOTAL",
+            "enum": [
+              "TOTAL",
+              "INCREMENTAL"
+            ],
+            "title": "Rate Semantics",
+            "type": "string"
+          },
+          "refund_method": {
+            "default": "RECOMPUTE_NET",
+            "enum": [
+              "RECOMPUTE_NET",
+              "PRO_RATA",
+              "FULL_REVERSAL"
+            ],
+            "title": "Refund Method",
+            "type": "string"
+          },
+          "reward_base": {
+            "default": "CHARGED_AMOUNT",
+            "enum": [
+              "CHARGED_AMOUNT",
+              "PRE_DISCOUNT_AMOUNT"
+            ],
+            "title": "Reward Base",
+            "type": "string"
+          },
+          "reward_unit": {
+            "enum": [
+              "POINTS",
+              "CASHBACK_INR",
+              "MERCHANT_BALANCE_INR"
+            ],
+            "title": "Reward Unit",
+            "type": "string"
+          },
+          "rounding_method": {
+            "default": "FLOOR_BLOCKS",
+            "enum": [
+              "FLOOR_BLOCKS",
+              "PRO_RATA_FLOOR",
+              "PRO_RATA_HALF_UP",
+              "PRO_RATA_2DP_DOWN"
+            ],
+            "title": "Rounding Method",
+            "type": "string"
+          },
+          "rule_key": {
+            "pattern": "^[a-z][a-z0-9_]{1,59}$",
+            "title": "Rule Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rule_key",
+          "description",
+          "reward_unit",
+          "rate",
+          "rate_basis_amount"
+        ],
+        "title": "EarnRule",
+        "type": "object"
+      },
+      "EarnRule-Output": {
+        "additionalProperties": false,
+        "properties": {
+          "cap_key": {
+            "anyOf": [
+              {
+                "pattern": "^[a-z][a-z0-9_]{1,59}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cap Key"
+          },
+          "citation_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Citation Id"
+          },
+          "conditions": {
+            "default": [],
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "AMOUNT_AT_LEAST": "#/components/schemas/AmountAtLeast-Output",
+                  "AMOUNT_AT_MOST": "#/components/schemas/AmountAtMost-Output",
+                  "CARD_IN": "#/components/schemas/CardIn",
+                  "CATEGORY_IN": "#/components/schemas/CategoryIn",
+                  "CHANNEL_IN": "#/components/schemas/ChannelIn",
+                  "DATE_WITHIN": "#/components/schemas/DateWithin",
+                  "DAY_OF_WEEK_IN": "#/components/schemas/DayOfWeekIn",
+                  "EMI_TENURE_IN": "#/components/schemas/EmiTenureIn",
+                  "ISSUER_IN": "#/components/schemas/IssuerIn",
+                  "MCC_IN_SET": "#/components/schemas/MccInSet",
+                  "MERCHANT_IN_SET": "#/components/schemas/MerchantInSet",
+                  "NETWORK_IN": "#/components/schemas/NetworkIn",
+                  "PAYMENT_MODE_IN": "#/components/schemas/PaymentModeIn",
+                  "TXN_TYPE_IN": "#/components/schemas/TxnTypeIn",
+                  "USER_FACT_EQUALS": "#/components/schemas/UserFactEquals"
+                },
+                "propertyName": "type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/MerchantInSet"
+                },
+                {
+                  "$ref": "#/components/schemas/MccInSet"
+                },
+                {
+                  "$ref": "#/components/schemas/CategoryIn"
+                },
+                {
+                  "$ref": "#/components/schemas/ChannelIn"
+                },
+                {
+                  "$ref": "#/components/schemas/TxnTypeIn"
+                },
+                {
+                  "$ref": "#/components/schemas/PaymentModeIn"
+                },
+                {
+                  "$ref": "#/components/schemas/AmountAtLeast-Output"
+                },
+                {
+                  "$ref": "#/components/schemas/AmountAtMost-Output"
+                },
+                {
+                  "$ref": "#/components/schemas/DateWithin"
+                },
+                {
+                  "$ref": "#/components/schemas/DayOfWeekIn"
+                },
+                {
+                  "$ref": "#/components/schemas/UserFactEquals"
+                },
+                {
+                  "$ref": "#/components/schemas/IssuerIn"
+                },
+                {
+                  "$ref": "#/components/schemas/CardIn"
+                },
+                {
+                  "$ref": "#/components/schemas/NetworkIn"
+                },
+                {
+                  "$ref": "#/components/schemas/EmiTenureIn"
+                }
+              ]
+            },
+            "title": "Conditions",
+            "type": "array"
+          },
+          "description": {
+            "maxLength": 200,
+            "minLength": 3,
+            "title": "Description",
+            "type": "string"
+          },
+          "exclusive_group": {
+            "anyOf": [
+              {
+                "pattern": "^[a-z][a-z0-9_]{1,59}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exclusive Group"
+          },
+          "min_txn_amount": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Txn Amount"
+          },
+          "per_txn_cap": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Per Txn Cap"
+          },
+          "posting_lag_days": {
+            "default": 45,
+            "maximum": 365.0,
+            "minimum": 0.0,
+            "title": "Posting Lag Days",
+            "type": "integer"
+          },
+          "priority": {
+            "default": 0,
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Priority",
+            "type": "integer"
+          },
+          "rate": {
+            "title": "Rate",
+            "type": "string"
+          },
+          "rate_basis_amount": {
+            "title": "Rate Basis Amount",
+            "type": "string"
+          },
+          "rate_semantics": {
+            "default": "TOTAL",
+            "enum": [
+              "TOTAL",
+              "INCREMENTAL"
+            ],
+            "title": "Rate Semantics",
+            "type": "string"
+          },
+          "refund_method": {
+            "default": "RECOMPUTE_NET",
+            "enum": [
+              "RECOMPUTE_NET",
+              "PRO_RATA",
+              "FULL_REVERSAL"
+            ],
+            "title": "Refund Method",
+            "type": "string"
+          },
+          "reward_base": {
+            "default": "CHARGED_AMOUNT",
+            "enum": [
+              "CHARGED_AMOUNT",
+              "PRE_DISCOUNT_AMOUNT"
+            ],
+            "title": "Reward Base",
+            "type": "string"
+          },
+          "reward_unit": {
+            "enum": [
+              "POINTS",
+              "CASHBACK_INR",
+              "MERCHANT_BALANCE_INR"
+            ],
+            "title": "Reward Unit",
+            "type": "string"
+          },
+          "rounding_method": {
+            "default": "FLOOR_BLOCKS",
+            "enum": [
+              "FLOOR_BLOCKS",
+              "PRO_RATA_FLOOR",
+              "PRO_RATA_HALF_UP",
+              "PRO_RATA_2DP_DOWN"
+            ],
+            "title": "Rounding Method",
+            "type": "string"
+          },
+          "rule_key": {
+            "pattern": "^[a-z][a-z0-9_]{1,59}$",
+            "title": "Rule Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rule_key",
+          "description",
+          "reward_unit",
+          "rate",
+          "rate_basis_amount"
+        ],
+        "title": "EarnRule",
+        "type": "object"
+      },
+      "EarningTerm": {
+        "properties": {
+          "cap": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cap"
+          },
+          "conditions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Conditions",
+            "type": "array"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "minimum": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minimum"
+          },
+          "rate": {
+            "title": "Rate",
+            "type": "string"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Source"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "description",
+          "conditions",
+          "source",
+          "rate",
+          "cap",
+          "minimum"
+        ],
+        "title": "EarningTerm",
+        "type": "object"
+      },
       "EmailRequest": {
         "additionalProperties": false,
         "properties": {
@@ -114,6 +2110,271 @@
           "email"
         ],
         "title": "EmailRequest",
+        "type": "object"
+      },
+      "EmiTenureIn": {
+        "additionalProperties": false,
+        "properties": {
+          "months": {
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 1,
+            "title": "Months",
+            "type": "array"
+          },
+          "negate": {
+            "default": false,
+            "title": "Negate",
+            "type": "boolean"
+          },
+          "type": {
+            "const": "EMI_TENURE_IN",
+            "default": "EMI_TENURE_IN",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "months"
+        ],
+        "title": "EmiTenureIn",
+        "type": "object"
+      },
+      "ExclusionRule-Input": {
+        "additionalProperties": false,
+        "properties": {
+          "citation_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Citation Id"
+          },
+          "conditions": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "AMOUNT_AT_LEAST": "#/components/schemas/AmountAtLeast-Input",
+                  "AMOUNT_AT_MOST": "#/components/schemas/AmountAtMost-Input",
+                  "CARD_IN": "#/components/schemas/CardIn",
+                  "CATEGORY_IN": "#/components/schemas/CategoryIn",
+                  "CHANNEL_IN": "#/components/schemas/ChannelIn",
+                  "DATE_WITHIN": "#/components/schemas/DateWithin",
+                  "DAY_OF_WEEK_IN": "#/components/schemas/DayOfWeekIn",
+                  "EMI_TENURE_IN": "#/components/schemas/EmiTenureIn",
+                  "ISSUER_IN": "#/components/schemas/IssuerIn",
+                  "MCC_IN_SET": "#/components/schemas/MccInSet",
+                  "MERCHANT_IN_SET": "#/components/schemas/MerchantInSet",
+                  "NETWORK_IN": "#/components/schemas/NetworkIn",
+                  "PAYMENT_MODE_IN": "#/components/schemas/PaymentModeIn",
+                  "TXN_TYPE_IN": "#/components/schemas/TxnTypeIn",
+                  "USER_FACT_EQUALS": "#/components/schemas/UserFactEquals"
+                },
+                "propertyName": "type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/MerchantInSet"
+                },
+                {
+                  "$ref": "#/components/schemas/MccInSet"
+                },
+                {
+                  "$ref": "#/components/schemas/CategoryIn"
+                },
+                {
+                  "$ref": "#/components/schemas/ChannelIn"
+                },
+                {
+                  "$ref": "#/components/schemas/TxnTypeIn"
+                },
+                {
+                  "$ref": "#/components/schemas/PaymentModeIn"
+                },
+                {
+                  "$ref": "#/components/schemas/AmountAtLeast-Input"
+                },
+                {
+                  "$ref": "#/components/schemas/AmountAtMost-Input"
+                },
+                {
+                  "$ref": "#/components/schemas/DateWithin"
+                },
+                {
+                  "$ref": "#/components/schemas/DayOfWeekIn"
+                },
+                {
+                  "$ref": "#/components/schemas/UserFactEquals"
+                },
+                {
+                  "$ref": "#/components/schemas/IssuerIn"
+                },
+                {
+                  "$ref": "#/components/schemas/CardIn"
+                },
+                {
+                  "$ref": "#/components/schemas/NetworkIn"
+                },
+                {
+                  "$ref": "#/components/schemas/EmiTenureIn"
+                }
+              ]
+            },
+            "minItems": 1,
+            "title": "Conditions",
+            "type": "array"
+          },
+          "description": {
+            "maxLength": 200,
+            "minLength": 3,
+            "title": "Description",
+            "type": "string"
+          },
+          "excludes_rule_keys": {
+            "default": [],
+            "items": {
+              "pattern": "^[a-z][a-z0-9_]{1,59}$",
+              "type": "string"
+            },
+            "title": "Excludes Rule Keys",
+            "type": "array"
+          },
+          "rule_key": {
+            "pattern": "^[a-z][a-z0-9_]{1,59}$",
+            "title": "Rule Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rule_key",
+          "description",
+          "conditions"
+        ],
+        "title": "ExclusionRule",
+        "type": "object"
+      },
+      "ExclusionRule-Output": {
+        "additionalProperties": false,
+        "properties": {
+          "citation_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Citation Id"
+          },
+          "conditions": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "AMOUNT_AT_LEAST": "#/components/schemas/AmountAtLeast-Output",
+                  "AMOUNT_AT_MOST": "#/components/schemas/AmountAtMost-Output",
+                  "CARD_IN": "#/components/schemas/CardIn",
+                  "CATEGORY_IN": "#/components/schemas/CategoryIn",
+                  "CHANNEL_IN": "#/components/schemas/ChannelIn",
+                  "DATE_WITHIN": "#/components/schemas/DateWithin",
+                  "DAY_OF_WEEK_IN": "#/components/schemas/DayOfWeekIn",
+                  "EMI_TENURE_IN": "#/components/schemas/EmiTenureIn",
+                  "ISSUER_IN": "#/components/schemas/IssuerIn",
+                  "MCC_IN_SET": "#/components/schemas/MccInSet",
+                  "MERCHANT_IN_SET": "#/components/schemas/MerchantInSet",
+                  "NETWORK_IN": "#/components/schemas/NetworkIn",
+                  "PAYMENT_MODE_IN": "#/components/schemas/PaymentModeIn",
+                  "TXN_TYPE_IN": "#/components/schemas/TxnTypeIn",
+                  "USER_FACT_EQUALS": "#/components/schemas/UserFactEquals"
+                },
+                "propertyName": "type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/MerchantInSet"
+                },
+                {
+                  "$ref": "#/components/schemas/MccInSet"
+                },
+                {
+                  "$ref": "#/components/schemas/CategoryIn"
+                },
+                {
+                  "$ref": "#/components/schemas/ChannelIn"
+                },
+                {
+                  "$ref": "#/components/schemas/TxnTypeIn"
+                },
+                {
+                  "$ref": "#/components/schemas/PaymentModeIn"
+                },
+                {
+                  "$ref": "#/components/schemas/AmountAtLeast-Output"
+                },
+                {
+                  "$ref": "#/components/schemas/AmountAtMost-Output"
+                },
+                {
+                  "$ref": "#/components/schemas/DateWithin"
+                },
+                {
+                  "$ref": "#/components/schemas/DayOfWeekIn"
+                },
+                {
+                  "$ref": "#/components/schemas/UserFactEquals"
+                },
+                {
+                  "$ref": "#/components/schemas/IssuerIn"
+                },
+                {
+                  "$ref": "#/components/schemas/CardIn"
+                },
+                {
+                  "$ref": "#/components/schemas/NetworkIn"
+                },
+                {
+                  "$ref": "#/components/schemas/EmiTenureIn"
+                }
+              ]
+            },
+            "minItems": 1,
+            "title": "Conditions",
+            "type": "array"
+          },
+          "description": {
+            "maxLength": 200,
+            "minLength": 3,
+            "title": "Description",
+            "type": "string"
+          },
+          "excludes_rule_keys": {
+            "default": [],
+            "items": {
+              "pattern": "^[a-z][a-z0-9_]{1,59}$",
+              "type": "string"
+            },
+            "title": "Excludes Rule Keys",
+            "type": "array"
+          },
+          "rule_key": {
+            "pattern": "^[a-z][a-z0-9_]{1,59}$",
+            "title": "Rule Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rule_key",
+          "description",
+          "conditions"
+        ],
+        "title": "ExclusionRule",
         "type": "object"
       },
       "FactsRequest": {
@@ -143,6 +2404,292 @@
         "title": "FactsRequest",
         "type": "object"
       },
+      "FeeRule-Input": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "anyOf": [
+              {
+                "maximum": 100000.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "Rupees for flat fees, percent for TXN_PERCENT and EMI_INTEREST_APR",
+            "title": "Amount"
+          },
+          "citation_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Citation Id"
+          },
+          "conditions": {
+            "default": [],
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "AMOUNT_AT_LEAST": "#/components/schemas/AmountAtLeast-Input",
+                  "AMOUNT_AT_MOST": "#/components/schemas/AmountAtMost-Input",
+                  "CARD_IN": "#/components/schemas/CardIn",
+                  "CATEGORY_IN": "#/components/schemas/CategoryIn",
+                  "CHANNEL_IN": "#/components/schemas/ChannelIn",
+                  "DATE_WITHIN": "#/components/schemas/DateWithin",
+                  "DAY_OF_WEEK_IN": "#/components/schemas/DayOfWeekIn",
+                  "EMI_TENURE_IN": "#/components/schemas/EmiTenureIn",
+                  "ISSUER_IN": "#/components/schemas/IssuerIn",
+                  "MCC_IN_SET": "#/components/schemas/MccInSet",
+                  "MERCHANT_IN_SET": "#/components/schemas/MerchantInSet",
+                  "NETWORK_IN": "#/components/schemas/NetworkIn",
+                  "PAYMENT_MODE_IN": "#/components/schemas/PaymentModeIn",
+                  "TXN_TYPE_IN": "#/components/schemas/TxnTypeIn",
+                  "USER_FACT_EQUALS": "#/components/schemas/UserFactEquals"
+                },
+                "propertyName": "type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/MerchantInSet"
+                },
+                {
+                  "$ref": "#/components/schemas/MccInSet"
+                },
+                {
+                  "$ref": "#/components/schemas/CategoryIn"
+                },
+                {
+                  "$ref": "#/components/schemas/ChannelIn"
+                },
+                {
+                  "$ref": "#/components/schemas/TxnTypeIn"
+                },
+                {
+                  "$ref": "#/components/schemas/PaymentModeIn"
+                },
+                {
+                  "$ref": "#/components/schemas/AmountAtLeast-Input"
+                },
+                {
+                  "$ref": "#/components/schemas/AmountAtMost-Input"
+                },
+                {
+                  "$ref": "#/components/schemas/DateWithin"
+                },
+                {
+                  "$ref": "#/components/schemas/DayOfWeekIn"
+                },
+                {
+                  "$ref": "#/components/schemas/UserFactEquals"
+                },
+                {
+                  "$ref": "#/components/schemas/IssuerIn"
+                },
+                {
+                  "$ref": "#/components/schemas/CardIn"
+                },
+                {
+                  "$ref": "#/components/schemas/NetworkIn"
+                },
+                {
+                  "$ref": "#/components/schemas/EmiTenureIn"
+                }
+              ]
+            },
+            "title": "Conditions",
+            "type": "array"
+          },
+          "fee_key": {
+            "pattern": "^[a-z][a-z0-9_]{1,59}$",
+            "title": "Fee Key",
+            "type": "string"
+          },
+          "fee_type": {
+            "enum": [
+              "JOINING",
+              "ANNUAL",
+              "TXN_PERCENT",
+              "TXN_FLAT",
+              "EMI_PROCESSING",
+              "EMI_INTEREST_APR"
+            ],
+            "title": "Fee Type",
+            "type": "string"
+          },
+          "gst_applicable": {
+            "default": true,
+            "title": "Gst Applicable",
+            "type": "boolean"
+          },
+          "waiver_annual_spend": {
+            "anyOf": [
+              {
+                "maximum": 999999999999.99,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Waiver Annual Spend"
+          }
+        },
+        "required": [
+          "fee_key",
+          "fee_type",
+          "amount"
+        ],
+        "title": "FeeRule",
+        "type": "object"
+      },
+      "FeeRule-Output": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "description": "Rupees for flat fees, percent for TXN_PERCENT and EMI_INTEREST_APR",
+            "title": "Amount",
+            "type": "string"
+          },
+          "citation_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Citation Id"
+          },
+          "conditions": {
+            "default": [],
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "AMOUNT_AT_LEAST": "#/components/schemas/AmountAtLeast-Output",
+                  "AMOUNT_AT_MOST": "#/components/schemas/AmountAtMost-Output",
+                  "CARD_IN": "#/components/schemas/CardIn",
+                  "CATEGORY_IN": "#/components/schemas/CategoryIn",
+                  "CHANNEL_IN": "#/components/schemas/ChannelIn",
+                  "DATE_WITHIN": "#/components/schemas/DateWithin",
+                  "DAY_OF_WEEK_IN": "#/components/schemas/DayOfWeekIn",
+                  "EMI_TENURE_IN": "#/components/schemas/EmiTenureIn",
+                  "ISSUER_IN": "#/components/schemas/IssuerIn",
+                  "MCC_IN_SET": "#/components/schemas/MccInSet",
+                  "MERCHANT_IN_SET": "#/components/schemas/MerchantInSet",
+                  "NETWORK_IN": "#/components/schemas/NetworkIn",
+                  "PAYMENT_MODE_IN": "#/components/schemas/PaymentModeIn",
+                  "TXN_TYPE_IN": "#/components/schemas/TxnTypeIn",
+                  "USER_FACT_EQUALS": "#/components/schemas/UserFactEquals"
+                },
+                "propertyName": "type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/MerchantInSet"
+                },
+                {
+                  "$ref": "#/components/schemas/MccInSet"
+                },
+                {
+                  "$ref": "#/components/schemas/CategoryIn"
+                },
+                {
+                  "$ref": "#/components/schemas/ChannelIn"
+                },
+                {
+                  "$ref": "#/components/schemas/TxnTypeIn"
+                },
+                {
+                  "$ref": "#/components/schemas/PaymentModeIn"
+                },
+                {
+                  "$ref": "#/components/schemas/AmountAtLeast-Output"
+                },
+                {
+                  "$ref": "#/components/schemas/AmountAtMost-Output"
+                },
+                {
+                  "$ref": "#/components/schemas/DateWithin"
+                },
+                {
+                  "$ref": "#/components/schemas/DayOfWeekIn"
+                },
+                {
+                  "$ref": "#/components/schemas/UserFactEquals"
+                },
+                {
+                  "$ref": "#/components/schemas/IssuerIn"
+                },
+                {
+                  "$ref": "#/components/schemas/CardIn"
+                },
+                {
+                  "$ref": "#/components/schemas/NetworkIn"
+                },
+                {
+                  "$ref": "#/components/schemas/EmiTenureIn"
+                }
+              ]
+            },
+            "title": "Conditions",
+            "type": "array"
+          },
+          "fee_key": {
+            "pattern": "^[a-z][a-z0-9_]{1,59}$",
+            "title": "Fee Key",
+            "type": "string"
+          },
+          "fee_type": {
+            "enum": [
+              "JOINING",
+              "ANNUAL",
+              "TXN_PERCENT",
+              "TXN_FLAT",
+              "EMI_PROCESSING",
+              "EMI_INTEREST_APR"
+            ],
+            "title": "Fee Type",
+            "type": "string"
+          },
+          "gst_applicable": {
+            "default": true,
+            "title": "Gst Applicable",
+            "type": "boolean"
+          },
+          "waiver_annual_spend": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Waiver Annual Spend"
+          }
+        },
+        "required": [
+          "fee_key",
+          "fee_type",
+          "amount"
+        ],
+        "title": "FeeRule",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -154,6 +2701,88 @@
           }
         },
         "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "IssuerIn": {
+        "additionalProperties": false,
+        "properties": {
+          "issuers": {
+            "items": {
+              "pattern": "^[A-Z][A-Z0-9_]{1,59}$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Issuers",
+            "type": "array"
+          },
+          "negate": {
+            "default": false,
+            "title": "Negate",
+            "type": "boolean"
+          },
+          "type": {
+            "const": "ISSUER_IN",
+            "default": "ISSUER_IN",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "issuers"
+        ],
+        "title": "IssuerIn",
+        "type": "object"
+      },
+      "IssuerRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "maxLength": 80,
+            "minLength": 2,
+            "title": "Name",
+            "type": "string"
+          },
+          "short_code": {
+            "pattern": "^[A-Z][A-Z0-9_]{1,29}$",
+            "title": "Short Code",
+            "type": "string"
+          },
+          "website_url": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Website Url"
+          }
+        },
+        "required": [
+          "name",
+          "short_code"
+        ],
+        "title": "IssuerRequest",
+        "type": "object"
+      },
+      "IssuerResponse": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "short_code": {
+            "title": "Short Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "short_code"
+        ],
+        "title": "IssuerResponse",
         "type": "object"
       },
       "LinkResponse": {
@@ -203,6 +2832,91 @@
         "title": "LoginRequest",
         "type": "object"
       },
+      "MccInSet": {
+        "additionalProperties": false,
+        "properties": {
+          "negate": {
+            "default": false,
+            "title": "Negate",
+            "type": "boolean"
+          },
+          "set_key": {
+            "pattern": "^[a-z][a-z0-9_]{1,59}$",
+            "title": "Set Key",
+            "type": "string"
+          },
+          "type": {
+            "const": "MCC_IN_SET",
+            "default": "MCC_IN_SET",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "set_key"
+        ],
+        "title": "MccInSet",
+        "type": "object"
+      },
+      "MerchantInSet": {
+        "additionalProperties": false,
+        "properties": {
+          "negate": {
+            "default": false,
+            "title": "Negate",
+            "type": "boolean"
+          },
+          "set_key": {
+            "pattern": "^[a-z][a-z0-9_]{1,59}$",
+            "title": "Set Key",
+            "type": "string"
+          },
+          "type": {
+            "const": "MERCHANT_IN_SET",
+            "default": "MERCHANT_IN_SET",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "set_key"
+        ],
+        "title": "MerchantInSet",
+        "type": "object"
+      },
+      "MerchantResponse": {
+        "properties": {
+          "channel": {
+            "title": "Channel",
+            "type": "string"
+          },
+          "default_category": {
+            "title": "Default Category",
+            "type": "string"
+          },
+          "is_demo": {
+            "title": "Is Demo",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "channel",
+          "default_category",
+          "is_demo"
+        ],
+        "title": "MerchantResponse",
+        "type": "object"
+      },
       "Message": {
         "properties": {
           "message": {
@@ -214,6 +2928,117 @@
           "message"
         ],
         "title": "Message",
+        "type": "object"
+      },
+      "NetworkIn": {
+        "additionalProperties": false,
+        "properties": {
+          "negate": {
+            "default": false,
+            "title": "Negate",
+            "type": "boolean"
+          },
+          "networks": {
+            "items": {
+              "pattern": "^[A-Z][A-Z0-9_]{1,59}$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Networks",
+            "type": "array"
+          },
+          "type": {
+            "const": "NETWORK_IN",
+            "default": "NETWORK_IN",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "networks"
+        ],
+        "title": "NetworkIn",
+        "type": "object"
+      },
+      "Overview": {
+        "properties": {
+          "cards_without_rules": {
+            "title": "Cards Without Rules",
+            "type": "integer"
+          },
+          "drafts": {
+            "items": {
+              "$ref": "#/components/schemas/QueueItem"
+            },
+            "title": "Drafts",
+            "type": "array"
+          },
+          "pending_candidates": {
+            "title": "Pending Candidates",
+            "type": "integer"
+          },
+          "published_cards": {
+            "title": "Published Cards",
+            "type": "integer"
+          },
+          "stale_cards": {
+            "items": {
+              "$ref": "#/components/schemas/AdminCard"
+            },
+            "title": "Stale Cards",
+            "type": "array"
+          },
+          "waiting": {
+            "items": {
+              "$ref": "#/components/schemas/QueueItem"
+            },
+            "title": "Waiting",
+            "type": "array"
+          }
+        },
+        "required": [
+          "waiting",
+          "drafts",
+          "stale_cards",
+          "cards_without_rules",
+          "published_cards",
+          "pending_candidates"
+        ],
+        "title": "Overview",
+        "type": "object"
+      },
+      "PaymentModeIn": {
+        "additionalProperties": false,
+        "properties": {
+          "modes": {
+            "items": {
+              "enum": [
+                "FULL",
+                "NO_COST_EMI",
+                "STANDARD_EMI"
+              ],
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Modes",
+            "type": "array"
+          },
+          "negate": {
+            "default": false,
+            "title": "Negate",
+            "type": "boolean"
+          },
+          "type": {
+            "const": "PAYMENT_MODE_IN",
+            "default": "PAYMENT_MODE_IN",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "modes"
+        ],
+        "title": "PaymentModeIn",
         "type": "object"
       },
       "PreferencesRequest": {
@@ -250,6 +3075,496 @@
           "valuation_profile"
         ],
         "title": "PreferencesRequest",
+        "type": "object"
+      },
+      "Problem": {
+        "properties": {
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "where": {
+            "title": "Where",
+            "type": "string"
+          }
+        },
+        "required": [
+          "where",
+          "message"
+        ],
+        "title": "Problem",
+        "type": "object"
+      },
+      "PublishRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "valid_from": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid From"
+          },
+          "valid_to": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid To"
+          }
+        },
+        "title": "PublishRequest",
+        "type": "object"
+      },
+      "QueueItem": {
+        "properties": {
+          "author": {
+            "title": "Author",
+            "type": "string"
+          },
+          "card_id": {
+            "format": "uuid",
+            "title": "Card Id",
+            "type": "string"
+          },
+          "card_name": {
+            "title": "Card Name",
+            "type": "string"
+          },
+          "change_summary": {
+            "title": "Change Summary",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_mine": {
+            "title": "Is Mine",
+            "type": "boolean"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "version_number": {
+            "title": "Version Number",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "card_id",
+          "card_name",
+          "version_number",
+          "status",
+          "change_summary",
+          "author",
+          "is_mine"
+        ],
+        "title": "QueueItem",
+        "type": "object"
+      },
+      "RedemptionOption-Input": {
+        "additionalProperties": false,
+        "properties": {
+          "availability": {
+            "default": "AVAILABLE",
+            "enum": [
+              "AVAILABLE",
+              "LIMITED",
+              "SUSPENDED"
+            ],
+            "title": "Availability",
+            "type": "string"
+          },
+          "channel": {
+            "enum": [
+              "STATEMENT_CREDIT",
+              "PRODUCT_CATALOGUE",
+              "VOUCHER",
+              "TRAVEL_PORTAL",
+              "AIRLINE_TRANSFER",
+              "HOTEL_TRANSFER"
+            ],
+            "title": "Channel",
+            "type": "string"
+          },
+          "citation_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Citation Id"
+          },
+          "fee_gst_applicable": {
+            "default": true,
+            "title": "Fee Gst Applicable",
+            "type": "boolean"
+          },
+          "has_conflicting_sources": {
+            "default": false,
+            "title": "Has Conflicting Sources",
+            "type": "boolean"
+          },
+          "inr_per_point": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 100.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inr Per Point"
+          },
+          "is_upper_bound": {
+            "default": false,
+            "title": "Is Upper Bound",
+            "type": "boolean"
+          },
+          "label": {
+            "maxLength": 120,
+            "minLength": 3,
+            "title": "Label",
+            "type": "string"
+          },
+          "max_share_of_booking": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 1.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Share Of Booking"
+          },
+          "min_points": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Points"
+          },
+          "monthly_cap_points": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Monthly Cap Points"
+          },
+          "option_key": {
+            "pattern": "^[a-z][a-z0-9_]{1,59}$",
+            "title": "Option Key",
+            "type": "string"
+          },
+          "points_per_target_unit": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 1000.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Points Per Target Unit"
+          },
+          "redemption_fee": {
+            "anyOf": [
+              {
+                "maximum": 999999999999.99,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "default": "0",
+            "title": "Redemption Fee"
+          },
+          "restrictions": {
+            "default": "",
+            "maxLength": 400,
+            "title": "Restrictions",
+            "type": "string"
+          },
+          "target_unit_value_estimate": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 100.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Unit Value Estimate"
+          }
+        },
+        "required": [
+          "option_key",
+          "label",
+          "channel"
+        ],
+        "title": "RedemptionOption",
+        "type": "object"
+      },
+      "RedemptionOption-Output": {
+        "additionalProperties": false,
+        "properties": {
+          "availability": {
+            "default": "AVAILABLE",
+            "enum": [
+              "AVAILABLE",
+              "LIMITED",
+              "SUSPENDED"
+            ],
+            "title": "Availability",
+            "type": "string"
+          },
+          "channel": {
+            "enum": [
+              "STATEMENT_CREDIT",
+              "PRODUCT_CATALOGUE",
+              "VOUCHER",
+              "TRAVEL_PORTAL",
+              "AIRLINE_TRANSFER",
+              "HOTEL_TRANSFER"
+            ],
+            "title": "Channel",
+            "type": "string"
+          },
+          "citation_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Citation Id"
+          },
+          "fee_gst_applicable": {
+            "default": true,
+            "title": "Fee Gst Applicable",
+            "type": "boolean"
+          },
+          "has_conflicting_sources": {
+            "default": false,
+            "title": "Has Conflicting Sources",
+            "type": "boolean"
+          },
+          "inr_per_point": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inr Per Point"
+          },
+          "is_upper_bound": {
+            "default": false,
+            "title": "Is Upper Bound",
+            "type": "boolean"
+          },
+          "label": {
+            "maxLength": 120,
+            "minLength": 3,
+            "title": "Label",
+            "type": "string"
+          },
+          "max_share_of_booking": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Share Of Booking"
+          },
+          "min_points": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Points"
+          },
+          "monthly_cap_points": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Monthly Cap Points"
+          },
+          "option_key": {
+            "pattern": "^[a-z][a-z0-9_]{1,59}$",
+            "title": "Option Key",
+            "type": "string"
+          },
+          "points_per_target_unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Points Per Target Unit"
+          },
+          "redemption_fee": {
+            "default": "0",
+            "title": "Redemption Fee",
+            "type": "string"
+          },
+          "restrictions": {
+            "default": "",
+            "maxLength": 400,
+            "title": "Restrictions",
+            "type": "string"
+          },
+          "target_unit_value_estimate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Unit Value Estimate"
+          }
+        },
+        "required": [
+          "option_key",
+          "label",
+          "channel"
+        ],
+        "title": "RedemptionOption",
+        "type": "object"
+      },
+      "RedemptionTerm": {
+        "properties": {
+          "availability": {
+            "title": "Availability",
+            "type": "string"
+          },
+          "inr_per_point": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inr Per Point"
+          },
+          "is_upper_bound": {
+            "title": "Is Upper Bound",
+            "type": "boolean"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "restrictions": {
+            "title": "Restrictions",
+            "type": "string"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Source"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "inr_per_point",
+          "is_upper_bound",
+          "availability",
+          "restrictions",
+          "source"
+        ],
+        "title": "RedemptionTerm",
         "type": "object"
       },
       "RegisterRequest": {
@@ -296,6 +3611,22 @@
         "title": "RegisterRequest",
         "type": "object"
       },
+      "RejectRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "maxLength": 400,
+            "minLength": 5,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "title": "RejectRequest",
+        "type": "object"
+      },
       "ResetPasswordRequest": {
         "additionalProperties": false,
         "properties": {
@@ -319,6 +3650,575 @@
         "title": "ResetPasswordRequest",
         "type": "object"
       },
+      "RewardCap-Input": {
+        "additionalProperties": false,
+        "properties": {
+          "cap_amount": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 1000000000.0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Cap Amount"
+          },
+          "cap_key": {
+            "pattern": "^[a-z][a-z0-9_]{1,59}$",
+            "title": "Cap Key",
+            "type": "string"
+          },
+          "cap_unit": {
+            "default": "REWARD",
+            "enum": [
+              "REWARD",
+              "SPEND_INR"
+            ],
+            "title": "Cap Unit",
+            "type": "string"
+          },
+          "citation_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Citation Id"
+          },
+          "interpretation_note": {
+            "default": "",
+            "maxLength": 300,
+            "title": "Interpretation Note",
+            "type": "string"
+          },
+          "period": {
+            "default": "CALENDAR_MONTH",
+            "enum": [
+              "CALENDAR_MONTH",
+              "STATEMENT_CYCLE",
+              "CALENDAR_QUARTER",
+              "CALENDAR_YEAR"
+            ],
+            "title": "Period",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cap_key",
+          "cap_amount"
+        ],
+        "title": "RewardCap",
+        "type": "object"
+      },
+      "RewardCap-Output": {
+        "additionalProperties": false,
+        "properties": {
+          "cap_amount": {
+            "title": "Cap Amount",
+            "type": "string"
+          },
+          "cap_key": {
+            "pattern": "^[a-z][a-z0-9_]{1,59}$",
+            "title": "Cap Key",
+            "type": "string"
+          },
+          "cap_unit": {
+            "default": "REWARD",
+            "enum": [
+              "REWARD",
+              "SPEND_INR"
+            ],
+            "title": "Cap Unit",
+            "type": "string"
+          },
+          "citation_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Citation Id"
+          },
+          "interpretation_note": {
+            "default": "",
+            "maxLength": 300,
+            "title": "Interpretation Note",
+            "type": "string"
+          },
+          "period": {
+            "default": "CALENDAR_MONTH",
+            "enum": [
+              "CALENDAR_MONTH",
+              "STATEMENT_CYCLE",
+              "CALENDAR_QUARTER",
+              "CALENDAR_YEAR"
+            ],
+            "title": "Period",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cap_key",
+          "cap_amount"
+        ],
+        "title": "RewardCap",
+        "type": "object"
+      },
+      "RuleContent-Input": {
+        "additionalProperties": false,
+        "description": "Everything one rule version says about a card.",
+        "properties": {
+          "caps": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/RewardCap-Input"
+            },
+            "maxItems": 20,
+            "title": "Caps",
+            "type": "array"
+          },
+          "earn_rules": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/EarnRule-Input"
+            },
+            "maxItems": 40,
+            "title": "Earn Rules",
+            "type": "array"
+          },
+          "exclusion_rules": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ExclusionRule-Input"
+            },
+            "maxItems": 40,
+            "title": "Exclusion Rules",
+            "type": "array"
+          },
+          "fees": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/FeeRule-Input"
+            },
+            "maxItems": 20,
+            "title": "Fees",
+            "type": "array"
+          },
+          "mcc_sets": {
+            "patternProperties": {
+              "^[a-z][a-z0-9_]{1,59}$": {
+                "items": {
+                  "pattern": "^\\d{4}(-\\d{4})?$",
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "title": "Mcc Sets",
+            "type": "object"
+          },
+          "merchant_sets": {
+            "patternProperties": {
+              "^[a-z][a-z0-9_]{1,59}$": {
+                "items": {
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,79}$",
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "title": "Merchant Sets",
+            "type": "object"
+          },
+          "points_expiry_months": {
+            "anyOf": [
+              {
+                "maximum": 120.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Points Expiry Months"
+          },
+          "redemption_options": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/RedemptionOption-Input"
+            },
+            "maxItems": 20,
+            "title": "Redemption Options",
+            "type": "array"
+          },
+          "unmodelled_terms": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/UnmodelledTerm"
+            },
+            "maxItems": 20,
+            "title": "Unmodelled Terms",
+            "type": "array"
+          }
+        },
+        "title": "RuleContent",
+        "type": "object"
+      },
+      "RuleContent-Output": {
+        "additionalProperties": false,
+        "description": "Everything one rule version says about a card.",
+        "properties": {
+          "caps": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/RewardCap-Output"
+            },
+            "maxItems": 20,
+            "title": "Caps",
+            "type": "array"
+          },
+          "earn_rules": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/EarnRule-Output"
+            },
+            "maxItems": 40,
+            "title": "Earn Rules",
+            "type": "array"
+          },
+          "exclusion_rules": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ExclusionRule-Output"
+            },
+            "maxItems": 40,
+            "title": "Exclusion Rules",
+            "type": "array"
+          },
+          "fees": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/FeeRule-Output"
+            },
+            "maxItems": 20,
+            "title": "Fees",
+            "type": "array"
+          },
+          "mcc_sets": {
+            "patternProperties": {
+              "^[a-z][a-z0-9_]{1,59}$": {
+                "items": {
+                  "pattern": "^\\d{4}(-\\d{4})?$",
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "title": "Mcc Sets",
+            "type": "object"
+          },
+          "merchant_sets": {
+            "patternProperties": {
+              "^[a-z][a-z0-9_]{1,59}$": {
+                "items": {
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,79}$",
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "title": "Merchant Sets",
+            "type": "object"
+          },
+          "points_expiry_months": {
+            "anyOf": [
+              {
+                "maximum": 120.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Points Expiry Months"
+          },
+          "redemption_options": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/RedemptionOption-Output"
+            },
+            "maxItems": 20,
+            "title": "Redemption Options",
+            "type": "array"
+          },
+          "unmodelled_terms": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/UnmodelledTerm"
+            },
+            "maxItems": 20,
+            "title": "Unmodelled Terms",
+            "type": "array"
+          }
+        },
+        "title": "RuleContent",
+        "type": "object"
+      },
+      "Source": {
+        "properties": {
+          "page": {
+            "title": "Page",
+            "type": "integer"
+          },
+          "quote": {
+            "title": "Quote",
+            "type": "string"
+          },
+          "retrieved_on": {
+            "format": "date",
+            "title": "Retrieved On",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "url",
+          "page",
+          "quote",
+          "retrieved_on"
+        ],
+        "title": "Source",
+        "type": "object"
+      },
+      "SourceDetails": {
+        "properties": {
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/CandidateResponse"
+            },
+            "title": "Candidates",
+            "type": "array"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_demo": {
+            "title": "Is Demo",
+            "type": "boolean"
+          },
+          "issuer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issuer"
+          },
+          "page_count": {
+            "title": "Page Count",
+            "type": "integer"
+          },
+          "pages": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Pages",
+            "type": "array"
+          },
+          "pending_candidates": {
+            "title": "Pending Candidates",
+            "type": "integer"
+          },
+          "retrieved_at": {
+            "format": "date-time",
+            "title": "Retrieved At",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "url",
+          "issuer",
+          "retrieved_at",
+          "page_count",
+          "pending_candidates",
+          "is_demo",
+          "pages",
+          "candidates"
+        ],
+        "title": "SourceDetails",
+        "type": "object"
+      },
+      "SourceListItem": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_demo": {
+            "title": "Is Demo",
+            "type": "boolean"
+          },
+          "issuer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issuer"
+          },
+          "page_count": {
+            "title": "Page Count",
+            "type": "integer"
+          },
+          "pending_candidates": {
+            "title": "Pending Candidates",
+            "type": "integer"
+          },
+          "retrieved_at": {
+            "format": "date-time",
+            "title": "Retrieved At",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "url",
+          "issuer",
+          "retrieved_at",
+          "page_count",
+          "pending_candidates",
+          "is_demo"
+        ],
+        "title": "SourceListItem",
+        "type": "object"
+      },
+      "Term": {
+        "properties": {
+          "conditions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Conditions",
+            "type": "array"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Source"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "description",
+          "conditions",
+          "source"
+        ],
+        "title": "Term",
+        "type": "object"
+      },
+      "TextSourceRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "issuer_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issuer Id"
+          },
+          "text": {
+            "maxLength": 200000,
+            "minLength": 20,
+            "title": "Text",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 3,
+            "title": "Title",
+            "type": "string"
+          },
+          "url": {
+            "maxLength": 500,
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "url",
+          "text"
+        ],
+        "title": "TextSourceRequest",
+        "type": "object"
+      },
       "TokenRequest": {
         "additionalProperties": false,
         "properties": {
@@ -333,6 +4233,113 @@
           "token"
         ],
         "title": "TokenRequest",
+        "type": "object"
+      },
+      "TxnTypeIn": {
+        "additionalProperties": false,
+        "properties": {
+          "negate": {
+            "default": false,
+            "title": "Negate",
+            "type": "boolean"
+          },
+          "type": {
+            "const": "TXN_TYPE_IN",
+            "default": "TXN_TYPE_IN",
+            "title": "Type",
+            "type": "string"
+          },
+          "types": {
+            "items": {
+              "enum": [
+                "PURCHASE",
+                "WALLET_LOAD",
+                "RENT",
+                "FUEL",
+                "GIFT_CARD"
+              ],
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Types",
+            "type": "array"
+          }
+        },
+        "required": [
+          "types"
+        ],
+        "title": "TxnTypeIn",
+        "type": "object"
+      },
+      "UnmodelledTerm": {
+        "additionalProperties": false,
+        "properties": {
+          "citation_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Citation Id"
+          },
+          "description": {
+            "maxLength": 400,
+            "minLength": 5,
+            "title": "Description",
+            "type": "string"
+          },
+          "impact": {
+            "default": "UNKNOWN",
+            "enum": [
+              "MAY_INCREASE",
+              "MAY_DECREASE",
+              "UNKNOWN"
+            ],
+            "title": "Impact",
+            "type": "string"
+          }
+        },
+        "required": [
+          "description"
+        ],
+        "title": "UnmodelledTerm",
+        "type": "object"
+      },
+      "UpdateCardRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "nickname": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nickname"
+          },
+          "statement_day": {
+            "anyOf": [
+              {
+                "maximum": 31.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Statement Day"
+          }
+        },
+        "title": "UpdateCardRequest",
         "type": "object"
       },
       "UpdateUserRequest": {
@@ -365,6 +4372,86 @@
           }
         },
         "title": "UpdateUserRequest",
+        "type": "object"
+      },
+      "UserCardResponse": {
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/CardSummary"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "nickname": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nickname"
+          },
+          "statement_day": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Statement Day"
+          }
+        },
+        "required": [
+          "id",
+          "nickname",
+          "statement_day",
+          "card"
+        ],
+        "title": "UserCardResponse",
+        "type": "object"
+      },
+      "UserFactEquals": {
+        "additionalProperties": false,
+        "properties": {
+          "fact": {
+            "pattern": "^[A-Z][A-Z0-9_]{1,59}$",
+            "title": "Fact",
+            "type": "string"
+          },
+          "negate": {
+            "default": false,
+            "title": "Negate",
+            "type": "boolean"
+          },
+          "question": {
+            "maxLength": 200,
+            "minLength": 5,
+            "title": "Question",
+            "type": "string"
+          },
+          "type": {
+            "const": "USER_FACT_EQUALS",
+            "default": "USER_FACT_EQUALS",
+            "title": "Type",
+            "type": "string"
+          },
+          "value": {
+            "default": true,
+            "title": "Value",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "fact",
+          "question"
+        ],
+        "title": "UserFactEquals",
         "type": "object"
       },
       "UserResponse": {
@@ -474,6 +4561,357 @@
         ],
         "title": "ValidationError",
         "type": "object"
+      },
+      "Verification": {
+        "properties": {
+          "days_since_verified": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days Since Verified"
+          },
+          "last_verified_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Verified On"
+          },
+          "state": {
+            "enum": [
+              "VERIFIED",
+              "STALE",
+              "NOT_VERIFIED"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "valid_from": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid From"
+          },
+          "version_number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version Number"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "title": "Verification",
+        "type": "object"
+      },
+      "VerifyRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "notes": {
+            "default": "",
+            "maxLength": 400,
+            "title": "Notes",
+            "type": "string"
+          }
+        },
+        "title": "VerifyRequest",
+        "type": "object"
+      },
+      "VersionDetails": {
+        "properties": {
+          "author": {
+            "title": "Author",
+            "type": "string"
+          },
+          "can_review": {
+            "title": "Can Review",
+            "type": "boolean"
+          },
+          "card_id": {
+            "format": "uuid",
+            "title": "Card Id",
+            "type": "string"
+          },
+          "card_name": {
+            "title": "Card Name",
+            "type": "string"
+          },
+          "change_reason": {
+            "title": "Change Reason",
+            "type": "string"
+          },
+          "change_summary": {
+            "title": "Change Summary",
+            "type": "string"
+          },
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/Change"
+            },
+            "title": "Changes",
+            "type": "array"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/CitationResponse"
+            },
+            "title": "Citations",
+            "type": "array"
+          },
+          "content": {
+            "$ref": "#/components/schemas/RuleContent-Output"
+          },
+          "content_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Content Hash"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "last_verified_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Verified On"
+          },
+          "problems": {
+            "items": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "title": "Problems",
+            "type": "array"
+          },
+          "rejection_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rejection Reason"
+          },
+          "reviewer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewer"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "valid_from": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid From"
+          },
+          "valid_to": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid To"
+          },
+          "version_number": {
+            "title": "Version Number",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "version_number",
+          "status",
+          "change_reason",
+          "change_summary",
+          "valid_from",
+          "valid_to",
+          "created_at",
+          "card_id",
+          "card_name",
+          "content",
+          "content_hash",
+          "rejection_reason",
+          "author",
+          "reviewer",
+          "can_review",
+          "problems",
+          "changes",
+          "citations",
+          "last_verified_on"
+        ],
+        "title": "VersionDetails",
+        "type": "object"
+      },
+      "VersionListItem": {
+        "properties": {
+          "change_reason": {
+            "title": "Change Reason",
+            "type": "string"
+          },
+          "change_summary": {
+            "title": "Change Summary",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "valid_from": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid From"
+          },
+          "valid_to": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid To"
+          },
+          "version_number": {
+            "title": "Version Number",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "version_number",
+          "status",
+          "change_reason",
+          "change_summary",
+          "valid_from",
+          "valid_to",
+          "created_at"
+        ],
+        "title": "VersionListItem",
+        "type": "object"
+      },
+      "VersionSummary": {
+        "properties": {
+          "change_summary": {
+            "title": "Change Summary",
+            "type": "string"
+          },
+          "valid_from": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid From"
+          },
+          "valid_to": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid To"
+          },
+          "version_number": {
+            "title": "Version Number",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version_number",
+          "valid_from",
+          "valid_to",
+          "change_summary"
+        ],
+        "title": "VersionSummary",
+        "type": "object"
       }
     }
   },
@@ -483,6 +4921,102 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/v1/admin/audit-logs": {
+      "get": {
+        "operationId": "admin_audit_logs",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Before"
+            }
+          },
+          {
+            "in": "query",
+            "name": "entity_type",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Entity Type"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Audit Logs",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/audit-logs/integrity": {
+      "get": {
+        "operationId": "admin_audit_integrity",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditIntegrity"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Audit Integrity",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
     "/api/v1/admin/auth/login": {
       "post": {
         "operationId": "admin_auth_login",
@@ -563,6 +5097,1019 @@
         "summary": "Me",
         "tags": [
           "admin auth"
+        ]
+      }
+    },
+    "/api/v1/admin/candidates/{candidate_id}/accept": {
+      "post": {
+        "operationId": "admin_accept_candidate",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "candidate_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Candidate Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcceptCandidateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionDetails"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Accept Candidate",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/candidates/{candidate_id}/reject": {
+      "post": {
+        "operationId": "admin_reject_candidate",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "candidate_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Candidate Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CandidateResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Reject Candidate",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/cards": {
+      "get": {
+        "operationId": "admin_list_cards",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AdminCard"
+                  },
+                  "title": "Response Admin List Cards",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Cards",
+        "tags": [
+          "admin"
+        ]
+      },
+      "post": {
+        "operationId": "admin_create_card",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CardRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminCardDetails"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Card",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/cards/{card_id}": {
+      "get": {
+        "operationId": "admin_read_card",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "card_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Card Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminCardDetails"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read Card",
+        "tags": [
+          "admin"
+        ]
+      },
+      "patch": {
+        "operationId": "admin_update_card",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "card_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Card Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CardUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminCardDetails"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update Card",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/cards/{card_id}/rule-versions": {
+      "post": {
+        "operationId": "admin_create_version",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "card_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Card Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateVersionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionDetails"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Version",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/issuers": {
+      "get": {
+        "operationId": "admin_list_issuers",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AdminIssuer"
+                  },
+                  "title": "Response Admin List Issuers",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Issuers",
+        "tags": [
+          "admin"
+        ]
+      },
+      "post": {
+        "operationId": "admin_create_issuer",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IssuerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminIssuer"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Issuer",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/overview": {
+      "get": {
+        "operationId": "admin_overview",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Overview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Overview",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/rule-versions/{version_id}": {
+      "delete": {
+        "operationId": "admin_delete_draft",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "version_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Version Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Draft",
+        "tags": [
+          "admin"
+        ]
+      },
+      "get": {
+        "operationId": "admin_read_version",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "version_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Version Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionDetails"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read Version",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/rule-versions/{version_id}/approve": {
+      "post": {
+        "operationId": "admin_approve",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "version_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Version Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionDetails"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Approve",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/rule-versions/{version_id}/content": {
+      "put": {
+        "operationId": "admin_save_content",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "version_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Version Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RuleContent-Input"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionDetails"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Save Content",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/rule-versions/{version_id}/publish": {
+      "post": {
+        "operationId": "admin_publish",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "version_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Version Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionDetails"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Publish",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/rule-versions/{version_id}/reject": {
+      "post": {
+        "operationId": "admin_reject",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "version_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Version Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RejectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionDetails"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Reject",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/rule-versions/{version_id}/submit": {
+      "post": {
+        "operationId": "admin_submit",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "version_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Version Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionDetails"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Submit",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/rule-versions/{version_id}/verifications": {
+      "post": {
+        "operationId": "admin_reverify",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "version_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Version Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionDetails"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Reverify",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/sources": {
+      "get": {
+        "operationId": "admin_list_sources",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SourceListItem"
+                  },
+                  "title": "Response Admin List Sources",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Sources",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/sources/pdf": {
+      "post": {
+        "operationId": "admin_add_pdf_source",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_admin_add_pdf_source"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceDetails"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Add Pdf Source",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/sources/text": {
+      "post": {
+        "operationId": "admin_add_text_source",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TextSourceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceDetails"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Add Text Source",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/sources/{document_id}": {
+      "get": {
+        "operationId": "admin_read_source",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "document_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Document Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceDetails"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read Source",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/sources/{document_id}/citations": {
+      "post": {
+        "operationId": "admin_add_citation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "document_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Document Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CitationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CitationResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Add Citation",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/sources/{document_id}/extract": {
+      "post": {
+        "operationId": "admin_extract",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "document_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Document Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceDetails"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Extract",
+        "tags": [
+          "admin"
         ]
       }
     },
@@ -833,6 +6380,328 @@
         ]
       }
     },
+    "/api/v1/cards": {
+      "get": {
+        "operationId": "cards_list_cards",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/UserCardResponse"
+                  },
+                  "title": "Response Cards List Cards",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Cards",
+        "tags": [
+          "cards"
+        ]
+      },
+      "post": {
+        "operationId": "cards_add_card",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddCardRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserCardResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Add Card",
+        "tags": [
+          "cards"
+        ]
+      }
+    },
+    "/api/v1/cards/catalog": {
+      "get": {
+        "operationId": "cards_search_catalog",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "default": "",
+              "maxLength": 80,
+              "title": "Q",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "issuer",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 30,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Issuer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Search Catalog",
+        "tags": [
+          "cards"
+        ]
+      }
+    },
+    "/api/v1/cards/catalog/{slug}": {
+      "get": {
+        "operationId": "cards_catalog_card",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "schema": {
+              "title": "Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardDetails"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Catalog Card",
+        "tags": [
+          "cards"
+        ]
+      }
+    },
+    "/api/v1/cards/{card_id}": {
+      "delete": {
+        "operationId": "cards_remove_card",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "card_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Card Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Remove Card",
+        "tags": [
+          "cards"
+        ]
+      },
+      "patch": {
+        "operationId": "cards_update_card",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "card_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Card Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCardRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserCardResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update Card",
+        "tags": [
+          "cards"
+        ]
+      }
+    },
+    "/api/v1/cards/{card_id}/details": {
+      "get": {
+        "operationId": "cards_card_details",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "card_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Card Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardDetails"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Card Details",
+        "tags": [
+          "cards"
+        ]
+      }
+    },
+    "/api/v1/categories": {
+      "get": {
+        "operationId": "merchants_list_categories",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CategoryResponse"
+                  },
+                  "title": "Response Merchants List Categories",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Categories",
+        "tags": [
+          "merchants"
+        ]
+      }
+    },
     "/api/v1/health": {
       "get": {
         "operationId": "health_health",
@@ -855,6 +6724,54 @@
         "summary": "Health",
         "tags": [
           "health"
+        ]
+      }
+    },
+    "/api/v1/merchants": {
+      "get": {
+        "operationId": "merchants_search_merchants",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "default": "",
+              "maxLength": 80,
+              "title": "Q",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MerchantResponse"
+                  },
+                  "title": "Response Merchants Search Merchants",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Search Merchants",
+        "tags": [
+          "merchants"
         ]
       }
     },
