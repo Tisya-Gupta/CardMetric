@@ -1,5 +1,7 @@
 # Part 4: Database Architecture
 
+> This is the original design. The tables that were built, and the differences, are in [database-schema.md](../database-schema.md).
+
 Covers sections 9 (Database Schema) and 10 (ER Diagrams). Target: PostgreSQL 16 or later (17/18 recommended).
 
 ---

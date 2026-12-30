@@ -1,5 +1,7 @@
 # Part 6: REST API Specification
 
+> This is the original design. The API that was built, with session cookies instead of an outside identity provider, is in [api-specification.md](../api-specification.md).
+
 Covers section 12. Base path `/api/v1`. JSON only. **Money and reward quantities are decimal strings.** Dates are ISO `YYYY-MM-DD` (IST calendar dates). Instants are ISO 8601 UTC. Lists use cursor pagination: `?limit=` (default 20, max 100) and `&cursor=`, returning `{ "items": [...], "next_cursor": "..." | null }`. Errors use RFC 9457 `application/problem+json` (Section 11.7).
 
 ---

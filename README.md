@@ -31,6 +31,12 @@ npm run dev                                  # http://localhost:3000
 
 No mail server is needed: outside production, confirmation links are shown on screen.
 
+Or run everything in Docker and open http://localhost:3000:
+
+```bash
+docker compose --profile full up --build
+```
+
 ### Demo accounts (local only)
 
 | Account | Where | Email | Password |
@@ -63,8 +69,20 @@ Create the test database once: `docker compose exec db createdb -U cardmetric ca
 |---|---|
 | `backend/` | FastAPI modular monolith, calculation engines, migrations, tests |
 | `frontend/` | Next.js web app and admin area |
-| `docs/` | [Architecture](docs/architecture/README.md), [user flows](docs/user-flows.md), [flow diagrams](docs/user-flow-diagrams.md) |
+| `docs/` | See below |
 | `scripts/` | Developer scripts |
+
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [User flows](docs/user-flows.md) and [diagrams](docs/user-flow-diagrams.md) | Every page, action and state |
+| [Calculation engine](docs/calculation-engine.md) | How each number is worked out, with an example |
+| [Database schema](docs/database-schema.md) | Tables, ER diagrams, guards |
+| [API specification](docs/api-specification.md) | Routes, errors, limits |
+| [Security and privacy](docs/security-and-privacy.md) | What is stored, how it is protected, what is missing before launch |
+| [Development roadmap](docs/development-roadmap.md) | Finished phases and next steps |
+| [Architecture](docs/architecture/README.md) | The complete design and the reasons behind it |
 
 ## Status
 

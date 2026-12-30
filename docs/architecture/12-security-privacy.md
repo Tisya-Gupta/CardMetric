@@ -1,5 +1,7 @@
 # Part 12: Security, Privacy and Regulatory Architecture
 
+> This is the target design. What the app does today, and what is missing before a public launch, is in [security-and-privacy.md](../security-and-privacy.md).
+
 Covers section 18. Labels: **[Verified]** means checked against a primary source on or around 1 December 2026 (citations in [appendix-sources.md](appendix-sources.md) §A). **[Legal requirement]** marks what a verified source requires. **[Engineering]** marks our design choice. **[Legal review]** marks questions a qualified Indian lawyer must answer before launch. Nothing here is legal advice.
 
 ---

@@ -744,7 +744,7 @@ Shared behaviour, so it is not repeated below:
 2. **User actions:** Choose a file, open or discard a draft.
 3. **Input fields:** File: required, JPG, PNG, WebP or PDF, up to 5 MB.
 4. **System response:** Checks content, reads text.
-5. **Backend interaction:** `POST /receipts/upload`.
+5. **Backend interaction:** `GET /receipts`, `POST /receipts/upload`.
 6. **Next screen:** Receipt review.
 7. **Alternative states:** Reading switched off: link to manual entry.
 8. **Loading state:** "Reading your receipt".
@@ -758,9 +758,9 @@ Shared behaviour, so it is not repeated below:
 
 1. **What the user sees:** Preview, editable merchant, category, amount, date, description, card used with nothing selected, **Confirm purchase**, **Discard**.
 2. **User actions:** Edit, choose card, confirm, discard.
-3. **Input fields:** Same as Record purchase. Card: required, "Choose the card you used".
+3. **Input fields:** Same as Record purchase. Card: required, "Choose the card you paid with".
 4. **System response:** Creates the purchase and deletes the file.
-5. **Backend interaction:** `GET /receipts/{id}`, `POST /receipts/{id}/confirm`, `DELETE /receipts/{id}`.
+5. **Backend interaction:** `GET /receipts/{id}`, `GET /receipts/{id}/picture`, `POST /receipts/{id}/confirm`, `DELETE /receipts/{id}`.
 6. **Next screen:** Purchase detail.
 7. **Alternative states:** Unreadable: empty fields with an explanation.
 8. **Loading state:** Preview skeleton.
@@ -776,7 +776,7 @@ Shared behaviour, so it is not repeated below:
 2. **User actions:** Edit, download, delete.
 3. **Input fields:** Password: required for deletion and password change.
 4. **System response:** Saves each section separately; deletion removes all personal records at once.
-5. **Backend interaction:** `/users/me` endpoints.
+5. **Backend interaction:** `/users/me` endpoints, `GET /users/me/export` for the download.
 6. **Next screen:** Stays, or Landing after deletion.
 7. **Alternative states:** Optional consents can be withdrawn at any time.
 8. **Loading state:** Section skeletons.

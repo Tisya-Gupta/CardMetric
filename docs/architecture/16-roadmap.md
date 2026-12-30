@@ -1,5 +1,7 @@
 # Part 16: Development Roadmap
 
+> This is the original plan. Progress and next steps are in [development-roadmap.md](../development-roadmap.md).
+
 Covers section 22.
 
 [Assumption] Durations assume **2 engineers** (one backend-leaning, one full-stack), a **part-time rule analyst** from week 1, and **part-time legal counsel**. A solo founder should multiply the durations by roughly 1.6–2×. The order matters more than the dates.
