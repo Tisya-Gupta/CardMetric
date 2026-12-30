@@ -572,6 +572,74 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/advisor/analyze": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Analyse */
+        post: operations["advisor_analyse"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/advisor/recommendations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Inbox */
+        get: operations["advisor_read_inbox"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/advisor/recommendations/{insight_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read */
+        get: operations["advisor_read"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/advisor/recommendations/{insight_id}/feedback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Give Feedback */
+        post: operations["advisor_give_feedback"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/forgot-password": {
         parameters: {
             query?: never;
@@ -875,6 +943,58 @@ export interface paths {
         };
         /** Search Merchants */
         get: operations["merchants_search_merchants"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/portfolio/insights": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Insights */
+        get: operations["portfolio_read_insights"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/portfolio/spend-profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Profile */
+        get: operations["portfolio_read_profile"];
+        /** Save Profile */
+        put: operations["portfolio_save_profile"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/portfolio/spending-analysis": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Spending */
+        get: operations["portfolio_read_spending"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1620,6 +1740,17 @@ export interface components {
              */
             type: "AMOUNT_AT_MOST";
         };
+        /**
+         * AnalysisResponse
+         * @description Either a new insight, or the reason why there is none.
+         */
+        AnalysisResponse: {
+            insight: components["schemas"]["InsightSummary"] | null;
+            /** Message */
+            message?: string | null;
+            /** Needs */
+            needs?: ("CARDS" | "SPENDING") | null;
+        };
         /** AnswersRequest */
         AnswersRequest: {
             /** Answers */
@@ -1682,6 +1813,37 @@ export interface components {
             groups: components["schemas"]["GroupResponse"][];
             /** Total */
             total: number;
+        };
+        /**
+         * Basis
+         * @description What the conclusions rest on. Always shown next to them.
+         */
+        Basis: {
+            /** Declared Amount */
+            declared_amount: string;
+            /**
+             * From Date
+             * Format: date
+             */
+            from_date: string;
+            /** Months */
+            months: number;
+            /** Notice */
+            notice: string;
+            /** Recorded Amount */
+            recorded_amount: string;
+            /** Recorded Purchases */
+            recorded_purchases: number;
+            /**
+             * Sufficiency
+             * @enum {string}
+             */
+            sufficiency: "NONE" | "LOW" | "MEDIUM" | "HIGH";
+            /**
+             * To Date
+             * Format: date
+             */
+            to_date: string;
         };
         /** Body_admin_add_pdf_source */
         Body_admin_add_pdf_source: {
@@ -1823,6 +1985,14 @@ export interface components {
              */
             summary: string;
         };
+        /** CardReturn */
+        CardReturn: {
+            card: components["schemas"]["CardRef"];
+            /** Percent */
+            percent: string;
+            /** Value */
+            value: string;
+        };
         /** CardSummary */
         CardSummary: {
             /** Is Demo */
@@ -1869,6 +2039,16 @@ export interface components {
             /** Summary */
             summary?: string | null;
         };
+        /** CardUsage */
+        CardUsage: {
+            /** Amount */
+            amount: string;
+            card: components["schemas"]["CardRef"];
+            /** Purchases */
+            purchases: number;
+            /** Share */
+            share: string;
+        };
         /** CatalogueItem */
         CatalogueItem: {
             /** Held Card Id */
@@ -1898,6 +2078,24 @@ export interface components {
             /** Items */
             items: components["schemas"]["CatalogueItem"][];
         };
+        /** CategoryComparison */
+        CategoryComparison: {
+            /** After */
+            after: string;
+            /** Amount */
+            amount: string;
+            /** Before */
+            before: string;
+            /** Category */
+            category: string;
+            current_card: components["schemas"]["CardRef"] | null;
+            /** Extra */
+            extra: string;
+            /** Label */
+            label: string;
+            /** Moved */
+            moved: string;
+        };
         /** CategoryIn */
         CategoryIn: {
             /** Categories */
@@ -1912,6 +2110,21 @@ export interface components {
              * @enum {string}
              */
             type: "CATEGORY_IN";
+        };
+        /** CategoryInsight */
+        CategoryInsight: {
+            /** Amount */
+            amount: string;
+            /** Category */
+            category: string;
+            /** Label */
+            label: string;
+            /** On Best Card */
+            on_best_card: number;
+            /** Recorded Purchases */
+            recorded_purchases: number;
+            /** Returns */
+            returns: components["schemas"]["CardReturn"][];
         };
         /** CategoryResponse */
         CategoryResponse: {
@@ -2445,6 +2658,17 @@ export interface components {
                 [key: string]: boolean | null;
             };
         };
+        /** FeeBreakdown */
+        FeeBreakdown: {
+            /** Annual */
+            annual: string;
+            /** Is Waived */
+            is_waived: boolean;
+            /** Joining */
+            joining: string;
+            /** Total */
+            total: string;
+        };
         /** FeeRule */
         "FeeRule-Input": {
             /**
@@ -2503,6 +2727,16 @@ export interface components {
             /** Waiver Annual Spend */
             waiver_annual_spend?: string | null;
         };
+        /** FeedbackRequest */
+        FeedbackRequest: {
+            /** Reason */
+            reason?: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "SAVED" | "DISMISSED";
+        };
         /** GroupResponse */
         GroupResponse: {
             /** Count */
@@ -2519,6 +2753,134 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** InsightList */
+        InsightList: {
+            /** Dismissed */
+            dismissed: number;
+            /** Items */
+            items: components["schemas"]["InsightSummary"][];
+        };
+        /** InsightResponse */
+        InsightResponse: {
+            /** Basis Notice */
+            basis_notice: string;
+            card: components["schemas"]["CardRef"] | null;
+            /** Categories */
+            categories: components["schemas"]["CategoryComparison"][];
+            /** Conditions */
+            conditions: string[];
+            /**
+             * Confidence
+             * @enum {string}
+             */
+            confidence: "LOW" | "MEDIUM" | "HIGH";
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Current Value */
+            current_value: string;
+            /** Dismiss Reason */
+            dismiss_reason: string | null;
+            /** Earned */
+            earned: string | null;
+            /** Elsewhere */
+            elsewhere: string | null;
+            fees: components["schemas"]["FeeBreakdown"] | null;
+            /** Gain */
+            gain: string | null;
+            /** Given Up */
+            given_up: string | null;
+            /** Hidden Until */
+            hidden_until: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Is Held */
+            is_held: boolean;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "ADD_CARD" | "NO_CHANGE";
+            links: components["schemas"]["OfficialLinks"] | null;
+            /** Net After First Year */
+            net_after_first_year: string | null;
+            /** Net Benefit */
+            net_benefit: string | null;
+            /** Other Cards */
+            other_cards: components["schemas"]["TestedCard"][];
+            /** Reason */
+            reason: string;
+            /** Rules Last Verified On */
+            rules_last_verified_on: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "NEW" | "SAVED" | "DISMISSED" | "OUTDATED";
+            /** Text */
+            text: string;
+            /** Threshold */
+            threshold: string;
+            /** Title */
+            title: string;
+            /** Yearly Spend */
+            yearly_spend: string;
+        };
+        /** InsightSummary */
+        InsightSummary: {
+            card: components["schemas"]["CardRef"] | null;
+            /**
+             * Confidence
+             * @enum {string}
+             */
+            confidence: "LOW" | "MEDIUM" | "HIGH";
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "ADD_CARD" | "NO_CHANGE";
+            /** Net Benefit */
+            net_benefit: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "NEW" | "SAVED" | "DISMISSED" | "OUTDATED";
+            /** Text */
+            text: string;
+            /** Title */
+            title: string;
+        };
+        /** InsightsResponse */
+        InsightsResponse: {
+            basis: components["schemas"]["Basis"];
+            /** Cards Held */
+            cards_held: number;
+            /** Cards Without Rules */
+            cards_without_rules: components["schemas"]["CardRef"][];
+            /** Categories */
+            categories: components["schemas"]["CategoryInsight"][];
+            missed: components["schemas"]["Missed"] | null;
+            /** Overlaps */
+            overlaps: components["schemas"]["Overlap"][];
+            /** Usage */
+            usage: components["schemas"]["CardUsage"][];
         };
         /** IssuerIn */
         IssuerIn: {
@@ -2649,6 +3011,46 @@ export interface components {
             /** Message */
             message: string;
         };
+        /** Missed */
+        Missed: {
+            /** Compared */
+            compared: number;
+            /** Count */
+            count: number;
+            /** Items */
+            items: components["schemas"]["MissedOpportunity"][];
+            /** Not Compared */
+            not_compared: number;
+            /** Total */
+            total: string;
+        };
+        /** MissedOpportunity */
+        MissedOpportunity: {
+            /** Amount */
+            amount: string;
+            better_card: components["schemas"]["CardRef"];
+            /** Better Value */
+            better_value: string;
+            card: components["schemas"]["CardRef"];
+            /** Extra */
+            extra: string;
+            /** Merchant Name */
+            merchant_name: string;
+            /** Product */
+            product: string | null;
+            /**
+             * Transaction Date
+             * Format: date
+             */
+            transaction_date: string;
+            /**
+             * Transaction Id
+             * Format: uuid
+             */
+            transaction_id: string;
+            /** Value */
+            value: string;
+        };
         /** NetworkIn */
         NetworkIn: {
             /**
@@ -2749,6 +3151,13 @@ export interface components {
              */
             value_type: "FLAT" | "PERCENT";
         };
+        /** OfficialLinks */
+        OfficialLinks: {
+            /** Product Url */
+            product_url: string;
+            /** Terms Url */
+            terms_url: string | null;
+        };
         /** OptionResponse */
         OptionResponse: {
             /** Amount After Discount */
@@ -2809,6 +3218,13 @@ export interface components {
              * Format: uuid
              */
             user_card_id: string;
+        };
+        /** Overlap */
+        Overlap: {
+            /** Cards */
+            cards: components["schemas"]["CardRef"][];
+            /** Categories */
+            categories: string[];
         };
         /** Overview */
         Overview: {
@@ -2916,6 +3332,19 @@ export interface components {
             message: string;
             /** Where */
             where: string;
+        };
+        /** ProfileCategory */
+        ProfileCategory: {
+            /** Category */
+            category: string;
+            /** Group */
+            group: string;
+            /** Group Label */
+            group_label: string;
+            /** Label */
+            label: string;
+            /** Monthly Amount */
+            monthly_amount: string | null;
         };
         /** PublishRequest */
         PublishRequest: {
@@ -3631,6 +4060,48 @@ export interface components {
             /** Url */
             url: string;
         };
+        /** SpendGroup */
+        SpendGroup: {
+            /** Amount */
+            amount: string;
+            /** Declared Amount */
+            declared_amount: string;
+            /** Group */
+            group: string;
+            /** Label */
+            label: string;
+            /** Recorded Amount */
+            recorded_amount: string;
+            /** Recorded Purchases */
+            recorded_purchases: number;
+            /** Share */
+            share: string;
+        };
+        /**
+         * SpendProfileRequest
+         * @description Replaces the whole profile. A category that is left out, or 0, counts as not entered.
+         */
+        SpendProfileRequest: {
+            /** Amounts */
+            amounts: {
+                [key: string]: number | string;
+            };
+        };
+        /** SpendProfileResponse */
+        SpendProfileResponse: {
+            /** Categories */
+            categories: components["schemas"]["ProfileCategory"][];
+            /** Total */
+            total: string;
+        };
+        /** SpendingAnalysisResponse */
+        SpendingAnalysisResponse: {
+            basis: components["schemas"]["Basis"];
+            /** Groups */
+            groups: components["schemas"]["SpendGroup"][];
+            /** Total */
+            total: string;
+        };
         /** StepResponse */
         StepResponse: {
             /** Amount */
@@ -3763,6 +4234,16 @@ export interface components {
              * @enum {string}
              */
             txn_type: "PURCHASE" | "WALLET_LOAD" | "RENT" | "FUEL" | "GIFT_CARD";
+        };
+        /** TestedCard */
+        TestedCard: {
+            card: components["schemas"]["CardRef"];
+            /** Fees */
+            fees: string;
+            /** Gain */
+            gain: string;
+            /** Net */
+            net: string;
         };
         /** TextSourceRequest */
         TextSourceRequest: {
@@ -5443,6 +5924,123 @@ export interface operations {
             };
         };
     };
+    advisor_analyse: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnalysisResponse"];
+                };
+            };
+        };
+    };
+    advisor_read_inbox: {
+        parameters: {
+            query?: {
+                dismissed?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InsightList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    advisor_read: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                insight_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InsightResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    advisor_give_feedback: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                insight_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeedbackRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InsightResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     auth_forgot_password: {
         parameters: {
             query?: never;
@@ -6014,6 +6612,121 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MerchantResponse"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    portfolio_read_insights: {
+        parameters: {
+            query?: {
+                months?: 3 | 6 | 12;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InsightsResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    portfolio_read_profile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpendProfileResponse"];
+                };
+            };
+        };
+    };
+    portfolio_save_profile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SpendProfileRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpendProfileResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    portfolio_read_spending: {
+        parameters: {
+            query?: {
+                months?: 3 | 6 | 12;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpendingAnalysisResponse"];
                 };
             };
             /** @description Validation Error */

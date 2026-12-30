@@ -893,6 +893,52 @@
         "title": "AmountAtMost",
         "type": "object"
       },
+      "AnalysisResponse": {
+        "description": "Either a new insight, or the reason why there is none.",
+        "properties": {
+          "insight": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/InsightSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "needs": {
+            "anyOf": [
+              {
+                "enum": [
+                  "CARDS",
+                  "SPENDING"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Needs"
+          }
+        },
+        "required": [
+          "insight"
+        ],
+        "title": "AnalysisResponse",
+        "type": "object"
+      },
       "AnswersRequest": {
         "additionalProperties": false,
         "properties": {
@@ -1093,6 +1139,63 @@
           "groups"
         ],
         "title": "AuditResponse",
+        "type": "object"
+      },
+      "Basis": {
+        "description": "What the conclusions rest on. Always shown next to them.",
+        "properties": {
+          "declared_amount": {
+            "title": "Declared Amount",
+            "type": "string"
+          },
+          "from_date": {
+            "format": "date",
+            "title": "From Date",
+            "type": "string"
+          },
+          "months": {
+            "title": "Months",
+            "type": "integer"
+          },
+          "notice": {
+            "title": "Notice",
+            "type": "string"
+          },
+          "recorded_amount": {
+            "title": "Recorded Amount",
+            "type": "string"
+          },
+          "recorded_purchases": {
+            "title": "Recorded Purchases",
+            "type": "integer"
+          },
+          "sufficiency": {
+            "enum": [
+              "NONE",
+              "LOW",
+              "MEDIUM",
+              "HIGH"
+            ],
+            "title": "Sufficiency",
+            "type": "string"
+          },
+          "to_date": {
+            "format": "date",
+            "title": "To Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from_date",
+          "to_date",
+          "months",
+          "recorded_purchases",
+          "recorded_amount",
+          "declared_amount",
+          "sufficiency",
+          "notice"
+        ],
+        "title": "Basis",
         "type": "object"
       },
       "Body_admin_add_pdf_source": {
@@ -1460,6 +1563,28 @@
         "title": "CardRequest",
         "type": "object"
       },
+      "CardReturn": {
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/CardRef"
+          },
+          "percent": {
+            "title": "Percent",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "card",
+          "value",
+          "percent"
+        ],
+        "title": "CardReturn",
+        "type": "object"
+      },
       "CardSummary": {
         "properties": {
           "is_demo": {
@@ -1631,6 +1756,33 @@
         "title": "CardUpdateRequest",
         "type": "object"
       },
+      "CardUsage": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "string"
+          },
+          "card": {
+            "$ref": "#/components/schemas/CardRef"
+          },
+          "purchases": {
+            "title": "Purchases",
+            "type": "integer"
+          },
+          "share": {
+            "title": "Share",
+            "type": "string"
+          }
+        },
+        "required": [
+          "card",
+          "purchases",
+          "amount",
+          "share"
+        ],
+        "title": "CardUsage",
+        "type": "object"
+      },
       "CatalogueItem": {
         "properties": {
           "held_card_id": {
@@ -1720,6 +1872,60 @@
         "title": "CatalogueResponse",
         "type": "object"
       },
+      "CategoryComparison": {
+        "properties": {
+          "after": {
+            "title": "After",
+            "type": "string"
+          },
+          "amount": {
+            "title": "Amount",
+            "type": "string"
+          },
+          "before": {
+            "title": "Before",
+            "type": "string"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "current_card": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CardRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "extra": {
+            "title": "Extra",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "moved": {
+            "title": "Moved",
+            "type": "string"
+          }
+        },
+        "required": [
+          "category",
+          "label",
+          "amount",
+          "moved",
+          "current_card",
+          "before",
+          "after",
+          "extra"
+        ],
+        "title": "CategoryComparison",
+        "type": "object"
+      },
       "CategoryIn": {
         "additionalProperties": false,
         "properties": {
@@ -1748,6 +1954,47 @@
           "categories"
         ],
         "title": "CategoryIn",
+        "type": "object"
+      },
+      "CategoryInsight": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "string"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "on_best_card": {
+            "title": "On Best Card",
+            "type": "integer"
+          },
+          "recorded_purchases": {
+            "title": "Recorded Purchases",
+            "type": "integer"
+          },
+          "returns": {
+            "items": {
+              "$ref": "#/components/schemas/CardReturn"
+            },
+            "title": "Returns",
+            "type": "array"
+          }
+        },
+        "required": [
+          "category",
+          "label",
+          "amount",
+          "recorded_purchases",
+          "on_best_card",
+          "returns"
+        ],
+        "title": "CategoryInsight",
         "type": "object"
       },
       "CategoryResponse": {
@@ -3430,6 +3677,34 @@
         "title": "FactsRequest",
         "type": "object"
       },
+      "FeeBreakdown": {
+        "properties": {
+          "annual": {
+            "title": "Annual",
+            "type": "string"
+          },
+          "is_waived": {
+            "title": "Is Waived",
+            "type": "boolean"
+          },
+          "joining": {
+            "title": "Joining",
+            "type": "string"
+          },
+          "total": {
+            "title": "Total",
+            "type": "string"
+          }
+        },
+        "required": [
+          "annual",
+          "joining",
+          "is_waived",
+          "total"
+        ],
+        "title": "FeeBreakdown",
+        "type": "object"
+      },
       "FeeRule-Input": {
         "additionalProperties": false,
         "properties": {
@@ -3716,6 +3991,37 @@
         "title": "FeeRule",
         "type": "object"
       },
+      "FeedbackRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "status": {
+            "enum": [
+              "SAVED",
+              "DISMISSED"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "FeedbackRequest",
+        "type": "object"
+      },
       "GroupResponse": {
         "properties": {
           "count": {
@@ -3761,6 +4067,427 @@
           }
         },
         "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "InsightList": {
+        "properties": {
+          "dismissed": {
+            "title": "Dismissed",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/InsightSummary"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items",
+          "dismissed"
+        ],
+        "title": "InsightList",
+        "type": "object"
+      },
+      "InsightResponse": {
+        "properties": {
+          "basis_notice": {
+            "title": "Basis Notice",
+            "type": "string"
+          },
+          "card": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CardRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/CategoryComparison"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "conditions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Conditions",
+            "type": "array"
+          },
+          "confidence": {
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH"
+            ],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "current_value": {
+            "title": "Current Value",
+            "type": "string"
+          },
+          "dismiss_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dismiss Reason"
+          },
+          "earned": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Earned"
+          },
+          "elsewhere": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Elsewhere"
+          },
+          "fees": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FeeBreakdown"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "gain": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gain"
+          },
+          "given_up": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Given Up"
+          },
+          "hidden_until": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hidden Until"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_held": {
+            "title": "Is Held",
+            "type": "boolean"
+          },
+          "kind": {
+            "enum": [
+              "ADD_CARD",
+              "NO_CHANGE"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "links": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OfficialLinks"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "net_after_first_year": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Net After First Year"
+          },
+          "net_benefit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Net Benefit"
+          },
+          "other_cards": {
+            "items": {
+              "$ref": "#/components/schemas/TestedCard"
+            },
+            "title": "Other Cards",
+            "type": "array"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "rules_last_verified_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rules Last Verified On"
+          },
+          "status": {
+            "enum": [
+              "NEW",
+              "SAVED",
+              "DISMISSED",
+              "OUTDATED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "threshold": {
+            "title": "Threshold",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "yearly_spend": {
+            "title": "Yearly Spend",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "status",
+          "title",
+          "text",
+          "card",
+          "net_benefit",
+          "confidence",
+          "created_at",
+          "reason",
+          "basis_notice",
+          "yearly_spend",
+          "current_value",
+          "threshold",
+          "earned",
+          "given_up",
+          "elsewhere",
+          "gain",
+          "fees",
+          "net_after_first_year",
+          "categories",
+          "conditions",
+          "other_cards",
+          "links",
+          "rules_last_verified_on",
+          "is_held",
+          "dismiss_reason",
+          "hidden_until"
+        ],
+        "title": "InsightResponse",
+        "type": "object"
+      },
+      "InsightSummary": {
+        "properties": {
+          "card": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CardRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "confidence": {
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH"
+            ],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "ADD_CARD",
+              "NO_CHANGE"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "net_benefit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Net Benefit"
+          },
+          "status": {
+            "enum": [
+              "NEW",
+              "SAVED",
+              "DISMISSED",
+              "OUTDATED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "status",
+          "title",
+          "text",
+          "card",
+          "net_benefit",
+          "confidence",
+          "created_at"
+        ],
+        "title": "InsightSummary",
+        "type": "object"
+      },
+      "InsightsResponse": {
+        "properties": {
+          "basis": {
+            "$ref": "#/components/schemas/Basis"
+          },
+          "cards_held": {
+            "title": "Cards Held",
+            "type": "integer"
+          },
+          "cards_without_rules": {
+            "items": {
+              "$ref": "#/components/schemas/CardRef"
+            },
+            "title": "Cards Without Rules",
+            "type": "array"
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/CategoryInsight"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "missed": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Missed"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "overlaps": {
+            "items": {
+              "$ref": "#/components/schemas/Overlap"
+            },
+            "title": "Overlaps",
+            "type": "array"
+          },
+          "usage": {
+            "items": {
+              "$ref": "#/components/schemas/CardUsage"
+            },
+            "title": "Usage",
+            "type": "array"
+          }
+        },
+        "required": [
+          "basis",
+          "cards_held",
+          "cards_without_rules",
+          "categories",
+          "usage",
+          "overlaps",
+          "missed"
+        ],
+        "title": "InsightsResponse",
         "type": "object"
       },
       "IssuerIn": {
@@ -4056,6 +4783,107 @@
         "title": "Message",
         "type": "object"
       },
+      "Missed": {
+        "properties": {
+          "compared": {
+            "title": "Compared",
+            "type": "integer"
+          },
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MissedOpportunity"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "not_compared": {
+            "title": "Not Compared",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "string"
+          }
+        },
+        "required": [
+          "total",
+          "count",
+          "compared",
+          "not_compared",
+          "items"
+        ],
+        "title": "Missed",
+        "type": "object"
+      },
+      "MissedOpportunity": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "string"
+          },
+          "better_card": {
+            "$ref": "#/components/schemas/CardRef"
+          },
+          "better_value": {
+            "title": "Better Value",
+            "type": "string"
+          },
+          "card": {
+            "$ref": "#/components/schemas/CardRef"
+          },
+          "extra": {
+            "title": "Extra",
+            "type": "string"
+          },
+          "merchant_name": {
+            "title": "Merchant Name",
+            "type": "string"
+          },
+          "product": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product"
+          },
+          "transaction_date": {
+            "format": "date",
+            "title": "Transaction Date",
+            "type": "string"
+          },
+          "transaction_id": {
+            "format": "uuid",
+            "title": "Transaction Id",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "transaction_id",
+          "merchant_name",
+          "product",
+          "transaction_date",
+          "amount",
+          "card",
+          "value",
+          "better_card",
+          "better_value",
+          "extra"
+        ],
+        "title": "MissedOpportunity",
+        "type": "object"
+      },
       "NetworkIn": {
         "additionalProperties": false,
         "properties": {
@@ -4344,6 +5172,31 @@
         "title": "OfferRequest",
         "type": "object"
       },
+      "OfficialLinks": {
+        "properties": {
+          "product_url": {
+            "title": "Product Url",
+            "type": "string"
+          },
+          "terms_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Terms Url"
+          }
+        },
+        "required": [
+          "product_url",
+          "terms_url"
+        ],
+        "title": "OfficialLinks",
+        "type": "object"
+      },
       "OptionResponse": {
         "properties": {
           "amount_after_discount": {
@@ -4503,6 +5356,30 @@
           "rejected_offers"
         ],
         "title": "OptionResponse",
+        "type": "object"
+      },
+      "Overlap": {
+        "properties": {
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/CardRef"
+            },
+            "title": "Cards",
+            "type": "array"
+          },
+          "categories": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Categories",
+            "type": "array"
+          }
+        },
+        "required": [
+          "cards",
+          "categories"
+        ],
+        "title": "Overlap",
         "type": "object"
       },
       "Overview": {
@@ -4772,6 +5649,46 @@
           "message"
         ],
         "title": "Problem",
+        "type": "object"
+      },
+      "ProfileCategory": {
+        "properties": {
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "group": {
+            "title": "Group",
+            "type": "string"
+          },
+          "group_label": {
+            "title": "Group Label",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "monthly_amount": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Monthly Amount"
+          }
+        },
+        "required": [
+          "category",
+          "label",
+          "group",
+          "group_label",
+          "monthly_amount"
+        ],
+        "title": "ProfileCategory",
         "type": "object"
       },
       "PublishRequest": {
@@ -6697,6 +7614,123 @@
         "title": "SourceListItem",
         "type": "object"
       },
+      "SpendGroup": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "string"
+          },
+          "declared_amount": {
+            "title": "Declared Amount",
+            "type": "string"
+          },
+          "group": {
+            "title": "Group",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "recorded_amount": {
+            "title": "Recorded Amount",
+            "type": "string"
+          },
+          "recorded_purchases": {
+            "title": "Recorded Purchases",
+            "type": "integer"
+          },
+          "share": {
+            "title": "Share",
+            "type": "string"
+          }
+        },
+        "required": [
+          "group",
+          "label",
+          "recorded_amount",
+          "declared_amount",
+          "amount",
+          "share",
+          "recorded_purchases"
+        ],
+        "title": "SpendGroup",
+        "type": "object"
+      },
+      "SpendProfileRequest": {
+        "additionalProperties": false,
+        "description": "Replaces the whole profile. A category that is left out, or 0, counts as not entered.",
+        "properties": {
+          "amounts": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "maximum": 10000000.0,
+                  "minimum": 0.0,
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "maxProperties": 60,
+            "title": "Amounts",
+            "type": "object"
+          }
+        },
+        "required": [
+          "amounts"
+        ],
+        "title": "SpendProfileRequest",
+        "type": "object"
+      },
+      "SpendProfileResponse": {
+        "properties": {
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/ProfileCategory"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "string"
+          }
+        },
+        "required": [
+          "categories",
+          "total"
+        ],
+        "title": "SpendProfileResponse",
+        "type": "object"
+      },
+      "SpendingAnalysisResponse": {
+        "properties": {
+          "basis": {
+            "$ref": "#/components/schemas/Basis"
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/SpendGroup"
+            },
+            "title": "Groups",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "string"
+          }
+        },
+        "required": [
+          "basis",
+          "total",
+          "groups"
+        ],
+        "title": "SpendingAnalysisResponse",
+        "type": "object"
+      },
       "StepResponse": {
         "properties": {
           "amount": {
@@ -7030,6 +8064,33 @@
           "amount"
         ],
         "title": "TestCase",
+        "type": "object"
+      },
+      "TestedCard": {
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/CardRef"
+          },
+          "fees": {
+            "title": "Fees",
+            "type": "string"
+          },
+          "gain": {
+            "title": "Gain",
+            "type": "string"
+          },
+          "net": {
+            "title": "Net",
+            "type": "string"
+          }
+        },
+        "required": [
+          "card",
+          "gain",
+          "fees",
+          "net"
+        ],
+        "title": "TestedCard",
         "type": "object"
       },
       "TextSourceRequest": {
@@ -10207,6 +11268,166 @@
         ]
       }
     },
+    "/api/v1/advisor/analyze": {
+      "post": {
+        "operationId": "advisor_analyse",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Analyse",
+        "tags": [
+          "advisor"
+        ]
+      }
+    },
+    "/api/v1/advisor/recommendations": {
+      "get": {
+        "operationId": "advisor_read_inbox",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "dismissed",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Dismissed",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InsightList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read Inbox",
+        "tags": [
+          "advisor"
+        ]
+      }
+    },
+    "/api/v1/advisor/recommendations/{insight_id}": {
+      "get": {
+        "operationId": "advisor_read",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "insight_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Insight Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InsightResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read",
+        "tags": [
+          "advisor"
+        ]
+      }
+    },
+    "/api/v1/advisor/recommendations/{insight_id}/feedback": {
+      "post": {
+        "operationId": "advisor_give_feedback",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "insight_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Insight Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeedbackRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InsightResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Give Feedback",
+        "tags": [
+          "advisor"
+        ]
+      }
+    },
     "/api/v1/auth/forgot-password": {
       "post": {
         "operationId": "auth_forgot_password",
@@ -10978,6 +12199,162 @@
         "summary": "Search Merchants",
         "tags": [
           "merchants"
+        ]
+      }
+    },
+    "/api/v1/portfolio/insights": {
+      "get": {
+        "operationId": "portfolio_read_insights",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "months",
+            "required": false,
+            "schema": {
+              "default": 6,
+              "enum": [
+                3,
+                6,
+                12
+              ],
+              "title": "Months",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InsightsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read Insights",
+        "tags": [
+          "portfolio"
+        ]
+      }
+    },
+    "/api/v1/portfolio/spend-profile": {
+      "get": {
+        "operationId": "portfolio_read_profile",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpendProfileResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Read Profile",
+        "tags": [
+          "portfolio"
+        ]
+      },
+      "put": {
+        "operationId": "portfolio_save_profile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpendProfileRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpendProfileResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Save Profile",
+        "tags": [
+          "portfolio"
+        ]
+      }
+    },
+    "/api/v1/portfolio/spending-analysis": {
+      "get": {
+        "operationId": "portfolio_read_spending",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "months",
+            "required": false,
+            "schema": {
+              "default": 6,
+              "enum": [
+                3,
+                6,
+                12
+              ],
+              "title": "Months",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpendingAnalysisResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read Spending",
+        "tags": [
+          "portfolio"
         ]
       }
     },

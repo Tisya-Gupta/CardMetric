@@ -296,6 +296,17 @@ Details in [13-frontend.md](13-frontend.md).
 | Data stored | `advisor_runs`, `card_recommendations` |
 | Failure cases | Candidate's rules stale → excluded. Official apply URL missing → recommendation still shown with T&C link only, flagged for the analyst |
 
+**What the first version contains (7.12 and 7.13).** Code: `backend/app/engines/portfolio/`, `backend/app/services/{spending,insights,advisor}.py`.
+
+- Declared monthly spending only fills what was not recorded for that category and month. It counts as one purchase per month at no particular shop. Nothing is extrapolated from recorded purchases.
+- Spending is replayed in calendar order with the same calculation as a comparison. Limits start again each period. A statement cycle is treated as the calendar month. Shop offers are left out.
+- Insights are computed on demand, so there is no `portfolio_snapshots` table. The advisor stores each outcome with its figures in `card_recommendations`, without a separate `advisor_runs` table.
+- Data basis: no conclusion below five recorded purchases without declared spending. Declared spending or 20 recorded purchases give medium confidence, both together high.
+- A joining fee counts in full in the first year. The value of later years is shown beside it.
+- A held card without verified terms blocks a suggestion, because the present cards would be underestimated. It does not block the answer "you already have sufficient cards", which can only become more certain.
+- An unchanged analysis can be repeated after seven days. A new analysis marks the previous insight as outdated.
+- Not built: the gap to the best card of the whole catalogue per category, and scheduled analyses.
+
 ### 7.14 AI and document processing layer
 
 | Aspect | Design |

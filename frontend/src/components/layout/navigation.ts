@@ -1,8 +1,10 @@
 import {
   BadgeCheck,
+  ChartNoAxesColumn,
   Coins,
   CreditCard,
   LayoutDashboard,
+  Lightbulb,
   Scale,
   Settings,
   ShoppingBag,
@@ -17,6 +19,8 @@ export const primaryNav: NavItem[] = [
   { href: "/purchases", label: "Purchases", icon: ShoppingBag },
   { href: "/reward-verification", label: "Verification", short: "Verify", icon: BadgeCheck },
   { href: "/reward-valuation", label: "Point value", icon: Coins },
+  { href: "/portfolio-insights", label: "Insights", icon: ChartNoAxesColumn },
+  { href: "/card-advisor", label: "Advisor", icon: Lightbulb },
   { href: "/cards", label: "My Cards", icon: CreditCard },
 ];
 

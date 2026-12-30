@@ -1,5 +1,9 @@
 """Importing this package registers every table with the metadata used by migrations."""
 
+from app.models.advice import (
+    CardRecommendation,
+    SpendProfile,
+)
 from app.models.base import Base
 from app.models.identity import (
     AccountToken,
@@ -64,6 +68,7 @@ __all__ = [
     "CardFeeRow",
     "CardIssuer",
     "CardProduct",
+    "CardRecommendation",
     "CardRuleVersion",
     "ExtractionCandidate",
     "Merchant",
@@ -86,6 +91,7 @@ __all__ = [
     "SourceCitation",
     "SourceDocument",
     "SpendCategory",
+    "SpendProfile",
     "TaxRate",
     "Transaction",
     "TransactionAdjustment",

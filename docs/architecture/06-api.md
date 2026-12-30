@@ -77,9 +77,13 @@ Sign-up, sign-in, OTP and Google sign-in are handled by the identity provider's 
 | Statements | POST / GET | `/statement-rewards` | Statement-level reward totals |
 | | GET | `/statement-rewards/{id}/reconciliation` | Group reconciliation |
 | Verification | GET | `/verification/queue` | Awaiting, overdue, needs-input items |
-| Portfolio | GET | `/portfolio/insights?months=6` | Latest snapshot (computes on demand if stale) |
-| Advisor | GET | `/advisor/recommendations` | Inbox |
-| | POST | `/advisor/recommendations/{id}/feedback` | `SEEN` / `DISMISSED` / `ACTED` + reason |
+| Portfolio | GET | `/portfolio/insights?months=6` | Coverage, usage, overlaps, missed opportunities. Always computed on demand |
+| | GET | `/portfolio/spending-analysis?months=6` | Spending per group |
+| | GET / PUT | `/portfolio/spend-profile` | Usual monthly spending per category |
+| Advisor | GET | `/advisor/recommendations?dismissed=false` | Inbox |
+| | POST | `/advisor/analyze` | Runs an analysis, or explains why there is no new insight |
+| | GET | `/advisor/recommendations/{id}` | One insight with its full calculation |
+| | POST | `/advisor/recommendations/{id}/feedback` | `SAVED` / `DISMISSED` + reason |
 
 ### 12.5 Administrator endpoints (`/api/v1/admin/...`)
 

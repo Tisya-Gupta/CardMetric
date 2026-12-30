@@ -264,7 +264,7 @@ Below five recorded purchases and with no declared spending, the page shows "Not
 1. User opens **Advisor**. The inbox shows past insights, newest first.
 2. **Refresh analysis** runs a new one, at most once a week unless the spending data changed.
 3. For each verified card not held: yearly rewards with the card added − yearly rewards now − annual fee with GST.
-4. Only a net gain of at least ₹1,500 a year produces a suggestion, and only one at a time.
+4. Only a net gain of at least ₹1,500 a year, or 0.5% of yearly spending if that is more, produces a suggestion, and only one at a time.
 5. Otherwise the insight reads: "You already have sufficient cards. Another credit card may not provide meaningful additional benefits."
 6. Detail shows the reason, category by category comparison, fee, conditions, data basis and official links.
 7. **Save**, **Dismiss** (hidden for 90 days) or **Open official page**.
@@ -696,7 +696,7 @@ Shared behaviour, so it is not repeated below:
 2. **User actions:** Change period, edit monthly spending, open a purchase.
 3. **Input fields:** Monthly spend per category: optional, ₹0 to ₹1,00,00,000.
 4. **System response:** Recalculates.
-5. **Backend interaction:** `GET /portfolio/insights`, `PUT /portfolio/spend-profile`.
+5. **Backend interaction:** `GET /portfolio/insights`, `GET /portfolio/spending-analysis`, `GET`/`PUT /portfolio/spend-profile`.
 6. **Next screen:** Purchase detail, Advisor.
 7. **Alternative states:** Few records: conclusions marked low confidence.
 8. **Loading state:** Panel skeletons.

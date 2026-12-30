@@ -133,25 +133,25 @@ The form state lives in **URL search params**, so the back button and sharing wo
 └──────────────────────────────────────────────┘
 ```
 
-#### 7. Portfolio Insights (`/insights`)
+#### 7. Portfolio Insights (`/portfolio-insights`)
 
 | Aspect | Detail |
 |---|---|
 | Purpose | How well the user's cards cover how they spend |
 | Components | `DataSufficiencyNotice`, `SpendProfileEditor` (declared monthly spend per category), `CategoryCoverageTable` (spend, best card held, return %, gap ₹/yr), `OverlapList`, `CardUsageShare` |
 | Actions | Edit the spend profile. Open a category to see the comparison |
-| APIs | `GET /portfolio/insights`, `GET/PUT /me/spend-profile` |
-| Data | Section 12.6 portfolio example. Charts are restrained: one bar chart of category gaps at most |
+| APIs | `GET /portfolio/insights`, `GET /portfolio/spending-analysis`, `GET/PUT /portfolio/spend-profile` |
+| Data | Section 12.6 portfolio example. Charts are restrained: one bar per spending group |
 
-#### 8. Card Advisor Inbox (`/advisor`)
+#### 8. Card Advisor Inbox (`/card-advisor`)
 
 | Aspect | Detail |
 |---|---|
 | Purpose | Rare, honest suggestions, including "no change" |
 | Components | `RecommendationCard` (net benefit breakdown: new rewards − lost rewards − fees), `ConfidenceBadge`, `OfficialLinks` (apply page + T&C, clearly labelled as official bank pages), `DismissButton` with reason |
-| Actions | Read, dismiss or mark as acted on |
+| Actions | Refresh, read, save or dismiss |
 | APIs | `GET /advisor/recommendations`, `POST /advisor/recommendations/{id}/feedback` |
-| Data | Net benefit, assumptions, data basis. Statement: "We don't earn commissions from these recommendations" (only while true) |
+| Data | Net benefit, assumptions, data basis. Statement: "Banks cannot pay to appear here" (only while true) |
 
 #### 9. Settings and Privacy (`/settings`)
 

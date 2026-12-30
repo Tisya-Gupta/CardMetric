@@ -15,7 +15,14 @@ export default defineConfig({
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
   use: { baseURL: webUrl, trace: "retain-on-failure", screenshot: "only-on-failure" },
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"] } },
+    { name: "desktop", use: { ...devices["Desktop Chrome"] }, testIgnore: "admin.spec.ts" },
     { name: "mobile", use: { ...devices["Pixel 7"] }, grep: /@mobile/ },
+    // Publishing changes card rules for everybody, so these run when nobody else is calculating.
+    {
+      name: "admin",
+      use: { ...devices["Desktop Chrome"] },
+      testMatch: "admin.spec.ts",
+      dependencies: ["desktop", "mobile"],
+    },
   ],
 });

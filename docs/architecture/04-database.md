@@ -62,11 +62,11 @@ CREATE DOMAIN fraction   AS NUMERIC(7,6);    -- 0.000000 .. 9.999999, e.g. GST 0
 | D. Merchants and offers | `spend_categories`, `mcc_codes`, `merchants`, `merchant_aliases`, `merchant_channels`, `merchant_mcc_evidence`, `merchant_offers`, `offer_conditions`, `offer_compatibility` |
 | E. Optimization | `purchase_scenarios`, `purchase_results`, `calculation_traces` |
 | F. Verification | `user_cards`, `user_transactions`, `transaction_adjustments`, `reward_predictions`, `actual_rewards`, `statement_reward_summaries`, `reward_reconciliations` |
-| G. Personalisation | `spend_profiles`, `portfolio_snapshots`, `advisor_runs`, `card_recommendations` |
+| G. Personalisation | `spend_profiles`, `card_recommendations` |
 | H. Admin, AI, audit | `admin_users`, `extraction_jobs`, `extraction_candidates`, `audit_logs` |
 | I. Jobs | Managed by the queue library (for example Procrastinate's own tables). Not hand-designed |
 
-Changes from the brief's list: `card_recommendations` is split from `advisor_runs` (a run can produce "no change"). `reward_caps`, rule merchant/MCC sets, `card_fee_rules`, `rule_unmodelled_terms`, `rule_version_verifications`, `statement_reward_summaries`, `transaction_adjustments` and `merchant_mcc_evidence` are added because the engine needs them to be correct.
+Changes from the brief's list: `reward_caps`, rule merchant/MCC sets, `card_fee_rules`, `rule_unmodelled_terms`, `rule_version_verifications`, `statement_reward_summaries`, `transaction_adjustments` and `merchant_mcc_evidence` are added because the engine needs them to be correct.
 
 ---
 
@@ -585,10 +585,9 @@ Index `(transaction_id, created_at DESC)`, `(user_id, status)`.
 
 ### 9.10 G. Personalisation
 
-- `spend_profiles`: PK `(user_id, category_id)`, `monthly_amount inr`, `updated_at`.
-- `portfolio_snapshots`: `id`, `user_id`, `period_start`, `period_end`, `data_sufficiency` ('LOW','MEDIUM','HIGH'), `metrics JSONB`, `engine_version`, `generated_at`.
-- `advisor_runs`: `id`, `user_id`, `run_at`, `spend_basis JSONB`, `outcome` ('NO_CHANGE','RECOMMENDED','INSUFFICIENT_DATA'), `engine_version`.
-- `card_recommendations`: `id`, `user_id`, `advisor_run_id`, `rec_type` ('ADD_CARD','NO_CHANGE'), `candidate_card_product_id NULL`, `incremental_rewards inr`, `rewards_lost inr`, `annual_fee_net inr`, `net_benefit inr`, `confidence`, `breakdown JSONB`, `official_apply_url`, `official_terms_url`, `status` ('NEW','SEEN','DISMISSED','ACTED'), `cooldown_until DATE`, `created_at`. Partial UNIQUE `(user_id) WHERE rec_type='ADD_CARD' AND status IN ('NEW','SEEN')`. This enforces at most one active add-card recommendation.
+- `spend_profiles`: PK `(user_id, category)`, `monthly_amount inr`, `updated_at`.
+- `card_recommendations`: `id`, `user_id`, `rec_type` ('ADD_CARD','NO_CHANGE'), `card_product_id NULL` (the suggested card, or the closest one), `rule_version_id NULL`, `confidence`, `yearly_spend`, `current_value`, `threshold`, `net_benefit`, `breakdown JSONB`, `basis_hash`, `engine_version`, `status` ('NEW','SAVED','DISMISSED','OUTDATED'), `dismiss_reason`, `hidden_until DATE`, `created_at`, `updated_at`. Partial UNIQUE `(user_id) WHERE rec_type='ADD_CARD' AND status IN ('NEW','SAVED')`. This enforces at most one open suggestion.
+- Insights are computed on demand and not stored.
 
 ### 9.11 H. Admin, AI and audit
 
@@ -934,9 +933,7 @@ erDiagram
 ```mermaid
 erDiagram
     users ||--o{ spend_profiles : declares
-    users ||--o{ portfolio_snapshots : "analysed in"
-    users ||--o{ advisor_runs : "advised in"
-    advisor_runs ||--o{ card_recommendations : produces
+    users ||--o{ card_recommendations : "advised in"
     card_products |o--o{ card_recommendations : "candidate"
     admin_users ||--o{ card_rule_versions : "creates / reviews / publishes"
     admin_users ||--o{ extraction_jobs : starts
